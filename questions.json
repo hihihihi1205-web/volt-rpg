@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "theory-01",
+    "subject": "theory",
+    "prompt": "옴의 법칙에서 전압 V를 구하는 식은?",
+    "options": [
+      "IR",
+      "I/R",
+      "R/I",
+      "I²R"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전압은 전류와 저항의 곱이에요.",
+      "V = IR이며 전압의 단위는 V예요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "theory-02",
+    "subject": "theory",
+    "prompt": "6 Ω 저항에 12 V를 걸면 전류는?",
+    "options": [
+      "0.5 A",
+      "2 A",
+      "6 A",
+      "72 A"
+    ],
+    "answer": 1,
+    "concepts": [
+      "전류는 전압을 저항으로 나누어 구해요.",
+      "I = 12 ÷ 6 = 2 A예요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "theory-03",
+    "subject": "theory",
+    "prompt": "2 Ω과 3 Ω 저항을 직렬로 연결하면 합성저항은?",
+    "options": [
+      "1 Ω",
+      "1.2 Ω",
+      "5 Ω",
+      "6 Ω"
+    ],
+    "answer": 2,
+    "concepts": [
+      "직렬 회로에는 같은 전류가 흘러요.",
+      "합성저항은 2 + 3 = 5 Ω이에요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "theory-04",
+    "subject": "theory",
+    "prompt": "6 Ω 저항 두 개를 병렬로 연결하면 합성저항은?",
+    "options": [
+      "12 Ω",
+      "6 Ω",
+      "1 Ω",
+      "3 Ω"
+    ],
+    "answer": 3,
+    "concepts": [
+      "같은 저항 두 개를 병렬 연결하면 합성저항은 절반이에요.",
+      "6 ÷ 2 = 3 Ω이에요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "theory-05",
+    "subject": "theory",
+    "prompt": "10 V에서 2 A가 흐를 때 소비전력은?",
+    "options": [
+      "20 W",
+      "5 W",
+      "12 W",
+      "100 W"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전력은 전압과 전류의 곱이에요.",
+      "P = VI = 10 × 2 = 20 W예요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "theory-06",
+    "subject": "theory",
+    "prompt": "100 W 전구를 3시간 켜면 소비전력량은?",
+    "options": [
+      "30 Wh",
+      "300 Wh",
+      "3 Wh",
+      "0.3 Wh"
+    ],
+    "answer": 1,
+    "concepts": [
+      "전력량은 전력과 사용 시간의 곱이에요.",
+      "100 W × 3 h = 300 Wh예요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "theory-07",
+    "subject": "theory",
+    "prompt": "주파수가 50 Hz인 교류의 주기는?",
+    "options": [
+      "50 s",
+      "0.2 s",
+      "0.02 s",
+      "0.002 s"
+    ],
+    "answer": 2,
+    "concepts": [
+      "주파수는 1초 동안 반복하는 횟수예요.",
+      "주기 T = 1/f = 1/50 = 0.02 s예요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "theory-08",
+    "subject": "theory",
+    "prompt": "전하량의 단위는?",
+    "options": [
+      "W",
+      "F",
+      "H",
+      "C"
+    ],
+    "answer": 3,
+    "concepts": [
+      "전하량의 단위는 쿨롱(C)이에요.",
+      "1 A의 전류가 1초 동안 흐르면 전하량은 1 C예요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "theory-09",
+    "subject": "theory",
+    "prompt": "정전용량의 단위는?",
+    "options": [
+      "F",
+      "H",
+      "Ω",
+      "Wb"
+    ],
+    "answer": 0,
+    "concepts": [
+      "정전용량의 단위는 패럿(F)이에요.",
+      "C = Q/V이므로 1 F = 1 C/V예요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "theory-10",
+    "subject": "theory",
+    "prompt": "한 접점으로 5 A가 들어와 한 가지로 2 A가 나가면 다른 가지로 나가는 전류는?",
+    "options": [
+      "2 A",
+      "3 A",
+      "5 A",
+      "7 A"
+    ],
+    "answer": 1,
+    "concepts": [
+      "접점에서 들어오는 전류의 합과 나가는 전류의 합은 같아요.",
+      "5 = 2 + I이므로 I = 3 A예요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "machine-01",
+    "subject": "machine",
+    "prompt": "이상적인 변압기의 1차와 2차 권수가 200회와 100회다. 1차 전압이 220 V이면 2차 전압은?",
+    "options": [
+      "440 V",
+      "220 V",
+      "110 V",
+      "55 V"
+    ],
+    "answer": 2,
+    "concepts": [
+      "이상적인 변압기에서 전압비는 권수비와 같아요.",
+      "2차 권수가 절반이므로 전압도 110 V예요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "machine-02",
+    "subject": "machine",
+    "prompt": "변압기의 주된 동작 원리는?",
+    "options": [
+      "정전 유도",
+      "전자 유도",
+      "열전 효과",
+      "압전 효과"
+    ],
+    "answer": 1,
+    "concepts": [
+      "1차 권선의 교류가 시간에 따라 변하는 자속을 만들어요.",
+      "이 자속이 2차 권선에 전압을 유도해요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "machine-03",
+    "subject": "machine",
+    "prompt": "전동기가 주로 바꾸는 에너지의 방향은?",
+    "options": [
+      "기계 → 전기",
+      "열 → 빛",
+      "전기 → 화학",
+      "전기 → 기계"
+    ],
+    "answer": 3,
+    "concepts": [
+      "전동기는 전기를 받아 회전력을 만들어요.",
+      "회전축에서 기계 에너지를 얻어요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "machine-04",
+    "subject": "machine",
+    "prompt": "발전기의 기본 에너지 변환은?",
+    "options": [
+      "기계 → 전기",
+      "전기 → 기계",
+      "열 → 화학",
+      "빛 → 열"
+    ],
+    "answer": 0,
+    "concepts": [
+      "발전기의 축을 돌리면 자속의 쇄교량이 변해요.",
+      "전자 유도로 기계 에너지를 전기 에너지로 바꿔요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "machine-05",
+    "subject": "machine",
+    "prompt": "60 Hz, 4극 유도전동기의 동기속도는?",
+    "options": [
+      "900 rpm",
+      "1,800 rpm",
+      "3,600 rpm",
+      "7,200 rpm"
+    ],
+    "answer": 1,
+    "concepts": [
+      "동기속도는 회전자계가 도는 속도예요.",
+      "120 × 60 ÷ 4 = 1,800 rpm이에요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "machine-06",
+    "subject": "machine",
+    "prompt": "동기속도가 1,800 rpm이고 회전자 속도가 1,710 rpm이면 슬립은?",
+    "options": [
+      "0.5%",
+      "2%",
+      "5%",
+      "10%"
+    ],
+    "answer": 2,
+    "concepts": [
+      "슬립은 속도 차를 동기속도로 나눈 값이에요.",
+      "(1,800 − 1,710) ÷ 1,800 × 100 = 5%예요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "machine-07",
+    "subject": "machine",
+    "prompt": "변압기 권선의 저항에서 발생하는 손실은?",
+    "options": [
+      "철손",
+      "기계손",
+      "풍손",
+      "동손"
+    ],
+    "answer": 3,
+    "concepts": [
+      "권선에 전류가 흐르면 저항 때문에 열이 나요.",
+      "이때의 손실을 동손이라 하고 I²R로 계산해요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "machine-08",
+    "subject": "machine",
+    "prompt": "직류 발전기에서 정류자의 역할은?",
+    "options": [
+      "외부 회로로 흐르는 전류 방향을 일정하게 한다",
+      "철심을 냉각한다",
+      "자속을 완전히 없앤다",
+      "축의 마찰을 줄인다"
+    ],
+    "answer": 0,
+    "concepts": [
+      "회전하는 코일에 유도되는 기전력은 주기적으로 방향이 바뀌어요.",
+      "정류자가 코일과 외부 회로의 연결을 바꿔 외부 전류 방향을 일정하게 해요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "machine-09",
+    "subject": "machine",
+    "prompt": "입력 1,000 W, 출력 800 W인 전동기의 효율은?",
+    "options": [
+      "20%",
+      "80%",
+      "100%",
+      "125%"
+    ],
+    "answer": 1,
+    "concepts": [
+      "효율은 입력 중 유용한 출력의 비율이에요.",
+      "800 ÷ 1,000 × 100 = 80%예요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "machine-10",
+    "subject": "machine",
+    "prompt": "같은 주파수에서 전동기의 극수가 4극에서 8극으로 늘면 동기속도는?",
+    "options": [
+      "두 배가 된다",
+      "같다",
+      "절반이 된다",
+      "네 배가 된다"
+    ],
+    "answer": 2,
+    "concepts": [
+      "동기속도는 극수에 반비례해요.",
+      "극수가 두 배면 동기속도는 절반이에요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "installation-01",
+    "subject": "installation",
+    "prompt": "기기의 금속 외함을 보호접지하는 주된 목적은?",
+    "options": [
+      "감전 위험을 줄인다",
+      "전원 주파수를 높인다",
+      "전력량을 늘린다",
+      "부하 전류를 일정하게 한다"
+    ],
+    "answer": 0,
+    "concepts": [
+      "절연이 손상되면 금속 외함에 위험한 전압이 생길 수 있어요.",
+      "보호접지는 감전 위험을 줄이고 보호장치 동작을 돕는 역할을 해요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "installation-02",
+    "subject": "installation",
+    "prompt": "퓨즈는 보호하려는 회로에 어떻게 연결하는가?",
+    "options": [
+      "병렬",
+      "직렬",
+      "회로와 완전히 분리",
+      "부하 양 끝에 연결"
+    ],
+    "answer": 1,
+    "concepts": [
+      "퓨즈는 회로 전류가 자신을 지나도록 연결해요.",
+      "과전류로 퓨즈가 녹으면 전류가 끊어지도록 직렬로 연결해요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "installation-03",
+    "subject": "installation",
+    "prompt": "절연저항을 측정하는 계기는?",
+    "options": [
+      "전력량계",
+      "주파수계",
+      "절연저항계",
+      "역률계"
+    ],
+    "answer": 2,
+    "concepts": [
+      "절연저항은 전기가 새는 것을 막는 정도를 보여 줘요.",
+      "절연저항계로 절연 상태를 점검해요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "installation-04",
+    "subject": "installation",
+    "prompt": "전선관을 사용하는 이유 중 하나는?",
+    "options": [
+      "전원 전압을 높이기 위해",
+      "전선 저항을 0으로 만들기 위해",
+      "주파수를 바꾸기 위해",
+      "전선을 기계적 손상으로부터 보호하기 위해"
+    ],
+    "answer": 3,
+    "concepts": [
+      "전선관은 전선을 둘러싸 충격이나 마찰로부터 보호해요.",
+      "전선의 전압이나 주파수를 변환하는 장치가 아니에요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "installation-05",
+    "subject": "installation",
+    "prompt": "누전차단기가 감지하는 것은?",
+    "options": [
+      "회로를 나가는 전류와 돌아오는 전류의 차이",
+      "부하의 색상",
+      "전선의 길이",
+      "주변의 조도"
+    ],
+    "answer": 0,
+    "concepts": [
+      "회로 밖으로 전류가 새면 나가는 전류와 돌아오는 전류가 달라져요.",
+      "누전차단기는 이 차이를 감지해 회로를 차단해요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "installation-06",
+    "subject": "installation",
+    "prompt": "단로 상태에서 두 점이 전기적으로 이어져 있는지 확인하는 기본 시험은?",
+    "options": [
+      "조도 시험",
+      "도통 시험",
+      "회전수 시험",
+      "역률 시험"
+    ],
+    "answer": 1,
+    "concepts": [
+      "도통은 두 점 사이에 전기가 흐를 경로가 있다는 뜻이에요.",
+      "도통 시험으로 배선의 연결 여부나 단선을 확인할 수 있어요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "installation-07",
+    "subject": "installation",
+    "prompt": "다음 중 전선을 고를 때 고려하는 항목은?",
+    "options": [
+      "벽지 무늬",
+      "스위치 형태",
+      "허용전류",
+      "조명 색온도"
+    ],
+    "answer": 2,
+    "concepts": [
+      "전선에는 안전하게 흘릴 수 있는 전류 범위가 있어요.",
+      "허용전류는 전선 굵기와 설치 조건을 고려할 때 보는 항목이에요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "installation-08",
+    "subject": "installation",
+    "prompt": "전선의 도체를 둘러싼 절연물의 역할은?",
+    "options": [
+      "전류를 더 많이 만든다",
+      "주파수를 제어한다",
+      "도체를 접지한다",
+      "도체와 주변 사이에 전류가 흐르기 어렵게 한다"
+    ],
+    "answer": 3,
+    "concepts": [
+      "절연물은 전류가 지정된 경로 밖으로 흐르기 어렵게 해요.",
+      "감전이나 도체 사이 단락 위험을 줄이는 역할을 해요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "installation-09",
+    "subject": "installation",
+    "prompt": "전력량계의 대표적인 표시 단위는?",
+    "options": [
+      "kWh",
+      "kW",
+      "A",
+      "Ω"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전력량은 사용한 전기 에너지의 양이에요.",
+      "1 kWh는 1 kW를 1시간 사용한 전력량이에요."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "installation-10",
+    "subject": "installation",
+    "prompt": "전선의 길이와 재질이 같을 때 단면적이 커지면 도체 저항은?",
+    "options": [
+      "커진다",
+      "작아진다",
+      "항상 같다",
+      "항상 0이 된다"
+    ],
+    "answer": 1,
+    "concepts": [
+      "도체 저항은 단면적에 반비례해요.",
+      "R = ρℓ/A이므로 단면적 A가 커지면 저항은 작아져요."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "theory-11",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "6 Ω과 3 Ω의 병렬 회로에 4 Ω을 직렬로 연결했다. 전체 전압이 24 V라면 총전류는?",
+    "options": [
+      "2 A",
+      "4 A",
+      "6 A",
+      "8 A"
+    ],
+    "answer": 1,
+    "concepts": [
+      "병렬 부분은 6×3÷(6+3) = 2 Ω이에요.",
+      "24 ÷ (2+4) = 4 A"
+    ]
+  },
+  {
+    "id": "theory-12",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "저항 3 Ω, 유도 리액턴스 4 Ω인 직렬 회로에 교류 50 V를 가할 때 전류의 실효값은? (전압은 실효값)",
+    "options": [
+      "10 A",
+      "2 A",
+      "5 A",
+      "12.5 A"
+    ],
+    "answer": 0,
+    "concepts": [
+      "임피던스 크기는 √(3²+4²) = 5 Ω이에요.",
+      "50 ÷ 5 = 10 A"
+    ]
+  },
+  {
+    "id": "theory-13",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "10 Ω 저항에 3 A가 2분간 흐를 때 발생하는 열에너지는?",
+    "options": [
+      "10800 J",
+      "180 J",
+      "3600 J",
+      "5400 J"
+    ],
+    "answer": 0,
+    "concepts": [
+      "줄열은 I²Rt이고 시간은 초로 바꿔요.",
+      "3² × 10 × 120 = 10800 J"
+    ]
+  },
+  {
+    "id": "theory-14",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "단상 부하의 전압은 200 V, 전류는 10 A, 역률은 0.8이다. 무효전력의 크기는?",
+    "options": [
+      "800 var",
+      "1600 var",
+      "2000 var",
+      "1200 var"
+    ],
+    "answer": 3,
+    "concepts": [
+      "sin φ = √(1−0.8²) = 0.6이에요.",
+      "Q = VI sin φ = 1200 var"
+    ]
+  },
+  {
+    "id": "theory-15",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "직렬 RLC 회로에서 R=6 Ω, XL=18 Ω, XC=10 Ω이다. 전압이 100 V일 때 유효전력은?",
+    "options": [
+      "360 W",
+      "1000 W",
+      "600 W",
+      "1200 W"
+    ],
+    "answer": 2,
+    "concepts": [
+      "임피던스는 √(6²+8²) = 10 Ω이에요.",
+      "I = 10 A이므로 I²R = 600 W예요."
+    ]
+  },
+  {
+    "id": "theory-16",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "6 μF과 3 μF을 직렬로 연결한 후 30 V로 충전했다. 3 μF 양단의 전압은?",
+    "options": [
+      "10 V",
+      "20 V",
+      "15 V",
+      "30 V"
+    ],
+    "answer": 1,
+    "concepts": [
+      "직렬 커패시터는 전하량이 같아 전압이 용량에 반비례해요.",
+      "전체 전압의 6/9이므로 20 V예요."
+    ]
+  },
+  {
+    "id": "theory-17",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "직류 36 V 전원에 4 Ω과 병렬부(6 Ω ∥ 3 Ω)를 직렬 연결했다. 6 Ω에서 소비되는 전력은?",
+    "options": [
+      "12 W",
+      "24 W",
+      "48 W",
+      "72 W"
+    ],
+    "answer": 1,
+    "concepts": [
+      "전체 저항은 6 Ω이고 병렬부 전압은 12 V예요.",
+      "병렬부 전압의 제곱을 6으로 나누면 24 W예요."
+    ]
+  },
+  {
+    "id": "theory-18",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "개방전압 24 V, 단락전류 6 A인 선형 직류 전원의 저항 부하에 전달 가능한 최대 전력은?",
+    "options": [
+      "36 W",
+      "9 W",
+      "18 W",
+      "72 W"
+    ],
+    "answer": 0,
+    "concepts": [
+      "내부저항은 4 Ω이고 부하도 4 Ω일 때 최대예요.",
+      "Pmax = 개방전압² ÷ (4 × 내부저항) = 36 W"
+    ]
+  },
+  {
+    "id": "theory-19",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "역률 0.8인 지상 부하의 유효전력이 12 kW이다. 유효전력을 유지하며 역률을 1로 보상할 때 필요한 콘덴서 용량은?",
+    "options": [
+      "3 kvar",
+      "7.2 kvar",
+      "15 kvar",
+      "9 kvar"
+    ],
+    "answer": 3,
+    "concepts": [
+      "tan φ = 0.6/0.8 = 0.75예요.",
+      "기존 무효전력 P tan φ = 9 kvar를 상쇄해요."
+    ]
+  },
+  {
+    "id": "machine-11",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "60 Hz, 4극 유도전동기의 슬립이 4%일 때 회전자 속도는?",
+    "options": [
+      "72 rpm",
+      "1710 rpm",
+      "1728 rpm",
+      "1800 rpm"
+    ],
+    "answer": 2,
+    "concepts": [
+      "동기속도는 120f/P = 1800 rpm이에요.",
+      "동기속도 × 0.96 = 1728 rpm"
+    ]
+  },
+  {
+    "id": "machine-12",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "이상적인 변압기의 권수비 N₁:N₂는 4:1이다. 2차 전류가 20 A일 때 1차 전류는?",
+    "options": [
+      "4 A",
+      "20 A",
+      "5 A",
+      "80 A"
+    ],
+    "answer": 2,
+    "concepts": [
+      "전류비는 권수비의 역수예요.",
+      "20 ÷ 4 = 5 A"
+    ]
+  },
+  {
+    "id": "machine-13",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "출력 800 W, 효율 80%인 전동기의 총손실은?",
+    "options": [
+      "160 W",
+      "200 W",
+      "800 W",
+      "1000 W"
+    ],
+    "answer": 1,
+    "concepts": [
+      "입력 = 출력 ÷ 효율 = 1000 W예요.",
+      "입력에서 출력을 빼면 200 W예요."
+    ]
+  },
+  {
+    "id": "machine-14",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "직류 전동기의 단자전압은 220 V, 전기자전류는 10 A, 전기자저항은 0.5 Ω이다. 브러시 전압강하를 무시하면 역기전력은?",
+    "options": [
+      "215 V",
+      "200 V",
+      "210 V",
+      "225 V"
+    ],
+    "answer": 0,
+    "concepts": [
+      "역기전력은 단자전압에서 전기자 전압강하를 빼요.",
+      "220 − 10 × 0.5 = 215 V"
+    ]
+  },
+  {
+    "id": "machine-15",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "전부하 동손이 400 W인 변압기의 부하율이 50%일 때 철손 100 W를 포함한 총손실은?",
+    "options": [
+      "100 W",
+      "300 W",
+      "500 W",
+      "200 W"
+    ],
+    "answer": 3,
+    "concepts": [
+      "동손은 부하율의 제곱에 비례해요.",
+      "400 × 0.5² + 100 = 200 W"
+    ]
+  },
+  {
+    "id": "machine-16",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "주파수 60 Hz, 4극 유도전동기가 1710 rpm으로 운전한다. 회전자 전류 주파수는?",
+    "options": [
+      "1.5 Hz",
+      "6 Hz",
+      "57 Hz",
+      "3 Hz"
+    ],
+    "answer": 3,
+    "concepts": [
+      "동기속도는 1800 rpm이므로 슬립은 0.05예요.",
+      "회전자 주파수 = 60 × 0.05 = 3 Hz"
+    ]
+  },
+  {
+    "id": "machine-17",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "3상 전동기의 선간전압은 200 V, 선전류는 10 A, 역률은 0.8, 효율은 90%이다. √3 = 1.73으로 계산한 축출력은?",
+    "options": [
+      "1440 W",
+      "2768 W",
+      "2491.2 W",
+      "3114 W"
+    ],
+    "answer": 2,
+    "concepts": [
+      "입력은 √3 × 선간전압 × 선전류 × 역률이에요.",
+      "입력 2768 W에 0.9를 곱하면 2491.2 W예요."
+    ]
+  },
+  {
+    "id": "machine-18",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "철손 100 W, 전부하 동손 400 W인 20 kVA 변압기가 최대 효율로 운전한다. 역률 0.8일 때 출력은?",
+    "options": [
+      "4 kW",
+      "8 kW",
+      "10 kW",
+      "16 kW"
+    ],
+    "answer": 1,
+    "concepts": [
+      "철손과 동손이 같을 때 부하율은 √(1/4) = 0.5예요.",
+      "20 × 0.5 × 0.8 = 8 kW"
+    ]
+  },
+  {
+    "id": "machine-19",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "유도전동기의 공극전력이 10000 W, 슬립은 4%, 기계손은 200 W이다. 다른 손실을 무시하면 축출력은?",
+    "options": [
+      "9400 W",
+      "9200 W",
+      "9600 W",
+      "9800 W"
+    ],
+    "answer": 0,
+    "concepts": [
+      "변환 기계동력은 공극전력 × (1−슬립)이에요.",
+      "9600 − 200 = 9400 W"
+    ]
+  },
+  {
+    "id": "installation-11",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "직류 2선식 배선의 편도 전선 저항이 0.2 Ω이다. 10 A가 흐를 때 왕복 전압강하는?",
+    "options": [
+      "4 V",
+      "2 V",
+      "8 V",
+      "40 V"
+    ],
+    "answer": 0,
+    "concepts": [
+      "두 전선의 저항을 합치면 0.4 Ω이에요.",
+      "0.4 × 10 = 4 V"
+    ]
+  },
+  {
+    "id": "installation-12",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "4개의 50 W 조명을 매일 5시간씩 20일 사용한 전력량은?",
+    "options": [
+      "1 kWh",
+      "10 kWh",
+      "100 kWh",
+      "20 kWh"
+    ],
+    "answer": 3,
+    "concepts": [
+      "총전력은 200 W이고 사용 시간은 100시간이에요.",
+      "전력량을 Wh에서 kWh로 바꾸면 20 kWh예요."
+    ]
+  },
+  {
+    "id": "installation-13",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "설비의 최대수요전력은 60 kW, 수용률은 75%이다. 총 설비용량은?",
+    "options": [
+      "45 kW",
+      "60 kW",
+      "80 kW",
+      "90 kW"
+    ],
+    "answer": 2,
+    "concepts": [
+      "수용률은 최대수요전력을 설비용량으로 나눈 값이에요.",
+      "60 ÷ 0.75 = 80 kW"
+    ]
+  },
+  {
+    "id": "installation-14",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "직류 2선식 회로의 편도 길이는 50 m, 단면적은 5 mm²이다. 고유저항 0.018 Ω·mm²/m, 전류 10 A일 때 왕복 전력손실은?",
+    "options": [
+      "18 W",
+      "36 W",
+      "72 W",
+      "3.6 W"
+    ],
+    "answer": 1,
+    "concepts": [
+      "왕복 저항 = 2ρL/A = 0.36 Ω이에요.",
+      "I²R = 100 × 0.36 = 36 W"
+    ]
+  },
+  {
+    "id": "installation-15",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "하루 최대전력 50 kW, 일일 사용량 720 kWh인 시설의 일 부하율은?",
+    "options": [
+      "30 %",
+      "60 %",
+      "50 %",
+      "72 %"
+    ],
+    "answer": 1,
+    "concepts": [
+      "평균전력은 하루 사용량을 24시간으로 나눠요.",
+      "30 ÷ 50 × 100 = 60%"
+    ]
+  },
+  {
+    "id": "installation-16",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "변류비 100/5, 변압비 10/1인 계량 설비에서 배율 미적용 계기의 증가량이 12 kWh이다. 실제 전력량은?",
+    "options": [
+      "2400 kWh",
+      "120 kWh",
+      "240 kWh",
+      "1200 kWh"
+    ],
+    "answer": 0,
+    "concepts": [
+      "변류비와 변압비를 곱하면 200배예요.",
+      "12 × 200 = 2400 kWh"
+    ]
+  },
+  {
+    "id": "installation-17",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "두 설비의 용량은 80 kW와 60 kW, 수용률은 각각 75%, 50%이다. 부등률 1.2일 때 합성 최대수요전력은?",
+    "options": [
+      "60 kW",
+      "90 kW",
+      "108 kW",
+      "75 kW"
+    ],
+    "answer": 3,
+    "concepts": [
+      "개별 최대수요전력 합계는 90 kW예요.",
+      "합계를 부등률 1.2로 나누면 75 kW예요."
+    ]
+  },
+  {
+    "id": "installation-18",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "직류 2선식 배선에서 편도 길이 50 m, 전류 20 A, 허용 전압강하 3 V이다. 고유저항 0.018 Ω·mm²/m일 때 전압강하만 고려한 이론상 최소 단면적은?",
+    "options": [
+      "6 mm²",
+      "9 mm²",
+      "12 mm²",
+      "18 mm²"
+    ],
+    "answer": 2,
+    "concepts": [
+      "왕복 전압강하 식을 정리하면 A = 2ρLI/ΔV예요.",
+      "2 × 0.018 × 50 × 20 ÷ 3 = 12 mm²"
+    ]
+  },
+  {
+    "id": "installation-19",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "평형 3상 3선식 배선에서 부하 유효전력 13840 W, 선간전압 200 V, 역률 0.8이다. 한 선의 저항이 0.1 Ω일 때 3선 전체 손실은? (√3 = 1.73)",
+    "options": [
+      "250 W",
+      "500 W",
+      "750 W",
+      "1500 W"
+    ],
+    "answer": 2,
+    "concepts": [
+      "선전류 = P/(√3 V cos φ) = 50 A예요.",
+      "3I²R = 3 × 50² × 0.1 = 750 W"
+    ]
+  },
+  {
+    "id": "theory-20",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "6 Ω과 3 Ω의 병렬 회로에 4 Ω을 직렬로 연결했다. 전체 전압이 48 V라면 총전류는?",
+    "options": [
+      "3 A",
+      "8 A",
+      "6 A",
+      "10 A"
+    ],
+    "answer": 1,
+    "concepts": [
+      "병렬 부분은 6×3÷(6+3) = 2 Ω이에요.",
+      "48 ÷ (2+4) = 8 A"
+    ]
+  },
+  {
+    "id": "theory-21",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "저항 3 Ω, 유도 리액턴스 4 Ω인 직렬 회로에 교류 100 V를 가할 때 전류의 실효값은? (전압은 실효값)",
+    "options": [
+      "20 A",
+      "4 A",
+      "10 A",
+      "25 A"
+    ],
+    "answer": 0,
+    "concepts": [
+      "임피던스 크기는 √(3²+4²) = 5 Ω이에요.",
+      "100 ÷ 5 = 20 A"
+    ]
+  },
+  {
+    "id": "theory-22",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "20 Ω 저항에 3 A가 2분간 흐를 때 발생하는 열에너지는?",
+    "options": [
+      "360 J",
+      "7200 J",
+      "10800 J",
+      "21600 J"
+    ],
+    "answer": 3,
+    "concepts": [
+      "줄열은 I²Rt이고 시간은 초로 바꿔요.",
+      "3² × 20 × 120 = 21600 J"
+    ]
+  },
+  {
+    "id": "theory-23",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "단상 부하의 전압은 200 V, 전류는 20 A, 역률은 0.8이다. 무효전력의 크기는?",
+    "options": [
+      "1600 var",
+      "3200 var",
+      "4000 var",
+      "2400 var"
+    ],
+    "answer": 3,
+    "concepts": [
+      "sin φ = √(1−0.8²) = 0.6이에요.",
+      "Q = VI sin φ = 2400 var"
+    ]
+  },
+  {
+    "id": "theory-24",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "직렬 RLC 회로에서 R=6 Ω, XL=18 Ω, XC=10 Ω이다. 전압이 200 V일 때 유효전력은?",
+    "options": [
+      "1440 W",
+      "2000 W",
+      "2400 W",
+      "4000 W"
+    ],
+    "answer": 2,
+    "concepts": [
+      "임피던스는 √(6²+8²) = 10 Ω이에요.",
+      "I = 20 A이므로 I²R = 2400 W예요."
+    ]
+  },
+  {
+    "id": "theory-25",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "6 μF과 3 μF을 직렬로 연결한 후 60 V로 충전했다. 3 μF 양단의 전압은?",
+    "options": [
+      "20 V",
+      "40 V",
+      "30 V",
+      "60 V"
+    ],
+    "answer": 1,
+    "concepts": [
+      "직렬 커패시터는 전하량이 같아 전압이 용량에 반비례해요.",
+      "전체 전압의 6/9이므로 40 V예요."
+    ]
+  },
+  {
+    "id": "theory-26",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "직류 72 V 전원에 4 Ω과 병렬부(6 Ω ∥ 3 Ω)를 직렬 연결했다. 6 Ω에서 소비되는 전력은?",
+    "options": [
+      "96 W",
+      "48 W",
+      "72 W",
+      "144 W"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전체 저항은 6 Ω이고 병렬부 전압은 24 V예요.",
+      "병렬부 전압의 제곱을 6으로 나누면 96 W예요."
+    ]
+  },
+  {
+    "id": "theory-27",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "개방전압 48 V, 단락전류 12 A인 선형 직류 전원의 저항 부하에 전달 가능한 최대 전력은?",
+    "options": [
+      "144 W",
+      "36 W",
+      "72 W",
+      "288 W"
+    ],
+    "answer": 0,
+    "concepts": [
+      "내부저항은 4 Ω이고 부하도 4 Ω일 때 최대예요.",
+      "Pmax = 개방전압² ÷ (4 × 내부저항) = 144 W"
+    ]
+  },
+  {
+    "id": "theory-28",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "역률 0.8인 지상 부하의 유효전력이 24 kW이다. 유효전력을 유지하며 역률을 1로 보상할 때 필요한 콘덴서 용량은?",
+    "options": [
+      "6 kvar",
+      "14.4 kvar",
+      "30 kvar",
+      "18 kvar"
+    ],
+    "answer": 3,
+    "concepts": [
+      "tan φ = 0.6/0.8 = 0.75예요.",
+      "기존 무효전력 P tan φ = 18 kvar를 상쇄해요."
+    ]
+  },
+  {
+    "id": "machine-20",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "60 Hz, 8극 유도전동기의 슬립이 4%일 때 회전자 속도는?",
+    "options": [
+      "36 rpm",
+      "855 rpm",
+      "864 rpm",
+      "900 rpm"
+    ],
+    "answer": 2,
+    "concepts": [
+      "동기속도는 120f/P = 900 rpm이에요.",
+      "동기속도 × 0.96 = 864 rpm"
+    ]
+  },
+  {
+    "id": "machine-21",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "이상적인 변압기의 권수비 N₁:N₂는 4:1이다. 2차 전류가 40 A일 때 1차 전류는?",
+    "options": [
+      "8 A",
+      "10 A",
+      "40 A",
+      "160 A"
+    ],
+    "answer": 1,
+    "concepts": [
+      "전류비는 권수비의 역수예요.",
+      "40 ÷ 4 = 10 A"
+    ]
+  },
+  {
+    "id": "machine-22",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "출력 1600 W, 효율 80%인 전동기의 총손실은?",
+    "options": [
+      "320 W",
+      "400 W",
+      "1600 W",
+      "2000 W"
+    ],
+    "answer": 1,
+    "concepts": [
+      "입력 = 출력 ÷ 효율 = 2000 W예요.",
+      "입력에서 출력을 빼면 400 W예요."
+    ]
+  },
+  {
+    "id": "machine-23",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "직류 전동기의 단자전압은 220 V, 전기자전류는 20 A, 전기자저항은 0.5 Ω이다. 브러시 전압강하를 무시하면 역기전력은?",
+    "options": [
+      "210 V",
+      "200 V",
+      "215 V",
+      "230 V"
+    ],
+    "answer": 0,
+    "concepts": [
+      "역기전력은 단자전압에서 전기자 전압강하를 빼요.",
+      "220 − 20 × 0.5 = 210 V"
+    ]
+  },
+  {
+    "id": "machine-24",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "전부하 동손이 800 W인 변압기의 부하율이 50%일 때 철손 100 W를 포함한 총손실은?",
+    "options": [
+      "200 W",
+      "500 W",
+      "900 W",
+      "300 W"
+    ],
+    "answer": 3,
+    "concepts": [
+      "동손은 부하율의 제곱에 비례해요.",
+      "800 × 0.5² + 100 = 300 W"
+    ]
+  },
+  {
+    "id": "machine-25",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "주파수 60 Hz, 8극 유도전동기가 855 rpm으로 운전한다. 회전자 전류 주파수는?",
+    "options": [
+      "1.5 Hz",
+      "6 Hz",
+      "3 Hz",
+      "57 Hz"
+    ],
+    "answer": 2,
+    "concepts": [
+      "동기속도는 900 rpm이므로 슬립은 0.05예요.",
+      "회전자 주파수 = 60 × 0.05 = 3 Hz"
+    ]
+  },
+  {
+    "id": "machine-26",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "3상 전동기의 선간전압은 200 V, 선전류는 20 A, 역률은 0.8, 효율은 90%이다. √3 = 1.73으로 계산한 축출력은?",
+    "options": [
+      "2880 W",
+      "5536 W",
+      "4982.4 W",
+      "6228 W"
+    ],
+    "answer": 2,
+    "concepts": [
+      "입력은 √3 × 선간전압 × 선전류 × 역률이에요.",
+      "입력 5536 W에 0.9를 곱하면 4982.4 W예요."
+    ]
+  },
+  {
+    "id": "machine-27",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "철손 200 W, 전부하 동손 800 W인 20 kVA 변압기가 최대 효율로 운전한다. 역률 0.8일 때 출력은?",
+    "options": [
+      "4 kW",
+      "8 kW",
+      "10 kW",
+      "16 kW"
+    ],
+    "answer": 1,
+    "concepts": [
+      "철손과 동손이 같을 때 부하율은 √(1/4) = 0.5예요.",
+      "20 × 0.5 × 0.8 = 8 kW"
+    ]
+  },
+  {
+    "id": "machine-28",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "유도전동기의 공극전력이 20000 W, 슬립은 4%, 기계손은 200 W이다. 다른 손실을 무시하면 축출력은?",
+    "options": [
+      "19000 W",
+      "18800 W",
+      "19200 W",
+      "19800 W"
+    ],
+    "answer": 0,
+    "concepts": [
+      "변환 기계동력은 공극전력 × (1−슬립)이에요.",
+      "19200 − 200 = 19000 W"
+    ]
+  },
+  {
+    "id": "installation-20",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "직류 2선식 배선의 편도 전선 저항이 0.2 Ω이다. 20 A가 흐를 때 왕복 전압강하는?",
+    "options": [
+      "4 V",
+      "16 V",
+      "80 V",
+      "8 V"
+    ],
+    "answer": 3,
+    "concepts": [
+      "두 전선의 저항을 합치면 0.4 Ω이에요.",
+      "0.4 × 20 = 8 V"
+    ]
+  },
+  {
+    "id": "installation-21",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "8개의 50 W 조명을 매일 5시간씩 20일 사용한 전력량은?",
+    "options": [
+      "2 kWh",
+      "20 kWh",
+      "200 kWh",
+      "40 kWh"
+    ],
+    "answer": 3,
+    "concepts": [
+      "총전력은 400 W이고 사용 시간은 100시간이에요.",
+      "전력량을 Wh에서 kWh로 바꾸면 40 kWh예요."
+    ]
+  },
+  {
+    "id": "installation-22",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "설비의 최대수요전력은 120 kW, 수용률은 75%이다. 총 설비용량은?",
+    "options": [
+      "90 kW",
+      "120 kW",
+      "160 kW",
+      "180 kW"
+    ],
+    "answer": 2,
+    "concepts": [
+      "수용률은 최대수요전력을 설비용량으로 나눈 값이에요.",
+      "120 ÷ 0.75 = 160 kW"
+    ]
+  },
+  {
+    "id": "installation-23",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "직류 2선식 회로의 편도 길이는 100 m, 단면적은 5 mm²이다. 고유저항 0.018 Ω·mm²/m, 전류 10 A일 때 왕복 전력손실은?",
+    "options": [
+      "36 W",
+      "72 W",
+      "144 W",
+      "7.2 W"
+    ],
+    "answer": 1,
+    "concepts": [
+      "왕복 저항 = 2ρL/A = 0.72 Ω이에요.",
+      "I²R = 100 × 0.72 = 72 W"
+    ]
+  },
+  {
+    "id": "installation-24",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "하루 최대전력 100 kW, 일일 사용량 1440 kWh인 시설의 일 부하율은?",
+    "options": [
+      "60 %",
+      "30 %",
+      "50 %",
+      "72 %"
+    ],
+    "answer": 0,
+    "concepts": [
+      "평균전력은 하루 사용량을 24시간으로 나눠요.",
+      "60 ÷ 100 × 100 = 60%"
+    ]
+  },
+  {
+    "id": "installation-25",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "변류비 100/5, 변압비 10/1인 계량 설비에서 배율 미적용 계기의 증가량이 24 kWh이다. 실제 전력량은?",
+    "options": [
+      "4800 kWh",
+      "240 kWh",
+      "480 kWh",
+      "2400 kWh"
+    ],
+    "answer": 0,
+    "concepts": [
+      "변류비와 변압비를 곱하면 200배예요.",
+      "24 × 200 = 4800 kWh"
+    ]
+  },
+  {
+    "id": "installation-26",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "두 설비의 용량은 160 kW와 120 kW, 수용률은 각각 75%, 50%이다. 부등률 1.2일 때 합성 최대수요전력은?",
+    "options": [
+      "120 kW",
+      "180 kW",
+      "216 kW",
+      "150 kW"
+    ],
+    "answer": 3,
+    "concepts": [
+      "개별 최대수요전력 합계는 180 kW예요.",
+      "합계를 부등률 1.2로 나누면 150 kW예요."
+    ]
+  },
+  {
+    "id": "installation-27",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "직류 2선식 배선에서 편도 길이 100 m, 전류 20 A, 허용 전압강하 3 V이다. 고유저항 0.018 Ω·mm²/m일 때 전압강하만 고려한 이론상 최소 단면적은?",
+    "options": [
+      "12 mm²",
+      "18 mm²",
+      "24 mm²",
+      "36 mm²"
+    ],
+    "answer": 2,
+    "concepts": [
+      "왕복 전압강하 식을 정리하면 A = 2ρLI/ΔV예요.",
+      "2 × 0.018 × 100 × 20 ÷ 3 = 24 mm²"
+    ]
+  },
+  {
+    "id": "installation-28",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "평형 3상 3선식 배선에서 부하 유효전력 27680 W, 선간전압 200 V, 역률 0.8이다. 한 선의 저항이 0.1 Ω일 때 3선 전체 손실은? (√3 = 1.73)",
+    "options": [
+      "1000 W",
+      "3000 W",
+      "2000 W",
+      "6000 W"
+    ],
+    "answer": 1,
+    "concepts": [
+      "선전류 = P/(√3 V cos φ) = 100 A예요.",
+      "3I²R = 3 × 100² × 0.1 = 3000 W"
+    ]
+  }
+]
