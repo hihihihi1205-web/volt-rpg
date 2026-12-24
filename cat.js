@@ -135,13 +135,14 @@ function catBar(label,val,color){
  return '<div class=meter style="grid-template-columns:46px 1fr 48px">'+label+'<i><em style="--c:'+color+';width:'+val+'%"></em></i>'+val+'%</div>'
 }
 const catGreetings=[
- '야옹~ 건냥이가 미니마니몬을 반기며 꼬리를 살랑여요!',
- '골골골… 오늘 공부하면 내가 옆에서 응원해 줄게냥!',
- '냐앙! 주호박이랑 싸우고 오면 내가 제일 먼저 반겨 줄게!',
- '야옹~ 혹시 주머니에 츄르 숨긴 거 아니냥?',
- '식빵 굽는 중… 옴의 법칙은 건냥이도 외웠다냥! (V = 냥R)',
- '하암~ 네가 오니까 교실이 따뜻해졌다냥!',
- '톡톡! 건냥이가 미니마니몬 무릎에 턱을 괴었어요!'
+ '냐옹!',
+ '냐아옹~',
+ '푸루루… 냐!',
+ '냐! 냐핫핫!',
+ '우라 냐옹~!',
+ '냐? 냐아아옹~',
+ '골골골… 냐아…',
+ '야하~ 냐옹!'
 ]
 function catPanel(note='',anim='sit'){
  let st=catState()
@@ -154,12 +155,12 @@ function catPanel(note='',anim='sit'){
   catBar('기분',st.mood,'#ff77a9')+
   (st.poops?'<p style="margin:4px 0 0;color:#ffcf66"><b>응가가 '+st.poops+'개 있어요! 얼른 치워 주세요 💩</b></p>':'')+
   '<div id=menu style="grid-template-columns:1fr 1fr;display:grid;gap:7px;margin-top:10px">'+
-   '<button id=catFeed>🍚 밥 주기<br><small>+1 EXP</small></button>'+
-   '<button id=catWater>💧 물 주기<br><small>+1 EXP</small></button>'+
-   '<button id=catPlay>🧶 놀아 주기<br><small>+1 EXP</small></button>'+
-   '<button id=catPet>🐾 쓰다듬기<br><small>+1 EXP</small></button>'+
+   '<button id=catFeed>🍚 밥 주기</button>'+
+   '<button id=catWater>💧 물 주기</button>'+
+   '<button id=catPlay>🧶 놀아 주기</button>'+
+   '<button id=catPet>🐾 쓰다듬기</button>'+
   '</div>'+
-  '<div class=row style="margin-top:8px"><button id=catClean style="flex:1"'+(st.poops?' class=gold':'')+'>💩 응가 치우기 '+(st.poops?'('+st.poops+'개 · +1 EXP)':'(깨끗함)')+'</button><button class=gold onclick="dlg.close()">닫기</button></div>'
+  '<div class=row style="margin-top:8px"><button id=catClean style="flex:1"'+(st.poops?' class=gold':'')+'>💩 응가 치우기 '+(st.poops?'('+st.poops+'개)':'(깨끗함)')+'</button><button class=gold onclick="dlg.close()">닫기</button></div>'
  )
  let cs=$('#catScene'),start=performance.now()
  function loop(now){
@@ -229,26 +230,27 @@ function catPanel(note='',anim='sit'){
  }
  requestAnimationFrame(loop)
  function careCat(type){
-  let s=catState(),msg='',xp=0,mode='happy'
+  let s=catState(),msg='',mode='happy'
+  let pick=a=>a[Math.floor(Math.random()*a.length)]
   if(type==='feed'){
-   s.hunger=Math.min(100,s.hunger+35);s.mood=Math.min(100,s.mood+10);s.fed=(s.fed||0)+1;xp=1;mode='eat'
-   if(s.fed%2===0&&s.poops<3){s.poops++;msg='냠냠! 배불러서 응가를 쌌다냥! 💩 (+1 EXP)'}
-   else msg='냠냠! 맛있는 참치밥 다 먹었어요! (+1 EXP)'
+   s.hunger=Math.min(100,s.hunger+35);s.mood=Math.min(100,s.mood+10);s.fed=(s.fed||0)+1;mode='eat'
+   if(s.fed%2===0&&s.poops<3){s.poops++;msg=pick(['냐아옹! 푸루루… 💩','우라! 냐옹 💩','냠냐… 냐핫! 💩'])}
+   else msg=pick(['냠냐~ 냐옹!','냐아아! 냠냠!','푸루루 냠! 냐~'])
   }else if(type==='water'){
-   s.thirst=Math.min(100,s.thirst+40);s.mood=Math.min(100,s.mood+8);xp=1;mode='drink'
-   msg='챱챱! 시원한 물 한 그릇 뚝딱! (+1 EXP)'
+   s.thirst=Math.min(100,s.thirst+40);s.mood=Math.min(100,s.mood+8);mode='drink'
+   msg=pick(['챱챱… 냐!','냐아~ 챱챱!','푸루~ 냐옹!'])
   }else if(type==='play'){
-   s.mood=Math.min(100,s.mood+35);s.hunger=Math.max(20,s.hunger-5);xp=1;mode='play'
-   msg='우다다! 깃털 장난감 잡았다냥! (+1 EXP)'
+   s.mood=Math.min(100,s.mood+35);s.hunger=Math.max(20,s.hunger-5);mode='play'
+   msg=pick(['야하!! 냐옹냐옹!!','우라 냐!! 냐핫핫!!','푸루루푸루~ 냐!!'])
   }else if(type==='clean'){
-   if(!s.poops){catPanel('지금은 아주 깨끗하다냥! 응가가 없어요.','sit');return}
-   let n=s.poops;s.poops=0;s.mood=Math.min(100,s.mood+20);xp=1;mode='clean'
-   msg='반짝반짝! 응가 '+n+'개 깔끔하게 치웠어요! 고맙다냥! (+1 EXP)'
+   if(!s.poops){catPanel(pick(['냐?','냐옹…!','푸루?']),'sit');return}
+   s.poops=0;s.mood=Math.min(100,s.mood+20);mode='clean'
+   msg=pick(['냐아아옹~!! ✨','야하~ 냐! ✨','푸루루 냐옹! ✨'])
   }else{
-   s.mood=Math.min(100,s.mood+20);s.pets=(s.pets||0)+1;xp=1;mode='pet'
-   msg='골골골… 건냥이가 기분 좋아서 눈을 감았어요! (+1 EXP)'
+   s.mood=Math.min(100,s.mood+20);s.pets=(s.pets||0)+1;mode='pet'
+   msg=pick(['골골골… 냐아~','냐… 냐아옹…','푸루루… 골골골…'])
   }
-  s.updated=Date.now();S.xp+=xp;catHappyUntil=performance.now()+3500;sfx('prize',.45,1.55);save();hud()
+  s.updated=Date.now();catHappyUntil=performance.now()+3500;sfx('prize',.45,1.55);save();hud()
   catPanel(msg,mode)
  }
  $('#catFeed').onclick=()=>careCat('feed')
