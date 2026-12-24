@@ -219,7 +219,14 @@ if(buddy.kind===0){
  box.insertAdjacentHTML('beforeend','<button id=noCash>나 돈이 없어</button>')
  $('#noCash').onclick=()=>{
   let i=buddy.i;clearBuddy()
-  panel(friends[i],'<article><b>미니마니몬</b><br>나 돈이 없어…</article><article><b>'+friends[i]+'</b><br>'+['그럼 다음에 먹자! 지금은 교실에서 같이 놀자!','괜찮아! 우리 배지 도전해서 코인 모으자.','그럼 다음에 같이 먹자. 그때까지 치즈 라면 하나 남겨 둘게!'][i]+'</article><button class=gold onclick="dlg.close()">고마워!</button>')
+  const roasts=[
+   ['헐… 거지구나… 괜찮아, 호박도 가끔 말라비틀어지거든.','라면 20코인이 없냐? 나처럼 문제를 잘 맞춰야지, 바봉!','에휴, 지갑에서 바람 소리 들린다~ 얼른 배지 도전부터 하고 와!'],
+   ['20코인도 없어? 혹시 공부를 못하는 편이니…?','내 지갑엔 코인 넘치는데~ 부러우면 5문제 다 맞혀 봐!','아하, 거지구나~ 괜찮아, 다음에 내가 국물 한 숟갈만 줄게!'],
+   ['와, 진짜 빈털터리네… 공부는 제대로 하고 있는 거 맞지?','나처럼 문제를 잘 맞혀야 치즈 라면도 사 먹지, 바봉!','거지구나… 괜찮아! 내 라면 먹는 소리라도 실컷 들려줄게~']
+  ]
+  const line=roasts[i][Math.floor(Math.random()*roasts[i].length)]
+  const reply=['흥, 두고 봐!','금방 벌어 온다!','웃기지 마!'][Math.floor(Math.random()*3)]
+  panel(friends[i],'<article><b>미니마니몬</b><br>나 돈이 없어…</article><article><b>'+friends[i]+'</b><br>'+line+'</article><button class=gold onclick="dlg.close()">'+reply+'</button>')
  }
 }}
 if(box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'nearest',behavior:'smooth'})}
