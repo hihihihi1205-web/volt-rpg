@@ -149,10 +149,8 @@ if(Math.abs(x-map.width/2)>24){chairTarget=chair===side?0:side;chair=0;T=[map.wi
 return menu(2)}
 chairTarget=chair=0
 if(y<55&&Math.abs(x-map.width/2)<50)return $("#board").click()
-if(!room&&Math.abs(x-map.width/2)<14&&Math.abs(y-base+15)<15)return chooseOpponent()
 if(!room){let deskSpot=spots.slice(2,6).find(([a,b])=>Math.abs(x-a)<19&&y>=b-35&&y<=b+2);if(deskSpot)return deskSpot[3]()}
-if(d<23&&s!==spots.at(-1))return s[3]()
-if(!room&&Math.abs(x-map.width/2)<13&&Math.abs(y-base+15)<16)return chooseOpponent()
+if(d<23&&s!==spots.at(-1)&&!(!room&&s===spots[0]))return s[3]()
 seatPath=[];seated=false;T=clamp(Math.round(x),Math.round(y))}
 onkeydown=e=>{if(care||dlg.open||!arrivalInput()||e.target.closest('button')&&e.key==' ')return;let k=e.key.toLowerCase();if(k.startsWith('arrow')||k==' ')e.preventDefault();held[k]=1;if(k==' '&&!e.repeat){let [d,a]=closest(...P);let p=room===4?patientAt(P[0],P[1]-15):-1;let g=room===4&&restingAt(P[0],P[1]-15);if(g)restChat(g.i,g.staff);else if(p>=0)patientTalk(p);else if(chair)chair=0;else if(seated)profile();else if(d<36)a[3]();else $('#act').click()}}
 onkeyup=e=>delete held[e.key.toLowerCase()];onblur=()=>held={}

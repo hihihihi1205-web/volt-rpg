@@ -62,11 +62,6 @@ box(w-45,9,35,56,'#6d3540');box(w-42,12,29,52,'#bb6340');box(w-39,16,23,21,'#92b
 if(doorOpen())box(w-43,11,31,53,'#302036');plant(14,72);plant(w-10,h-6)
 if(room===4){clinicArt();return}
 if(!room){
-let y=base
-for(let i=-43;i<44;i+=8){r(m+i,y-24,5,2,white);r(m+i,y+9,5,2,white)}
-for(let i=-24;i<9;i+=7){r(m-44,y+i,2,4,white);r(m+44,y+i,2,4,white)}
-dot(m-10,y-18,'rrr...rrr..rrrrrr/rrr..rrr..rrr/rrr.rrr...rrrrrr/rrrrrr.......rrr/rrrrr....rrrrrr',{r:'#a33a2b'})
-dot(m-10,y-20,'yyy...yyy..yyyyyy/yyy..yyy..yyy/yyy.yyy...yyyyyy/yyyyyy.......yyy/yyyyy....yyyyyy',{y:yell})
 classroom()
 }else for(let i=0;i<3;i++){let x=spots[i][0],y=base
 if(room==1){desk(x,y+5,i);officeTeacher(i,x,y)}
