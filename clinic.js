@@ -6,29 +6,20 @@ function clinicSpots(){
  let m=map.width/2
  return [[round(m*.39),base,'회복 침대',rest],[m,base,nurseName,consult],[round(m*1.61),base,'꾀병 부리기',prank]]
 }
-const chessChats=[
- ['반가워! 나는 솜이야. 지금 머릿속으로 나이트(말) 세 수 앞을 읽는 중이었단다.','체스도 나이트처럼 한 칸씩 틀어서 생각하면 막혔던 전기 문제도 풀릴 때가 있어!'],
- ['공부는 폰(졸병)이랑 닮았어.','느려 보여도 끝까지 한 칸씩 걸어가면 퀸으로 승급(프로모션)하는 법이란다!'],
- ['킹이 위험할 땐 뭐부터 해야 할까?','바로 캐슬링! 미니마니몬도 체력(HP) 떨어지면 쑥스러워 말고 보건실로 캐슬링하렴.'],
- ['나 아까 주호박이랑 체스 뒀다가 10수 만에 체크메이트 시켰어!','비결이 뭐냐고? 상대가 폰만 보느라 내 비숍 대각선을 못 보더라고~'],
- ['전기회로랑 체스판은 은근 닮았단다.','전류가 길을 찾듯, 체스도 길이 열려 있는 룩(성) 하나만 있으면 단숨에 판을 뒤집지!'],
- ['오프닝에서 서두르면 금방 실수하게 돼.','시험장에서도 첫 문제부터 급하게 풀지 말고, 차분하게 중앙을 잡듯이 쉬운 문제부터 챙기렴.'],
- ['비숍은 대각선으로 쭉 뻗어 나가지.','공부하다 지칠 땐 잠깐 시선을 대각선 창밖으로 돌려 봐. 눈도 쉬어야 체크메이트 안 당해!'],
- ['체스에서 제일 멋있는 수가 뭔지 아니?','퀸을 아끼는 게 아니라, 결정적인 순간에 과감하게 두고 이기는 수란다. 휴식도 똑같아!']
+const nurseLines=[
+ '반가워! 나는 솜이야. 공부하다가 가끔 기지개도 쭉 펴 줘.',
+ '어라, 잠깐만… 아, 머릿속으로 어제 둔 수 복기하다가 깜빡했네. 무슨 일이야?',
+ '오늘 보건실 엄청 조용하지? 따뜻한 차 한 잔 마시고 싶네.',
+ '아까 주호박이 왔다가 내 책상 위 체스판 보고 10분 만에 기권하고 갔단다. 후후.',
+ '눈이 뻑뻑하면 잠깐 창밖 봐. 대각선으로 멀리 보면 은근 잘 풀리거든.',
+ '공부도 쉼도 결국 리듬이야. 서두르다 한 수 실수하면 아깝잖아.',
+ '보건실 구석에 작은 체스판 있는 거 봤어? 쉬는 시간에 심심하면 구경하렴.',
+ '잘 먹고 잘 자는 게 최고야. 킹도 혼자선 오래 못 버티는 법이거든~',
+ '오늘 컨디션 어때? 무리해서 쓰러지기 전에 미리 들르는 게 제일 똑똑한 거야.'
 ]
-function chessTalk(){
- let idx=(sequences.chess??0)%chessChats.length
- sequences.chess=(idx+1)%chessChats.length
- let [a,b]=chessChats[idx]
- panel(nurseName+' · 체스 수다 ♟️','<article><b>'+nurseName+'</b><br>'+a+'</article><article>'+b+'</article><div id=menu><button class=gold id=moreChess>체스 이야기 더 듣기</button><button onclick="consult()">보건실 안내로</button><button onclick="dlg.close()">다음에 한 판 둬요!</button></div>')
- $('#moreChess').onclick=chessTalk
-}
 function consult(){
- let idx=(sequences.nurseGreet??0)%chessChats.length
- sequences.nurseGreet=(idx+1)%chessChats.length
- let greet=S.hp<=20?'어머, 체크메이트 직전이네! 많이 지쳤구나. 왼쪽 침대로 얼른 캐슬링하렴!':chessChats[idx][0]
- panel(nurseName,'<article>'+greet+'</article><p>HP가 20 이하라면 무료로 1초에 2씩 회복해요. 최대 100까지 쉴 수 있어요.</p>'+(S.hp<=20?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button class=gold id=chessBtn>♟️ 체스 이야기</button> <button onclick="prank()">꾀병 부리기</button>')
- $('#chessBtn').onclick=chessTalk
+ let greet=S.hp<=20?'많이 지쳤구나. 이럴 땐 잠깐 캐슬링하는 셈 치고 왼쪽 침대에서 푹 쉬렴.':nurseLines[Math.floor(Math.random()*nurseLines.length)]
+ panel(nurseName,'<article>'+greet+'</article><p>HP가 20 이하라면 무료로 1초에 2씩 회복해요. 최대 100까지 쉴 수 있어요.</p>'+(S.hp<=20?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button onclick="prank()">꾀병 부리기</button>')
 }
 function nurse(x,y){
  let k=round(Math.sin(clockTime/310));y+=k
