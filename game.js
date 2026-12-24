@@ -194,7 +194,7 @@ function ring(ok){
 $('#status').innerHTML='<div class=row>미니마니몬 '+S.hp+'<b class=push>'+combo+' COMBO</b><span class=push>'+friends[opponent]+' '+enemy+'</span></div><div class=row>'+[S.hp,enemy].map((n,i)=>'<i style="flex:1"><em style="--c:'+(i?'#ff714c':teal)+';width:'+(i?n*100/match.hp:n)+'%"></em></i>').join('')+'</div>'
 fight($('#ring'),ok)}
 function answer(a){if(done)return;if(expires&&performance.now()>=expires)a=-1;stopClock();done=true
-let ok=a===q.answer;sfx(ok?'right':'wrong');let i=keys.indexOf(q.subject),msg=ok?'정답!':'오답!',xp=ok?10:0,prev=S.xp
+let ok=a===q.answer;sfx(ok?'right':'wrong');let i=keys.indexOf(q.subject),msg=ok?'정답!':'오답!',xp=ok?10:-15,prev=S.xp
 if(ok){score++;combo++;if(mode==4){S.bad=S.bad.filter(id=>id!=q.id);msg='✦ 상쾌해! 오답 삭제 완료'}}
 else{combo=0;if(!S.bad.includes(q.id))S.bad.push(q.id)}
 if(mode==3){if(ok){enemy-=20;msg=['옴의 법칙 펀치!','변압기 어퍼컷!','접지 스매시!'][i]+' −20'}else{S.hp=Math.max(0,S.hp-match.hit);msg=(a===-1?'시간 초과! ':'')+friends[opponent]+' 반격! −'+match.hit}
@@ -203,9 +203,13 @@ if(!enemy){admit(opponent);S.w++;S.coins+=match.coins;xp+=match.bonus;msg+='　�
 let end=!list.length||mode==3&&(!enemy||!S.hp)
 if(mode<3&&ok){S.coins+=2;msg+='　+2 코인'}
 if(mode<3&&end){msg+='　'+score+'/5　'+(score===5?promote(mode):'승급하려면 5문제 모두 맞혀야 해요.')}
-xp*=Date.now()<S.buff?1.5:1;S.xp+=xp;save();hud()
-if(!enemy&&mode===3)msg+='　마지막 정답 포함';if(xp)msg+=(mode<3?'　정답 +':'　+')+xp+' EXP'
+if(xp>0)xp*=Date.now()<S.buff?1.5:1
+S.xp=Math.max(0,S.xp+xp);save();hud()
+if(!enemy&&mode===3)msg+='　마지막 정답 포함'
+if(xp>0)msg+=(mode<3?'　정답 +':'　+')+xp+' EXP'
+else if(xp<0)msg+='　오답 '+xp+' EXP'
 if(Math.floor(prev/100)<Math.floor(S.xp/100))msg+='　레벨 업! '+title()
+else if(Math.floor(prev/100)>Math.floor(S.xp/100))msg+='　레벨 하락! Lv.'+(1+Math.floor(S.xp/100))
 dlg.querySelectorAll('[data-a]').forEach(b=>{b.disabled=true;if(+b.dataset.a==q.answer)b.className='right';else if(+b.dataset.a==a)b.className='wrong'})
 $('#result').innerHTML='<p><b>'+msg+'</b></p>'+(!ok?'<article>'+teachers[i]+' · 정답 '+q.options[q.answer]+'<br>'+q.concepts.join('<br>')+'</article>':'')+'<button class=gold>'+(end?'마치기':'다음 문제 ▶')+'</button>'
 if(end&&mode<3&&score===5)$('#result').insertAdjacentHTML('beforeend',' <button onclick="badgePhoto()">배지 캡처하기</button>')

@@ -268,7 +268,7 @@ if(phase!=='asking')return
 choice=value;phase='feedback';deadline=t+3400
 if(value>=0)sfx(value===current.answer?'right':'wrong',called===0?1:.55);if(called!==0||value<0)return
 if(value===current.answer){let xp=S.buff>Date.now()?15:10;S.xp+=xp;award='　+'+xp+' EXP'}
-else{if(!S.bad.includes(current.id))S.bad.push(current.id);award='　오답노트에 저장했어요.'}
+else{let prev=S.xp;S.xp=Math.max(0,S.xp-10);if(!S.bad.includes(current.id))S.bad.push(current.id);award='　-10 EXP · 오답노트에 저장했어요.'+(Math.floor(prev/100)>Math.floor(S.xp/100)?'　레벨 하락!':'')}
 save();hud();renderClass()}
 function renderClass(){
 let box=$('#lecture'),i=visitor
