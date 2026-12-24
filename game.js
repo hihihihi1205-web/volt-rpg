@@ -219,7 +219,18 @@ if(mode===3&&!enemy){
 if(mode===3&&!S.hp){$('#result button').textContent='보건실 이송 중';setTimeout(emergency,2350)}
 if(mode==3){dlg.scrollTop=0;let btn=$('#result button');btn.disabled=true;setTimeout(()=>{if(btn.isConnected){btn.disabled=false;btn.focus({preventScroll:true})}},enemy?2030:3500)}else $('#result button').focus()
 if(ok&&mode!=3&&window.confetti){let a=document.createElement('canvas');a.id='flash';dlg.append(a);a.width=dlg.clientWidth;a.height=dlg.clientHeight;confetti.create(a).then(f=>a.isConnected&&f({count:42,spread:95,origin:{y:.55},colors:[teal,yell,'#ff7744']})).then(engine=>setTimeout(()=>{engine?.destroy?.();a.remove()},1800))}}
-$('#bolt').src=icon(0);c=$('#portrait').getContext('2d');kid(11,25,0,0);enter(0);if(!S.hp)emergency();setInterval(hud,1000);onresize=()=>{if((innerWidth<720)!=(map.width==216)){let atTable=chair;route=null;clearBuddy();enter(room);if(atTable){chair=atTable;P=[map.width/2+chair*33,map.height-12];T=P.slice()}}}
+$('#bolt').src=icon(0);c=$('#portrait').getContext('2d');kid(11,25,0,0);enter(0);if(!S.hp)emergency();let hpDrainSec=0
+setInterval(()=>{
+ hud()
+ if(care||(dlg.open&&mode===3))return
+ if(S.hp>0){
+  hpDrainSec++
+  if(hpDrainSec>=12){
+   hpDrainSec=0;S.hp=Math.max(0,S.hp-1);save();hud()
+   if(S.hp===0)emergency()
+  }
+ }
+},1000);onresize=()=>{if((innerWidth<720)!=(map.width==216)){let atTable=chair;route=null;clearBuddy();enter(room);if(atTable){chair=atTable;P=[map.width/2+chair*33,map.height-12];T=P.slice()}}}
 
 
 
