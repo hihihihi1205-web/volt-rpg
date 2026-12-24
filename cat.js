@@ -134,11 +134,21 @@ function drawBigCat(cx,by,t,anim,elapsed){
 function catBar(label,val,color){
  return '<div class=meter style="grid-template-columns:46px 1fr 48px">'+label+'<i><em style="--c:'+color+';width:'+val+'%"></em></i>'+val+'%</div>'
 }
+const catGreetings=[
+ '야옹~ 건냥이가 미니마니몬을 반기며 꼬리를 살랑여요!',
+ '골골골… 오늘 공부하면 내가 옆에서 응원해 줄게냥!',
+ '냐앙! 주호박이랑 싸우고 오면 내가 제일 먼저 반겨 줄게!',
+ '야옹~ 혹시 주머니에 츄르 숨긴 거 아니냥?',
+ '식빵 굽는 중… 옴의 법칙은 건냥이도 외웠다냥! (V = 냥R)',
+ '하암~ 네가 오니까 교실이 따뜻해졌다냥!',
+ '톡톡! 건냥이가 미니마니몬 무릎에 턱을 괴었어요!'
+]
 function catPanel(note='',anim='sit'){
  let st=catState()
+ let greet=note||catGreetings[Math.floor(Math.random()*catGreetings.length)]
  panel(st.name+' · 교실 고양이',
   '<canvas id=catScene width=260 height=112 style="width:100%;display:block;margin:4px 0 8px;background:#262b52;border:2px solid #585d87;image-rendering:pixelated"></canvas>'+
-  (note?'<article><b>'+note+'</b></article>':'<article>야옹~ 건냥이가 미니마니몬을 반기며 꼬리를 살랑여요!</article>')+
+  '<article><b>'+greet+'</b></article>'+
   catBar('배부름',st.hunger,'#ffaa44')+
   catBar('목마름',st.thirst,'#49dafa')+
   catBar('기분',st.mood,'#ff77a9')+
