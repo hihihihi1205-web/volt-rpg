@@ -143,11 +143,13 @@ function showScene(picked=-1){
  let body=picked<0
   ?'<article><b>'+friends[i]+'</b><br>'+s.open+'</article><div id=menu>'+s.opts.map((o,k)=>'<button data-opt="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
   :'<article><b>미니마니몬</b><br>'+s.opts[picked][0]+'</article><article><b>'+friends[i]+'</b><br>'+s.opts[picked][1]+'</article><div id=menu><button id=nextTalk>다른 이야기</button></div>'
- let actions='<div id=menu style="margin-top:8px">'+(!room&&visitor<0?'<button id=ramenTogether>같이 라면 먹자! · 20코인</button>':'')+'<button class=gold onclick="start(3,'+i+')">⚡ 대결하기</button><button onclick="start('+[2,0,1][i]+')">같이 공부하기</button></div>'
+ let giftBtn=giftCount()>0?'<button id=giveFriendDrink>음료수 주기 · 보유 '+giftCount()+'개</button>':''
+ let actions='<div id=menu style="margin-top:8px">'+(!room&&visitor<0?'<button id=ramenTogether>같이 라면 먹자! · 20코인</button>':'')+giftBtn+'<button class=gold onclick="start(3,'+i+')">⚡ 대결하기</button><button onclick="start('+[2,0,1][i]+')">같이 공부하기</button></div>'
  panel(friends[i]+' · 찐친 수다',body+actions)
  dlg.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>showScene(+b.dataset.opt))
  if($('#nextTalk'))$('#nextTalk').onclick=()=>{let next=idx;if(scenes.length>1)while(next===idx)next=Math.floor(Math.random()*scenes.length);idx=next;showScene(-1)}
  if($('#ramenTogether'))$('#ramenTogether').onclick=()=>{dlg.close();inviteMeal(i)}
+ if($('#giveFriendDrink'))$('#giveFriendDrink').onclick=()=>giftRest(i,false)
 }
 showScene(-1)}
 let seatPath=[]
