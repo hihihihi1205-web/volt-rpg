@@ -91,17 +91,104 @@ const staffChats=[
  ['가끔은 아무것도 안 하는 시간도 필요하단다.','선생님도요?','특히 선생님이! 오늘만 벌써 쉬라는 말을 열두 번 하고 정작 나는 처음 쉬네.'],
  ['등껍질 베고 자는 게 은근 푹신해.','부러운데요?','내일 미술 시간에 스티로폼으로 하나 만들어 보렴!']
  ]]
+const restBranchFriends=[
+ // 주호박
+ [
+  {open:'으아… 호박도 가끔 누워 있어야 숙성된다고.',opts:[
+   ['숙성이 아니라 그냥 늙은 호박이지~','야! 누워 있는 환자한테 늙크크라니, 포갑다 진짜!'],
+   ['다 나으면 나랑 또 한 판 붙자!','좋지! 이번엔 진짜 안 져 준다!'],
+   ['옆 침대에서 같이 낮잠 잘까?','솜이 선생님한테 둘 다 걸린다~ 얼른 공부나 해라!']
+  ]},
+  {open:'이불 덮으니까 세상 평화롭다… 여기 와이파이도 되나?',opts:[
+   ['병문안 왔더니 와이파이 찾냐?','크크, 현대인은 전파 끊기면 기절한다고!'],
+   ['공부 안 하려고 여기 숨은 거지?','쉿! 비밀이야! 대신 이따 라면 사 줄게.'],
+   ['이불 뺏어 갈까~?','야!! 그러면 진짜 호박 어퍼컷 날아간다!']
+  ]}
+ ],
+ // 번개준
+ [
+  {open:'방전 100% 완료… 지금 내 뇌 속엔 0볼트만 흘러.',opts:[
+   ['어차피 평소에도 저전압이었잖아~','와 진짜 킹받네… 나 회복되면 바로 복수한다!'],
+   ['따뜻한 물 좀 갖다 줄까?','오, 웬일로 다정해? 포도 주스면 더 고맙고!'],
+   ['자고 일어나면 공식 다 까먹을걸?','어, 벌써 옴의 법칙 V가 뭐였는지 가물가물해…']
+  ]},
+  {open:'솜이 선생님 체스판 봤어? 나 아까 10분 만에 기권했잖아.',opts:[
+   ['크크, 실력 차이~ 엘을 가져가!','아 진짜! 너도 한 번 둬 봐, 5분도 못 버틸걸?'],
+   ['선생님 진짜 숨은 고수시더라!','응, 웃으면서 체크메이트 시키시는데 완전 포갑더라…'],
+   ['다음엔 내가 복수해 줄게!','야르! 든든하다! 꼭 이기고 와!']
+  ]}
+ ],
+ // 전류찬
+ [
+  {open:'나 지금 꾀병 아님. 진짜로 천장에서 치즈 라면이 보여.',opts:[
+   ['그건 배고픈 거지 아픈 게 아니잖아!','허억, 냉정한 팩폭… 탕비실 가기엔 다리가 안 떨어져.'],
+   ['내가 컵라면 물 끓여 줄까?','헐, 넌 진짜 내 영혼의 단짝이다!'],
+   ['치즈 몇 장으로 보이는데?','음… 3장? 이거 완전 중증이지?']
+  ]},
+  {open:'여기 누워 있으니까 건냥이 보고 싶다… 걔 지금 뭐 하려나.',opts:[
+   ['분명 또 응가 싸 놨을걸?','으악, 네가 가서 좀 치워 줘라~'],
+   ['아까 네 책상에 올라가 있던데!','대박! 역시 난 선택받은 집사야!'],
+   ['나도 너보다 건냥이가 보고 싶어!','야!! 환자가 옆에 있는데 고양이 편을 드냐!']
+  ]}
+ ]
+]
+const restBranchStaff=[
+ // 피카츄 선생님
+ [
+  {open:'피카~ 배터리 12% 남았구나. 딱 10분만 충전하고 갈게!',opts:[
+   ['선생님도 충전이 필요하세요?','피카! 당연하지~ 아무리 번개 포켓몬도 쉬어야 스파크가 튀는 법이야!'],
+   ['제가 보조배터리 빌려 드릴까요?','하하, 마음만으로도 80%는 충전된 기분이야!'],
+   ['몰래 주무시는 거 다 봤어요!','어허~ 눈을 감고 전기이론을 명상하는 중이었단다!']
+  ]},
+  {open:'이불 속이 너무 따뜻해서 옴의 법칙이고 뭐고 다 잊어버리겠구나~',opts:[
+   ['V = IR 잊으시면 안 되는데요!','피카! 역시 우리 반 에이스답게 바로 튀어나오네!'],
+   ['오늘은 선생님도 휴식 데이예요!','그래~ 가끔은 솜이 선생님 말 듣고 푹 쉬어야 오래 달린단다.'],
+   ['꿈에 저항 기호 나오면 어떡해요?','으악, 꿈에선 제발 탕비실 커피만 나오게 해 다오!']
+  ]}
+ ],
+ // 라이추 선생님
+ [
+  {open:'라이츄~ 1교시부터 열정적으로 뛰었더니 종아리가 찌릿찌릿하구나.',opts:[
+   ['선생님 너무 열심히 하세요!','하하, 전기기기 수업하다 보면 나도 모르게 텐션이 올라간단다!'],
+   ['여기 누워서도 문제 내실 건가요?','음… 그럼 동기속도 공식 하나만— 농담이야, 편히 쉬자!'],
+   ['주호박이 선생님 따라 하다 뻗었대요.','어이쿠, 그 녀석 체력이 나보다 먼저 방전됐구나!']
+  ]},
+  {open:'천장 형광등을 보니 또 효율 계산이 하고 싶어지네… 직업병이야.',opts:[
+   ['선생님 진짜 찐 전기 덕후시네요!','크크, 멋지지 않니? 너희도 곧 그렇게 될 거야!'],
+   ['지금은 그냥 눈 감고 쉬세요~','알았어! 잔소리꾼 제자가 있어서 든든하구나.'],
+   ['저도 천장 보면 공식이 떠올라요.','오, 합격의 징조로구나! 야르!']
+  ]}
+ ],
+ // 꼬부기 선생님
+ [
+  {open:'허허, 등껍질 베고 누우니까 세상에 이런 천국이 따로 없네.',opts:[
+   ['저도 등껍질 하나 갖고 싶어요!','내일 미술 시간에 스티로폼으로 하나 같이 만들어 보자꾸나!'],
+   ['선생님 안경 삐뚤어지셨어요!','어이쿠, 고맙다! 편하게 눕다 보니 안경도 졸았나 보네.'],
+   ['수업 시간에도 누워서 하실래요?','호호, 그러면 전기설비 대신 낮잠설비 시간이 되고 말지!']
+  ]},
+  {open:'가끔은 아무것도 안 하는 시간도 꼭 필요하단다.',opts:[
+   ['그럼 저도 오늘 쉴래요!','어허~ 넌 벌써 세 번째 쉬러 왔잖니!'],
+   ['선생님 말씀이 제일 따뜻해요!','고맙구나. 지칠 땐 언제든 숨 고르고 다시 가면 되는 거야.'],
+   ['그래도 쉬면서 체스 한 판 어때요?','솜이 선생님한테 먼저 배워 오렴. 나도 5분 만에 졌거든~']
+  ]}
+ ]
+]
 function restChat(i,staff){
- let key=(staff?'teacher':'break')+i,lines=(staff?staffChats:restChats)[i]
- function show(){
-  let line=nextLine(key,lines)
+ let key=(staff?'rStaff':'rFriend')+i,scenes=(staff?restBranchStaff:restBranchFriends)[i]
+ let idx=(sequences[key]??0)%scenes.length
+ function show(picked=-1){
+  let s=scenes[idx]
   let giftBtn=giftCount()>0?'<button id=giveRestDrink>음료수 주기 · 보유 '+giftCount()+'개</button>':''
-  panel((staff?teachers:friends)[i]+' · 쉬는 중','<article id=words>'+line[0]+'</article><div id=menu><button id=askRest>'+line[1]+'</button><button id=againRest>다른 이야기</button>'+giftBtn+'<button onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button></div>')
-  $('#askRest').onclick=()=>{$('#words').insertAdjacentHTML('beforeend','<p><b>미니마니몬</b>　'+line[1]+'</p>'+line[2]);$('#askRest').remove()}
-  $('#againRest').onclick=show
+  let body=picked<0
+   ?'<article><b>'+(staff?teachers:friends)[i]+'</b><br>'+s.open+'</article><div id=menu>'+s.opts.map((o,k)=>'<button data-ropt="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
+   :'<article><b>미니마니몬</b><br>'+s.opts[picked][0]+'</article><article><b>'+(staff?teachers:friends)[i]+'</b><br>'+s.opts[picked][1]+'</article><div id=menu><button id=againRest>다른 이야기</button></div>'
+  let footer='<div id=menu style="margin-top:8px">'+giftBtn+'<button onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button></div>'
+  panel((staff?teachers:friends)[i]+' · 쉬는 중',body+footer)
+  dlg.querySelectorAll('[data-ropt]').forEach(b=>b.onclick=()=>show(+b.dataset.ropt))
+  if($('#againRest'))$('#againRest').onclick=()=>{sequences[key]=(idx+1)%scenes.length;idx=sequences[key];show(-1)}
   if($('#giveRestDrink'))$('#giveRestDrink').onclick=()=>giftRest(i,staff)
  }
- show()
+ show(-1)
 }
 const excuses=[
  ['공식만 보면 머리가 빙빙 돌아요.','그럼 오늘은 회전하지 않는 변압기부터 공부할까?'],
