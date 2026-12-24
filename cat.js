@@ -3,16 +3,26 @@ function catState(){
  if(S.cat.name!=='건냥이'){S.cat.name='건냥이';save()}
  if(S.cat.poops==null){S.cat.poops=0;S.cat.fed=0;save()}
  let now=Date.now(),mins=Math.floor((now-(S.cat.updated||now))/60000)
- if(mins>=8){
-  let drop=Math.min(40,Math.floor(mins/8))
-  S.cat.hunger=Math.max(20,S.cat.hunger-drop)
-  S.cat.thirst=Math.max(20,S.cat.thirst-drop)
-  S.cat.mood=Math.max(25,S.cat.mood-Math.floor(drop/2))
-  if(mins>=25&&S.cat.poops<3)S.cat.poops=Math.min(3,S.cat.poops+1)
+ if(mins>=2){
+  let drop=Math.min(60,Math.floor(mins/2))
+  S.cat.hunger=Math.max(10,S.cat.hunger-drop)
+  S.cat.thirst=Math.max(10,S.cat.thirst-drop)
+  S.cat.mood=Math.max(15,S.cat.mood-Math.floor(drop*0.7))
+  if(mins>=10&&S.cat.poops<3)S.cat.poops=Math.min(3,S.cat.poops+1)
   S.cat.updated=now;save()
  }
  return S.cat
 }
+let catLiveSec=0
+setInterval(()=>{
+ if(typeof S==='undefined'||!S.cat)return
+ catLiveSec++
+ let changed=false
+ if(catLiveSec%18===0&&S.cat.hunger>10){S.cat.hunger--;changed=true}
+ if(catLiveSec%20===0&&S.cat.thirst>10){S.cat.thirst--;changed=true}
+ if(catLiveSec%25===0&&S.cat.mood>15){S.cat.mood--;changed=true}
+ if(changed){S.cat.updated=Date.now();save()}
+},1000)
 let catX=null,catY=null,catTX=null,catTY=null,catDir=1,catNext=0,catHappyUntil=0
 function catHome(){
  let w=map.width,h=map.height
@@ -97,7 +107,8 @@ function drawCat(t){
  let moving=Math.hypot(catTX-catX,catTY-catY)>1
  let mode=t<catHappyUntil?'happy':moving?'walk':(st.mood>45?'sit':'sleep')
  drawCatSprite(catX,catY,t,catDir,mode)
- tag(catX,catY-16,st.name+(st.poops?' 💩':''),yell,40)
+ let icon=st.poops?' 💩':st.hunger<=40?' 🍚':st.thirst<=40?' 💧':st.mood<=40?' 😿':''
+ tag(catX,catY-16,st.name+icon,yell,40)
 }
 function catHit(x,y){
  return room===0&&catX!==null&&Math.hypot(x-catX,y+6-catY)<20
