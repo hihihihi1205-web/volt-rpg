@@ -67,9 +67,11 @@ function restChat(i,staff){
  let key=(staff?'teacher':'break')+i,lines=(staff?staffChats:restChats)[i]
  function show(){
   let line=nextLine(key,lines)
-  panel((staff?teachers:friends)[i]+' · 쉬는 중','<article id=words>'+line[0]+'</article><div id=menu><button id=askRest>'+line[1]+'</button><button id=againRest>다른 이야기</button><button onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button></div>')
+  let giftBtn=giftCount()>0?'<button id=giveRestDrink>음료수 주기 · 보유 '+giftCount()+'개</button>':''
+  panel((staff?teachers:friends)[i]+' · 쉬는 중','<article id=words>'+line[0]+'</article><div id=menu><button id=askRest>'+line[1]+'</button><button id=againRest>다른 이야기</button>'+giftBtn+'<button onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button></div>')
   $('#askRest').onclick=()=>{$('#words').insertAdjacentHTML('beforeend','<p><b>미니마니몬</b>　'+line[1]+'</p>'+line[2]);$('#askRest').remove()}
   $('#againRest').onclick=show
+  if($('#giveRestDrink'))$('#giveRestDrink').onclick=()=>giftRest(i,staff)
  }
  show()
 }
