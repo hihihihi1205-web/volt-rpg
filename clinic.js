@@ -104,7 +104,7 @@ function renderChessBoard(board,sel=null,moved=null){
  return html+'</div>'
 }
 function chessPuzzle(pidx){
- let idx=pidx??((sequences.cpuz??0)%chessPuzzles.length)
+ let idx=pidx??Math.floor(Math.random()*chessPuzzles.length)
  let p=chessPuzzles[idx],sel=null,moved=null,step=0,busy=false,note='',curBoard={...p.board}
  function draw(){
   let done=moved&&(moved.ok&&step>=p.steps.length||!moved.ok)
@@ -135,7 +135,7 @@ function chessPuzzle(pidx){
    }
   })
   if($('#retryCpuz'))$('#retryCpuz').onclick=()=>{sel=null;moved=null;step=0;busy=false;note='';curBoard={...p.board};draw()}
-  if($('#nextCpuz'))$('#nextCpuz').onclick=()=>{sequences.cpuz=(idx+1)%chessPuzzles.length;chessPuzzle(sequences.cpuz)}
+  if($('#nextCpuz'))$('#nextCpuz').onclick=()=>{let next=idx;if(chessPuzzles.length>1)while(next===idx)next=Math.floor(Math.random()*chessPuzzles.length);chessPuzzle(next)}
  }
  draw()
 }
