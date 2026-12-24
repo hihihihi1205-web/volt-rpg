@@ -103,6 +103,7 @@ $('#tags').onpointerup=e=>{
  if(!arrivalInput())return
  let now=performance.now();if(now-lastTagTap<450)return;lastTagTap=now
  e.preventDefault();e.stopPropagation()
+ if(j===40)return catPanel()
  if(j>=20)return restChat(j%10,j<30);if(route||mealBusy()||care)return;if(j>=10)return meet(j-10);let a=spots[j];if(a)a[3]()
 }
 function enter(i,via=false){previous="";seatPath=[];chairTarget=chair=0;
@@ -121,7 +122,7 @@ hud();draw(performance.now())}
 nav.onclick=e=>{let now=performance.now();if(now-lastNavTap<450)return;lastNavTap=now;let i=[...nav.children].indexOf(e.target.closest('button'));if(i>=0)go(i)}
 function draw(t){labelFrame++;schoolTick(t);prepareFaculty();
 c=map.getContext('2d');c.resetTransform();roomArt();visits();staffVisits();wardDraw();if(care){patientArt(t);drawGetWell(t)}else if(chair)drawChair();else if(!seated)kid(...P,0,t,P.join()!=T.join())
-drawBuddy(t)
+drawBuddy(t);drawCat(t)
 spots.forEach(([x,y,s],j)=>{
  if(room||j!==0)tag(x,y-(y==60?48:y==50?38:!room?37:room===1?55:room===4?36:46),s,white,j)
 })
@@ -134,6 +135,7 @@ map.onpointerdown=e=>{mapDown={id:e.pointerId,x:e.clientX,y:e.clientY}}
 map.onpointermove=e=>{if(mapDown&&mapDown.id===e.pointerId&&Math.hypot(e.clientX-mapDown.x,e.clientY-mapDown.y)>10)mapDown=null}
 map.onpointercancel=()=>{mapDown=null}
 map.onpointerup=e=>{if(!mapDown||mapDown.id!==e.pointerId)return;let d0=Math.hypot(e.clientX-mapDown.x,e.clientY-mapDown.y);mapDown=null;if(d0>10)return;if(!arrivalInput())return;let now=performance.now();if(now-lastTagTap<400)return;lastTagTap=now;let a=map.getBoundingClientRect(),x=(e.clientX-a.left)*map.width/a.width,y=(e.clientY-a.top)*map.height/a.height,[d,s]=closest(x,y+13)
+if(catHit(x,y))return catPanel()
 if(room===4){let guest=restingAt(x,y);if(guest)return restChat(guest.i,guest.staff);let i=patientAt(x,y);if(i>=0)return patientTalk(i)}
 if(care)return
 let f=walking.findIndex(p=>p&&Math.hypot(x-p[0],y+13-p[1])<15);if(f>=0)return meet(f)
