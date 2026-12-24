@@ -41,36 +41,26 @@ function drawPoop(x,y){
   '.###.'
  ].join('/'),{'#':'#5a3825',o:'#8d5a38'})
 }
+const catImg=new Image();catImg.src='cat-calico.png?v=1'
 function drawCatSprite(x,y,t,dir=1,mode='sit'){
  c.save();c.translate(Math.round(x),Math.round(y));if(dir<0)c.scale(-1,1)
- r(-8,-1,17,3,'#31193155')
- let bob=mode==='happy'?Math.round(Math.abs(Math.sin(t/95))*4):mode==='walk'?Math.round(Math.abs(Math.sin(t/180))*1):0
- let wag=Math.sin(t/(mode==='happy'?110:340))>0?1:0
- c.translate(0,-bob)
- // tail
- if(wag){r(-11,-10,3,2,ink);r(-10,-9,2,1,'#ff9e43');r(-9,-7,3,3,ink);r(-8,-6,2,2,'#ff9e43')}
- else{r(-11,-7,3,2,ink);r(-10,-6,2,1,'#ff9e43');r(-9,-6,3,3,ink);r(-8,-5,2,2,'#ff9e43')}
- let blink=Math.sin(t/1650)>0.96||mode==='sleep'
- let p={'#':ink,o:'#ff9e43',d:'#d97028',w:'#fff6e0',p:'#ff8fb1',e:blink?'#d97028':ink}
- dot(-8,-15,[
-  '.##...##......',
-  '#po#.#op#.....',
-  '#oododdo#.....',
-  '#oewowwe#.....',
-  '#oowpwoo#.....',
-  '.##ooo##......',
-  '..#owooo###...',
-  '..#oodoodo#...',
-  '..#owowooo#...',
-  '..#oo#.#oo#...',
-  '..##...##.....'
- ].join('/'),p)
+ r(-8,-2,17,3,'#31193155')
+ let bob=mode==='happy'?Math.round(Math.abs(Math.sin(t/95))*4):mode==='walk'?Math.round(Math.abs(Math.sin(t/180))*1.5):0
+ let sx=mode==='walk'?1+Math.sin(t/180)*0.04:1+Math.sin(t/520)*0.025
+ let sy=mode==='walk'?1-Math.sin(t/180)*0.04:1-Math.sin(t/520)*0.025
+ c.translate(0,-bob);c.scale(sx,sy)
+ if(catImg.complete&&catImg.naturalWidth){
+  c.imageSmoothingEnabled=false
+  c.drawImage(catImg,-11,-24,22,25)
+ }else{
+  box(-7,-14,14,12,'#fff5de');r(-7,-14,5,5,'#f39c4b');r(2,-14,5,5,'#6b4430')
+ }
  c.restore()
  if(mode==='happy'||t<catHappyUntil){
-  let hy=Math.round(y-19-Math.abs(Math.sin(t/140))*3)
+  let hy=Math.round(y-26-Math.abs(Math.sin(t/140))*3)
   dot(Math.round(x-2),hy,'.#.#./#####/.###./..#..',{'#':'#ff6b9d'})
  }else if(mode==='sleep'){
-  r(Math.round(x+4),Math.round(y-18-Math.sin(t/500)*2),3,1,'#bfe3ff')
+  r(Math.round(x+5),Math.round(y-24-Math.sin(t/500)*2),3,1,'#bfe3ff')
  }
 }
 function drawCat(t){
@@ -82,7 +72,7 @@ function drawCat(t){
  let moving=Math.hypot(catTX-catX,catTY-catY)>1
  let mode=t<catHappyUntil?'happy':moving?'walk':(st.mood>45?'sit':'sleep')
  drawCatSprite(catX,catY,t,catDir,mode)
- tag(catX,catY-19,st.name+(st.poops?' 💩':''),yell,40)
+ tag(catX,catY-25,st.name+(st.poops?' 💩':''),yell,40)
 }
 function catHit(x,y){
  return room===0&&catX!==null&&Math.hypot(x-catX,y+6-catY)<20
@@ -97,98 +87,22 @@ function drawHeartBig(x,y,s=2,col='#ff6b9d'){
  ].join('/').split('/').map(row=>row.split('').map(ch=>ch==='#'.repeat(1)?'#'.repeat(s):'.'.repeat(s)).join('')).join('/'),{'#':col})
 }
 function drawBigCat(cx,by,t,anim,elapsed){
- let o='#ffa44a',ol='#331d2d',cr='#fff5de',st='#d46822',pk='#ff90b3',bk='#251933',wh='#ffffff'
- let blink=Math.sin(t/1800)>0.96
- let isEat=anim==='eat',isDrink=anim==='drink',isPlay=anim==='play',isPet=anim==='pet',isClean=anim==='clean'
- let dip=(isEat||isDrink)?Math.sin(elapsed/180)>0?1:0:0
- let headDX=isEat||isDrink?14+dip*4:isPlay?Math.round(Math.sin(elapsed/240)*8):0
- let headDY=isEat||isDrink?14+dip*7:isPlay?-Math.round(Math.abs(Math.sin(elapsed/210))*8):isPet?Math.round(Math.sin(elapsed/220)*1.5):0
- let bodyHop=isPlay?Math.round(Math.abs(Math.sin(elapsed/210))*11):Math.round(Math.sin(t/380)*1)
+ let isEat=anim==='eat',isDrink=anim==='drink',isPlay=anim==='play',isPet=anim==='pet'
+ let dip=(isEat||isDrink)?Math.sin(elapsed/175):0
+ let dx=isEat||isDrink?14+Math.round(Math.max(0,dip)*6):isPlay?Math.round(Math.sin(elapsed/220)*14):0
+ let hop=isPlay?Math.round(Math.abs(Math.sin(elapsed/200))*15):0
+ let rot=isEat||isDrink?Math.max(0,dip)*0.18:isPet?Math.sin(elapsed/210)*0.07:isPlay?Math.sin(elapsed/220)*0.09:0
+ let sx=isPlay?1+Math.cos(elapsed/200)*0.05:isEat||isDrink?1+Math.max(0,dip)*0.04:1+Math.sin(t/520)*0.025
+ let sy=isPlay?1-Math.cos(elapsed/200)*0.05:isEat||isDrink?1-Math.max(0,dip)*0.04:1-Math.sin(t/520)*0.025
  // ground shadow
- c.fillStyle='#31193155';c.fillRect(cx-34,by-2,68,6)
- // wagging striped tail
- let tw=Math.sin(t/(isPlay||isPet?120:320))
- c.save();c.translate(cx-26,by-14-bodyHop)
- for(let i=0;i<7;i++){
-  let tx=-i*5,ty=-i*4-Math.round(tw*Math.sin(i*0.5)*5)
-  c.fillStyle=ol;c.fillRect(tx-4,ty-4,10,10)
-  c.fillStyle=i%2?st:o;c.fillRect(tx-2,ty-2,6,6)
- }
- c.restore()
- // body
- c.save();c.translate(cx,by-bodyHop)
- // paws back/bottom
- c.fillStyle=ol;c.fillRect(-26,-10,16,10);c.fillRect(8,-10,16,10)
- c.fillStyle=cr;c.fillRect(-24,-8,12,6);c.fillRect(10,-8,12,6)
- // torso
- c.fillStyle=ol;c.fillRect(-26,-36,52,28)
- c.fillStyle=o;c.fillRect(-24,-34,48,24)
- // cream chest/belly bib
- c.fillStyle=cr;c.fillRect(-10,-30,22,20)
- // tabby side stripes
- c.fillStyle=st;c.fillRect(-22,-30,10,4);c.fillRect(-22,-22,8,4);c.fillRect(14,-28,8,4)
- // front paw wave when playing
- if(isPlay){
-  let py=-36-Math.round(Math.abs(Math.sin(elapsed/150))*14)
-  c.fillStyle=ol;c.fillRect(16,py,14,14)
-  c.fillStyle=cr;c.fillRect(18,py+2,10,10)
-  c.fillStyle=pk;c.fillRect(20,py+4,6,5)
- }
- // collar + little bell!
- c.fillStyle='#e84a5f';c.fillRect(-14,-35,30,5)
- c.fillStyle=ol;c.fillRect(-2,-32,8,8)
- c.fillStyle='#ffe34c';c.fillRect(0,-30,4,4)
- c.restore()
- // head
- let hx=cx+headDX,hy=by-52-bodyHop+headDY
- c.save();c.translate(hx,hy)
- // ears
- c.fillStyle=ol
- c.fillRect(-24,-22,16,16);c.fillRect(10,-22,16,16)
- c.fillStyle=o
- c.fillRect(-22,-20,12,14);c.fillRect(12,-20,12,14)
- c.fillStyle=pk
- c.fillRect(-19,-16,6,8);c.fillRect(15,-16,6,8)
- // rounded fluffy head
- c.fillStyle=ol
- c.fillRect(-26,-10,54,32);c.fillRect(-22,-14,46,4);c.fillRect(-22,22,46,4)
- c.fillStyle=o
- c.fillRect(-24,-8,50,28);c.fillRect(-20,-12,42,4);c.fillRect(-20,20,42,4)
- // cream muzzle
- c.fillStyle=cr
- c.fillRect(-12,6,26,14)
- // tabby M stripes on forehead
- c.fillStyle=st
- c.fillRect(-10,-12,4,8);c.fillRect(-2,-12,4,10);c.fillRect(6,-12,4,8)
- // rosy cheeks
- c.fillStyle='#ff9db8'
- c.fillRect(-22,8,8,5);c.fillRect(16,8,8,5)
- // whiskers
- c.fillStyle='#4a3140'
- c.fillRect(-30,8,6,2);c.fillRect(-30,12,6,2)
- c.fillRect(26,8,6,2);c.fillRect(26,12,6,2)
- // eyes
- if(isPet||isEat||isClean||anim==='happy'){
-  // happy ^ ^ eyes
-  c.fillStyle=bk
-  c.fillRect(-16,0,4,2);c.fillRect(-12,-2,4,2);c.fillRect(-8,0,4,2)
-  c.fillRect(6,0,4,2);c.fillRect(10,-2,4,2);c.fillRect(14,0,4,2)
- }else if(blink){
-  c.fillStyle=bk;c.fillRect(-16,2,10,2);c.fillRect(8,2,10,2)
- }else{
-  // big sparkling round eyes
-  c.fillStyle=bk;c.fillRect(-17,-2,11,11);c.fillRect(8,-2,11,11)
-  c.fillStyle=wh;c.fillRect(-15,-1,4,4);c.fillRect(10,-1,4,4)
-  c.fillRect(-10,5,2,2);c.fillRect(15,5,2,2)
- }
- // nose + mouth
- c.fillStyle=pk;c.fillRect(-2,7,6,4)
- c.fillStyle=bk
- if(isEat&&dip){
-  // munching open mouth!
-  c.fillRect(-3,12,8,5);c.fillStyle=pk;c.fillRect(-1,14,4,2)
- }else{
-  c.fillRect(-6,12,4,2);c.fillRect(-2,14,4,2);c.fillRect(2,12,4,2)
+ c.fillStyle='#31193155';c.fillRect(cx+dx-32,by-2,64,6)
+ c.save()
+ c.translate(cx+dx,by-hop)
+ c.rotate(rot)
+ c.scale(sx,sy)
+ c.imageSmoothingEnabled=false
+ if(catImg.complete&&catImg.naturalWidth){
+  c.drawImage(catImg,-37,-84,74,84)
  }
  c.restore()
 }
