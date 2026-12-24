@@ -270,12 +270,12 @@ function giftBag(i){
 function giftRest(i,staff){
  let name=(staff?teachers:friends)[i]
  if(!giftCount())return panel(name+' · 음료수 주기','<p>가방에 음료수가 없어요. 탕비실 자판기에서 병문안용 음료를 살 수 있어요.</p><button class=gold onclick="goGiftShop()">탕비실 가기</button>')
- panel(name+'에게 음료수 주기','<p>미리 사 둔 음료를 건네 드려요. (+15 EXP)</p><div id=menu>'+food[0].map((drink,j)=>S.gifts[j]?'<button data-give-rest="'+j+'">'+drink+' · '+S.gifts[j]+'개</button>':'').join('')+'</div><button onclick="dlg.close()">다음에</button>')
+ panel(name+'에게 음료수 주기','<p>미리 사 둔 음료를 건네 드려요. (+1 EXP)</p><div id=menu>'+food[0].map((drink,j)=>S.gifts[j]?'<button data-give-rest="'+j+'">'+drink+' · '+S.gifts[j]+'개</button>':'').join('')+'</div><button onclick="dlg.close()">다음에</button>')
  dlg.querySelectorAll('[data-give-rest]').forEach(b=>b.onclick=()=>{
   let j=Number(b.dataset.giveRest)
   if(!b.isConnected||!S.gifts[j])return
-  S.gifts[j]--;S.xp+=15;sfx('prize',.6,1.45);save();hud()
+  S.gifts[j]--;S.xp+=1;sfx('prize',.6,1.45);save();hud()
   let reply=staff?['피카! 딱 피곤했는데 정말 고맙구나! 이제 배터리 100%야!','라이츄~ 시원한 거 마시고 다시 열정 수업할 수 있겠다! 고마워!','허허, 안경 너머로 감동이 번지네. 고마워, 미니마니몬!'][i]:['대결 안 했는데도 챙겨 주다니… 감동이야!','와, 딱 목말랐어! 다음에 내가 라면 살게!','내가 제일 좋아하는 맛! 역시 미니마니몬 최고야!'][i]
-  panel(name+'에게 선물 완료','<article><b>'+name+'</b><br>'+food[0][j]+'?! '+reply+'</article><p>다정함 보너스 <b>+15 EXP</b> · 남은 음료 '+giftCount()+'개</p><button class=gold onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button>')
+  panel(name+'에게 선물 완료','<article><b>'+name+'</b><br>'+food[0][j]+'?! '+reply+'</article><p>다정함 보너스 <b>+1 EXP</b> · 남은 음료 '+giftCount()+'개</p><button class=gold onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button>')
  })
 }
