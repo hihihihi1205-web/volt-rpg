@@ -41,26 +41,51 @@ function drawPoop(x,y){
   '.###.'
  ].join('/'),{'#':'#5a3825',o:'#8d5a38'})
 }
-const catImg=new Image();catImg.src='cat-calico.png?v=1'
+function drawCalicoDot(x,y,t,scale=1,mode='sit'){
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale)
+ let blink=Math.sin(t/1700)>0.96||mode==='sleep'
+ let wag=Math.sin(t/(mode==='play'||mode==='pet'?110:340))>0?1:0
+ // tail (thick ink outline, flat calico blocks)
+ if(wag){r(-10,-9,3,3,ink);r(-9,-8,1,1,'#f28f3b');r(-9,-6,3,3,ink);r(-8,-5,1,1,'#5c3d2e')}
+ else{r(-10,-6,3,3,ink);r(-9,-5,1,1,'#f28f3b');r(-8,-5,3,3,ink);r(-7,-4,1,1,'#5c3d2e')}
+ let p={
+  '#':ink,
+  w:'#fff6e0',
+  o:'#f28f3b',
+  b:'#5c3d2e',
+  p:'#ff8fb1',
+  y:'#ffe34c',
+  e:blink?'#5c3d2e':ink
+ }
+ let happyEye=(mode==='pet'||mode==='eat'||mode==='happy'||mode==='clean')
+ let face=[
+  '.##....##.',
+  '#po#..#bp#',
+  '#oowwwbbb#',
+  happyEye?'#owwwwwwo#':'#oewwwweb#',
+  '#owwpwwwo#',
+  '.##yyyy##.',
+  '.#wwyyww#.',
+  '.#owwwwo#.',
+  '.#wwooww#.',
+  '..##..##..'
+ ]
+ dot(-5,-10,face.join('/'),p)
+ if(happyEye){r(-3,-7,2,1,ink);r(2,-7,2,1,ink)}
+ c.restore()
+}
 function drawCatSprite(x,y,t,dir=1,mode='sit'){
  c.save();c.translate(Math.round(x),Math.round(y));if(dir<0)c.scale(-1,1)
- r(-8,-2,17,3,'#31193155')
- let bob=mode==='happy'?Math.round(Math.abs(Math.sin(t/95))*4):mode==='walk'?Math.round(Math.abs(Math.sin(t/180))*1.5):0
- let sx=mode==='walk'?1+Math.sin(t/180)*0.04:1+Math.sin(t/520)*0.025
- let sy=mode==='walk'?1-Math.sin(t/180)*0.04:1-Math.sin(t/520)*0.025
- c.translate(0,-bob);c.scale(sx,sy)
- if(catImg.complete&&catImg.naturalWidth){
-  c.imageSmoothingEnabled=false
-  c.drawImage(catImg,-11,-24,22,25)
- }else{
-  box(-7,-14,14,12,'#fff5de');r(-7,-14,5,5,'#f39c4b');r(2,-14,5,5,'#6b4430')
- }
+ r(-7,-1,15,3,'#31193155')
+ let bob=mode==='happy'?Math.round(Math.abs(Math.sin(t/95))*4):mode==='walk'?Math.round(Math.abs(Math.sin(t/180))*1):0
+ c.translate(0,-bob)
+ drawCalicoDot(0,0,t,1,mode)
  c.restore()
  if(mode==='happy'||t<catHappyUntil){
-  let hy=Math.round(y-26-Math.abs(Math.sin(t/140))*3)
+  let hy=Math.round(y-16-Math.abs(Math.sin(t/140))*3)
   dot(Math.round(x-2),hy,'.#.#./#####/.###./..#..',{'#':'#ff6b9d'})
  }else if(mode==='sleep'){
-  r(Math.round(x+5),Math.round(y-24-Math.sin(t/500)*2),3,1,'#bfe3ff')
+  r(Math.round(x+4),Math.round(y-15-Math.sin(t/500)*2),3,1,'#bfe3ff')
  }
 }
 function drawCat(t){
@@ -72,7 +97,7 @@ function drawCat(t){
  let moving=Math.hypot(catTX-catX,catTY-catY)>1
  let mode=t<catHappyUntil?'happy':moving?'walk':(st.mood>45?'sit':'sleep')
  drawCatSprite(catX,catY,t,catDir,mode)
- tag(catX,catY-25,st.name+(st.poops?' 💩':''),yell,40)
+ tag(catX,catY-16,st.name+(st.poops?' 💩':''),yell,40)
 }
 function catHit(x,y){
  return room===0&&catX!==null&&Math.hypot(x-catX,y+6-catY)<20
@@ -90,21 +115,10 @@ function drawBigCat(cx,by,t,anim,elapsed){
  let isEat=anim==='eat',isDrink=anim==='drink',isPlay=anim==='play',isPet=anim==='pet'
  let dip=(isEat||isDrink)?Math.sin(elapsed/175):0
  let dx=isEat||isDrink?14+Math.round(Math.max(0,dip)*6):isPlay?Math.round(Math.sin(elapsed/220)*14):0
- let hop=isPlay?Math.round(Math.abs(Math.sin(elapsed/200))*15):0
- let rot=isEat||isDrink?Math.max(0,dip)*0.18:isPet?Math.sin(elapsed/210)*0.07:isPlay?Math.sin(elapsed/220)*0.09:0
- let sx=isPlay?1+Math.cos(elapsed/200)*0.05:isEat||isDrink?1+Math.max(0,dip)*0.04:1+Math.sin(t/520)*0.025
- let sy=isPlay?1-Math.cos(elapsed/200)*0.05:isEat||isDrink?1-Math.max(0,dip)*0.04:1-Math.sin(t/520)*0.025
+ let hop=isPlay?Math.round(Math.abs(Math.sin(elapsed/200))*14):0
  // ground shadow
- c.fillStyle='#31193155';c.fillRect(cx+dx-32,by-2,64,6)
- c.save()
- c.translate(cx+dx,by-hop)
- c.rotate(rot)
- c.scale(sx,sy)
- c.imageSmoothingEnabled=false
- if(catImg.complete&&catImg.naturalWidth){
-  c.drawImage(catImg,-37,-84,74,84)
- }
- c.restore()
+ c.fillStyle='#31193155';c.fillRect(cx+dx-28,by-2,56,6)
+ drawCalicoDot(cx+dx,by-hop,t,4.5,anim)
 }
 function catBar(label,val,color){
  return '<div class=meter style="grid-template-columns:46px 1fr 48px">'+label+'<i><em style="--c:'+color+';width:'+val+'%"></em></i>'+val+'%</div>'
