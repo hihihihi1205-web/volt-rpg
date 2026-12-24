@@ -87,7 +87,12 @@ function tag(x,y,s,f=white,j=-1){
  if(node.py!==top){node.py=top;node.style.top=top*100+'%'}
  node.frame=labelFrame;return ''
 }
-$('#tags').onpointerdown=e=>{if(!arrivalInput())return;let j=+e.target.dataset.j;if(j>=20)return restChat(j%10,j<30);if(route||mealBusy()||care)return;if(j>=10)return meet(j-10);let a=spots[j];if(a)a[3]()}
+$('#tags').onpointerdown=e=>{
+ e.preventDefault();e.stopPropagation();
+ let el=e.target.closest('[data-j]');if(!el||!arrivalInput())return
+ let now=performance.now();if(now-lastTagTap<320)return;lastTagTap=now
+ let j=+el.dataset.j;if(j>=20)return restChat(j%10,j<30);if(route||mealBusy()||care)return;if(j>=10)return meet(j-10);let a=spots[j];if(a)a[3]()
+}
 function enter(i,via=false){previous="";seatPath=[];chairTarget=chair=0;
 seated=i===0&&!via;room=i;let small=innerWidth<720,w=map.width=small?216:352,h=map.height=small?194:i===0||i===4?182:164,m=w/2;base=small?133:115
 if(!nav.children.length)nav.innerHTML=rooms.map((s,j)=>'<button class="'+(j==i?'gold':'')+'">'+img(j===4?6:j+1)+s+'</button>').join('')
@@ -101,7 +106,7 @@ if(i===1)P=[m-32,base+42];T=P.slice();if(via){P=[w-27,62];T=[w-27,82]}else if(se
 $('#act').innerHTML=['⚡ 대결하기','배지 도전','음료 고르기','손 씻기','침대에서 쉬기'][i];$('#act').onclick=()=>!arrivalInput()?null:i==1?challenges():spots[0][3]()
 let board=$('#board');board.style.top=13/h*100+'%';board.style.height=35/h*100+'%';board.innerHTML=['전기기능사','교 무 실','충전 타임','화 장 실','보 건 실'][i]+'<b>'+['V = IR　P = VI','QUIZ ★ 5 / 5','EXP × 1.5','손 씻기 30초','HP +2 / 초'][i]+'</b>';board.onclick=i?()=>$("#act").click():notes
 hud();draw(performance.now())}
-nav.onclick=e=>{let i=[...nav.children].indexOf(e.target.closest('button'));if(i>=0)go(i)}
+nav.onclick=e=>{let now=performance.now();if(now-lastNavTap<320)return;lastNavTap=now;let i=[...nav.children].indexOf(e.target.closest('button'));if(i>=0)go(i)}
 function draw(t){labelFrame++;schoolTick(t);prepareFaculty();
 c=map.getContext('2d');c.resetTransform();roomArt();visits();staffVisits();wardDraw();if(care){patientArt(t);drawGetWell(t)}else if(chair)drawChair();else if(!seated)kid(...P,0,t,P.join()!=T.join())
 drawBuddy(t)
@@ -113,7 +118,7 @@ for(let [key,node] of labelNodes)if(node.frame!==labelFrame){node.remove();label
 }
 function closest(x,y){return spots.map(a=>[Math.hypot(a[0]-x,a[1]-y),a]).sort((a,b)=>a[0]-b[0])[0]}
 function clamp(x,y){return [Math.max(12,Math.min(map.width-12,x)),Math.max(62,Math.min(map.height-3,y))]}
-map.onpointerdown=e=>{if(!arrivalInput())return;let a=map.getBoundingClientRect(),x=(e.clientX-a.left)*map.width/a.width,y=(e.clientY-a.top)*map.height/a.height,[d,s]=closest(x,y+13)
+map.onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(!arrivalInput())return;let now=performance.now();if(now-lastTagTap<220)return;let a=map.getBoundingClientRect(),x=(e.clientX-a.left)*map.width/a.width,y=(e.clientY-a.top)*map.height/a.height,[d,s]=closest(x,y+13)
 if(room===4){let guest=restingAt(x,y);if(guest)return restChat(guest.i,guest.staff);let i=patientAt(x,y);if(i>=0)return patientTalk(i)}
 if(care)return
 let f=walking.findIndex(p=>p&&Math.hypot(x-p[0],y+13-p[1])<15);if(f>=0)return meet(f)
@@ -144,7 +149,9 @@ if(seatPath.length&&P[0]===T[0]&&P[1]===T[1]){if(seatPath[0]===null){seated=true
 if(chairTarget&&P[0]===T[0]&&P[1]===T[1]){chair=chairTarget;chairTarget=0}
 if(P[1]<67&&Math.abs(P[0]-map.width+27)<13)return go((room+1)%rooms.length)
 draw(performance.now())},40)
-function panel(s,html){held={};dlg.innerHTML='<div class=row><b>'+s+'</b><button class=push aria-label="닫기" onclick="dlg.close()">✕</button></div>'+html;if(!dlg.open)dlg.showModal()}
+let panelOpenedAt=0,lastTagTap=0,lastNavTap=0
+dlg.addEventListener('click',e=>{if(performance.now()-panelOpenedAt<320){e.preventDefault();e.stopPropagation()}},true)
+function panel(s,html){held={};panelOpenedAt=performance.now();dlg.innerHTML='<div class=row><b>'+s+'</b><button class=push aria-label="닫기" onclick="dlg.close()">✕</button></div>'+html;if(!dlg.open)dlg.showModal()}
 function notes(){panel('칠판 · 핵심 공식', ['V = IR　·　P = VI　·　T = 1/f<br>전압 V　전류 A　저항 Ω　전력 W','V₁/V₂ = N₁/N₂　(이상 변압기)<br>동기속도 = 120 × 주파수(Hz) ÷ 극수 (rpm)','R = ρL/A　·　길이에 비례, 단면적에 반비례<br>절연저항 MΩ　전력량 kWh'].map((s,i)=>'<article><b>전기'+sub[i]+'</b><br>'+s+'</article>').join(''))}
 function profile(){panel('미니마니몬 · '+title(),'<p><b>'+rank().name+' 단계</b> · 상대 HP '+rank().hp+' · 반격 '+rank().hit+'</p><p>승리 보너스 '+rank().coins+' 코인 · '+rank().bonus+' EXP</p><p>'+S.w+'승 '+S.l+'패　누적 '+S.xp+' EXP</p><p>Lv.3 스파크 파이터 / Lv.6 전기기능사 마스터</p><button onclick="walkToDesk();dlg.close()">자리 앉기</button> <button onclick="start(4)">오답 복습</button> <button onclick="notes()">공식 보기</button>')}
 const recovery=[30,40,50]
