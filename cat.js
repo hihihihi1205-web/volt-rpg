@@ -1,11 +1,14 @@
 function catState(){
- if(!S.cat)S.cat={name:'치즈냥',hunger:80,thirst:80,mood:85,pets:0,updated:Date.now()}
+ if(!S.cat)S.cat={name:'건냥이',hunger:80,thirst:80,mood:85,pets:0,poops:0,fed:0,updated:Date.now()}
+ if(S.cat.name==='치즈냥'){S.cat.name='건냥이';save()}
+ if(S.cat.poops==null){S.cat.poops=0;S.cat.fed=0;save()}
  let now=Date.now(),mins=Math.floor((now-(S.cat.updated||now))/60000)
  if(mins>=8){
   let drop=Math.min(40,Math.floor(mins/8))
   S.cat.hunger=Math.max(20,S.cat.hunger-drop)
   S.cat.thirst=Math.max(20,S.cat.thirst-drop)
   S.cat.mood=Math.max(25,S.cat.mood-Math.floor(drop/2))
+  if(mins>=25&&S.cat.poops<3)S.cat.poops=Math.min(3,S.cat.poops+1)
   S.cat.updated=now;save()
  }
  return S.cat
@@ -63,13 +66,25 @@ function drawCatSprite(x,y,t,dir=1,mode='sit'){
   r(Math.round(x+4),Math.round(y-18-Math.sin(t/500)*2),3,1,'#bfe3ff')
  }
 }
+function drawPoop(x,y){
+ dot(Math.round(x-3),Math.round(y-5),[
+  '..#..',
+  '.###.',
+  '#####',
+  '#ooo#',
+  '.###.'
+ ].join('/'),{'#':'#5a3825',o:'#8d5a38'})
+}
 function drawCat(t){
  if(room!==0)return
  catTick(t)
+ let st=catState()
+ let [hx,hy]=catHome()
+ for(let k=0;k<(st.poops||0);k++)drawPoop(hx-18+k*9,hy+6)
  let moving=Math.hypot(catTX-catX,catTY-catY)>1
- let mode=t<catHappyUntil?'happy':moving?'walk':(catState().mood>45?'sit':'sleep')
+ let mode=t<catHappyUntil?'happy':moving?'walk':(st.mood>45?'sit':'sleep')
  drawCatSprite(catX,catY,t,catDir,mode)
- tag(catX,catY-18,catState().name,yell,40)
+ tag(catX,catY-18,st.name+(st.poops?' 💩':''),yell,40)
 }
 function catHit(x,y){
  return room===0&&catX!==null&&Math.hypot(x-catX,y+6-catY)<16
@@ -85,12 +100,14 @@ function catPanel(note='',anim='sit'){
   catBar('배부름',st.hunger,'#ffaa44')+
   catBar('목마름',st.thirst,'#49dafa')+
   catBar('기분',st.mood,'#ff77a9')+
+  (st.poops?'<p style="margin:4px 0 0;color:#ffcf66"><b>응가가 '+st.poops+'개 있어요! 얼른 치워 주세요 💩</b></p>':'')+
   '<div id=menu style="grid-template-columns:1fr 1fr;display:grid;gap:7px;margin-top:10px">'+
    '<button id=catFeed>🍚 밥 주기<br><small>+10 EXP</small></button>'+
    '<button id=catWater>💧 물 주기<br><small>+8 EXP</small></button>'+
    '<button id=catPlay>🧶 놀아 주기<br><small>+12 EXP</small></button>'+
    '<button id=catPet>🐾 쓰다듬기<br><small>+5 EXP</small></button>'+
   '</div>'+
+  '<button id=catClean style="width:100%;margin-top:7px"'+(st.poops?' class=gold':'')+'>💩 응가 치우기 '+(st.poops?'('+st.poops+'개 · +15 EXP)':'(깨끗함)')+'</button>'+
   '<div class=row style="margin-top:8px"><button id=catRename>이름 바꾸기</button><button class="gold push" onclick="dlg.close()">닫기</button></div>'
  )
  let cs=$('#catScene'),start=performance.now()
@@ -103,6 +120,8 @@ function catPanel(note='',anim='sit'){
   // bowls
   if(anim==='eat'){box(112,48,18,7,'#fff2cf');r(114,49,14,3,'#e0893e')}
   if(anim==='drink'){box(112,48,18,7,'#fff2cf');r(114,49,14,3,'#5cd6ff')}
+  for(let k=0;k<(st.poops||0);k++)drawPoop(48+k*12,56)
+  if(anim==='clean')spark(54,44,teal)
   if(anim==='happy'){
    let bx=116+Math.round(Math.sin((now-start)/180)*14)
    dot(bx,48,'.oo./oooo/oooo/.oo.',{o:'#ff77a9'})
@@ -114,14 +133,19 @@ function catPanel(note='',anim='sit'){
  function careCat(type){
   let s=catState(),msg='',xp=0,mode='happy'
   if(type==='feed'){
-   s.hunger=Math.min(100,s.hunger+35);s.mood=Math.min(100,s.mood+10);xp=10;mode='eat'
-   msg='냠냠! 맛있는 참치밥 다 먹었어요! (+10 EXP)'
+   s.hunger=Math.min(100,s.hunger+35);s.mood=Math.min(100,s.mood+10);s.fed=(s.fed||0)+1;xp=10;mode='eat'
+   if(s.fed%2===0&&s.poops<3){s.poops++;msg='냠냠! 배불러서 응가를 쌌다냥! 💩 (+10 EXP)'}
+   else msg='냠냠! 맛있는 참치밥 다 먹었어요! (+10 EXP)'
   }else if(type==='water'){
    s.thirst=Math.min(100,s.thirst+40);s.mood=Math.min(100,s.mood+8);xp=8;mode='drink'
    msg='챱챱! 시원한 물 한 그릇 뚝딱! (+8 EXP)'
   }else if(type==='play'){
    s.mood=Math.min(100,s.mood+35);s.hunger=Math.max(20,s.hunger-5);xp=12;mode='happy'
    msg='우다다! 털실 공을 잡았다냥! (+12 EXP)'
+  }else if(type==='clean'){
+   if(!s.poops){catPanel('지금은 아주 깨끗하다냥! 응가가 없어요.','sit');return}
+   let n=s.poops;s.poops=0;s.mood=Math.min(100,s.mood+20);xp=15;mode='clean'
+   msg='반짝반짝! 응가 '+n+'개 깔끔하게 치웠어요! 고맙다냥! (+15 EXP)'
   }else{
    s.mood=Math.min(100,s.mood+20);s.pets=(s.pets||0)+1;xp=5;mode='happy'
    msg='골골골… '+s.name+'이(가) 기분 좋아서 눈을 깜빡여요! (+5 EXP)'
@@ -133,6 +157,7 @@ function catPanel(note='',anim='sit'){
  $('#catWater').onclick=()=>careCat('water')
  $('#catPlay').onclick=()=>careCat('play')
  $('#catPet').onclick=()=>careCat('pet')
+ $('#catClean').onclick=()=>careCat('clean')
  $('#catRename').onclick=()=>{
   panel('고양이 이름 바꾸기','<p>새로운 이름을 입력해 주세요.</p><input id=catNameIn value="'+catState().name+'" maxlength=10 style="width:100%;font:inherit;padding:10px;background:#0e1022;color:#fff;border:2px solid #585d87;margin:6px 0 10px"><div class=row><button id=catNameSave class=gold>저장</button><button onclick="catPanel()">취소</button></div>')
   $('#catNameSave').onclick=()=>{
