@@ -84,6 +84,92 @@ const chessPuzzles=[
   steps:[{from:'a4',to:'h4'}],
   win:'체크메이트! e7 나이트가 g8을 봉쇄하고 룩이 h파일을 쫙 닫아 버렸어요!',
   miss:'아쉽! a4 룩(♖)을 가로로 쭉 밀어서 h파일을 잡으면 체크메이트예요!'
+ },
+ {
+  title:'고급 6 · 에폴렛 메이트 (1수)',
+  hint:'검은 킹(♚) 양옆의 룩들이 오히려 방해가 되고 있어요! 퀸(♕)을 어디로 올릴까요?',
+  board:{g1:'♔',e2:'♕',e8:'♚',d8:'♜',f8:'♜'},
+  steps:[{from:'e2',to:'e6'}],
+  win:'체크메이트! 양옆 룩들이 어깨 견장처럼 도주로를 막아 버린 에폴렛 메이트예요!',
+  miss:'아쉽! e파일을 타고 퀸(♕)을 e6까지 쭉 올려 보세요.'
+ },
+ {
+  title:'고급 7 · 보든 메이트 (1수)',
+  hint:'두 비숍(♗)이 X자로 교차하는 그림을 만들어 보세요!',
+  board:{g1:'♔',f4:'♗',e2:'♗',c8:'♚',b8:'♟',c7:'♟',d7:'♟',d8:'♜'},
+  steps:[{from:'e2',to:'a6'}],
+  win:'체크메이트! 두 비숍이 X자 대각선으로 구석 킹을 가둔 멋진 보든 메이트예요!',
+  miss:'아쉽! e2 비숍(♗)을 왼쪽 위 대각선 a6으로 올려 보세요.'
+ },
+ {
+  title:'고급 8 · e파일 퀸 희생 (2수)',
+  hint:'e파일에 있는 룩(♖)을 믿고, 퀸(♕)으로 먼저 미끼를 던져 보세요!',
+  board:{g1:'♔',e5:'♕',e1:'♖',g8:'♚',a8:'♜',f7:'♟',g7:'♟',h7:'♟'},
+  steps:[
+   {from:'e5',to:'e8',reply:{from:'a8',to:'e8',say:'어? 퀸이 공짜네! 룩으로 바로 잡아야지~'}},
+   {from:'e1',to:'e8'}
+  ],
+  win:'2수 체크메이트 완성! 미끼로 유인한 뒤 e1 룩으로 깔끔하게 마무리했어요!',
+  miss:'아쉽! 먼저 e5 퀸(♕)을 e8로 올려 검은 룩을 끌어내 보세요.'
+ },
+ {
+  title:'고급 9 · 계단 룩 메이트 (1수)',
+  hint:'b7 룩이 7번 줄을 꽉 막고 있어요. 다른 룩(♖) 하나만 맨 윗줄로!',
+  board:{g1:'♔',b7:'♖',a1:'♖',g8:'♚'},
+  steps:[{from:'a1',to:'a8'}],
+  win:'체크메이트! 7번 줄과 8번 줄을 룩 둘이 완벽하게 봉쇄한 계단 메이트예요!',
+  miss:'아쉽! a1 룩(♖)을 맨 위 8번 줄(a8)까지 올려 보세요.'
+ },
+ {
+  title:'고급 10 · 스왈로우즈 테일 (1수)',
+  hint:'검은 킹(♚) 뒤쪽이 자기 폰들에 막혀 있어요. b2 비숍의 보호를 받는 칸은?',
+  board:{g1:'♔',e2:'♕',b2:'♗',e6:'♚',d7:'♟',f7:'♟'},
+  steps:[{from:'e2',to:'e5'}],
+  win:'체크메이트! 제비 꼬리처럼 폰 두 개가 뒤를 막은 스왈로우즈 테일 메이트예요!',
+  miss:'아쉽! b2 비숍이 지켜 주는 e5 칸으로 퀸(♕)을 밀어 보세요.'
+ },
+ {
+  title:'고급 11 · 비숍 지원 룩 메이트 (1수)',
+  hint:'c2 비숍(♗)이 대각선 끝 h7까지 지켜 주고 있어요!',
+  board:{g1:'♔',h2:'♖',c2:'♗',h8:'♚',g8:'♟',g7:'♟',h7:'♟'},
+  steps:[{from:'h2',to:'h7'}],
+  win:'체크메이트! 비숍이 룩을 든든하게 지켜 줘서 킹이 되잡을 수 없어요!',
+  miss:'아쉽! 룩(♖)으로 h7 폰을 과감하게 잡아 보세요.'
+ },
+ {
+  title:'고급 12 · 퀸 + 나이트 코너 메이트 (1수)',
+  hint:'e6 나이트(♘)가 g7을 지켜 주고 있어요. 퀸(♕)으로 결정타!',
+  board:{g1:'♔',f6:'♕',e6:'♘',h8:'♚',g7:'♟'},
+  steps:[{from:'f6',to:'g7'}],
+  win:'체크메이트! 나이트와 퀸의 찰떡 호흡으로 구석 킹을 잡았어요!',
+  miss:'아쉽! f6 퀸(♕)으로 g7 폰을 잡아 보세요.'
+ },
+ {
+  title:'고급 13 · 오페라 메이트 (1수)',
+  hint:'체스 역사상 가장 유명한 실전 경기에서 나온 메이트! 룩(♖)과 비숍(♗)의 호흡을 보세요.',
+  board:{g1:'♔',d1:'♖',g5:'♗',e8:'♚',d7:'♟',f7:'♟'},
+  steps:[{from:'d1',to:'d8'}],
+  win:'전설의 오페라 메이트! 비숍이 d8과 e7을 동시에 장악하는 예술 같은 한 수예요!',
+  miss:'아쉽! d1 룩(♖)을 g5 비숍이 지켜 주는 d8까지 올려 보세요.'
+ },
+ {
+  title:'고급 14 · 대각선 퀸 희생 (2수)',
+  hint:'a5 퀸(♕)이 대각선을 타고 맨 윗줄로! 룩이 나오면 d1 룩으로 마무리!',
+  board:{g1:'♔',a5:'♕',d1:'♖',g8:'♚',a8:'♜',f7:'♟',g7:'♟',h7:'♟'},
+  steps:[
+   {from:'a5',to:'d8',reply:{from:'a8',to:'d8',say:'어? 대각선 퀸을 그냥 주네? 냠냠!'}},
+   {from:'d1',to:'d8'}
+  ],
+  win:'완벽한 2수 체크메이트! 대각선 희생 뒤 d1 룩이 멋지게 끝냈어요!',
+  miss:'아쉽! 먼저 a5 퀸(♕)을 대각선 맨 위 d8로 던져 보세요.'
+ },
+ {
+  title:'고급 15 · 긴 대각선 퀸 메이트 (1수)',
+  hint:'저 멀리 b2 비숍(♗)이 g7을 쭉 노려보고 있어요!',
+  board:{g1:'♔',g4:'♕',b2:'♗',g8:'♚',f7:'♟',g7:'♟',h7:'♟'},
+  steps:[{from:'g4',to:'g7'}],
+  win:'체크메이트! 먼 b2 비숍이 퀸을 지켜 주는 멋진 긴 대각선 메이트예요!',
+  miss:'아쉽! g4 퀸(♕)으로 g7 폰을 잡아 보세요.'
  }
 ]
 function renderChessBoard(board,sel=null,moved=null){
@@ -103,8 +189,17 @@ function renderChessBoard(board,sel=null,moved=null){
  html+='<div></div>'+'abcdefgh'.split('').map(f=>'<div style="text-align:center;font-size:10px;color:#9da5c4;padding-top:2px">'+f+'</div>').join('')
  return html+'</div>'
 }
+let cpuzDeck=[]
+function nextCpuzIdx(cur=-1){
+ if(!cpuzDeck.length){
+  cpuzDeck=chessPuzzles.map((_,i)=>i)
+  for(let i=cpuzDeck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[cpuzDeck[i],cpuzDeck[j]]=[cpuzDeck[j],cpuzDeck[i]]}
+  if(cpuzDeck.length>1&&cpuzDeck.at(-1)===cur)[cpuzDeck[0],cpuzDeck[cpuzDeck.length-1]]=[cpuzDeck[cpuzDeck.length-1],cpuzDeck[0]]
+ }
+ return cpuzDeck.pop()
+}
 function chessPuzzle(pidx){
- let idx=pidx??Math.floor(Math.random()*chessPuzzles.length)
+ let idx=pidx??nextCpuzIdx()
  let p=chessPuzzles[idx],sel=null,moved=null,step=0,busy=false,note='',curBoard={...p.board}
  function draw(){
   let done=moved&&(moved.ok&&step>=p.steps.length||!moved.ok)
@@ -135,7 +230,7 @@ function chessPuzzle(pidx){
    }
   })
   if($('#retryCpuz'))$('#retryCpuz').onclick=()=>{sel=null;moved=null;step=0;busy=false;note='';curBoard={...p.board};draw()}
-  if($('#nextCpuz'))$('#nextCpuz').onclick=()=>{let next=idx;if(chessPuzzles.length>1)while(next===idx)next=Math.floor(Math.random()*chessPuzzles.length);chessPuzzle(next)}
+  if($('#nextCpuz'))$('#nextCpuz').onclick=()=>chessPuzzle(nextCpuzIdx(idx))
  }
  draw()
 }
