@@ -50,7 +50,7 @@ function challenges(){
 }
 function title(){return honors[collection()]||(S.xp>=500?'전기기능사 마스터':S.xp>=200?'스파크 파이터':'견습 전기기사')}
 function hud(){
-if(S.day!==today()){S.days=S.day===today()-1?S.days+1:1;S.day=today();save()}
+if(S.day!==today()){S.days=S.day===today()-1?S.days+1:1;S.day=today();S.coins+=10;save();setTimeout(()=>{if(!dlg.open)panel('오늘의 출석 보너스','<article><b>연속 출석 '+S.days+'일</b> 축하해요!<br>자판기 음료수 한 캔 값 <b>+10 코인</b>을 드렸어요.</article><p>현재 보유: <b>'+S.coins+' 코인</b></p><button class=gold onclick="dlg.close()">고마워요!</button>')},450)}
 $('#day').textContent='연속 출석 '+S.days+'일'
 $('#cash').innerHTML=img(5)+S.coins
 $('#who').innerHTML='미니마니몬 <b>Lv.'+(1+Math.floor(S.xp/100))+'</b><br><small>'+title()+' · '+rank().name+'</small>'
