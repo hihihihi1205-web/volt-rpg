@@ -87,11 +87,23 @@ function tag(x,y,s,f=white,j=-1){
  if(node.py!==top){node.py=top;node.style.top=top*100+'%'}
  node.frame=labelFrame;return ''
 }
+let tagDown=null,mapDown=null
 $('#tags').onpointerdown=e=>{
- e.preventDefault();e.stopPropagation();
- let el=e.target.closest('[data-j]');if(!el||!arrivalInput())return
+ let el=e.target.closest('[data-j]');if(!el)return
+ tagDown={id:e.pointerId,x:e.clientX,y:e.clientY,j:+el.dataset.j}
+}
+$('#tags').onpointermove=e=>{
+ if(tagDown&&tagDown.id===e.pointerId&&Math.hypot(e.clientX-tagDown.x,e.clientY-tagDown.y)>10)tagDown=null
+}
+$('#tags').onpointercancel=()=>{tagDown=null}
+$('#tags').onpointerup=e=>{
+ if(!tagDown||tagDown.id!==e.pointerId)return
+ let d0=Math.hypot(e.clientX-tagDown.x,e.clientY-tagDown.y),j=tagDown.j;tagDown=null
+ if(d0>10)return
+ if(!arrivalInput())return
  let now=performance.now();if(now-lastTagTap<450)return;lastTagTap=now
- let j=+el.dataset.j;if(j>=20)return restChat(j%10,j<30);if(route||mealBusy()||care)return;if(j>=10)return meet(j-10);let a=spots[j];if(a)a[3]()
+ e.preventDefault();e.stopPropagation()
+ if(j>=20)return restChat(j%10,j<30);if(route||mealBusy()||care)return;if(j>=10)return meet(j-10);let a=spots[j];if(a)a[3]()
 }
 function enter(i,via=false){previous="";seatPath=[];chairTarget=chair=0;
 seated=i===0&&!via;room=i;let small=innerWidth<720,w=map.width=small?216:352,h=map.height=small?194:i===0||i===4?182:164,m=w/2;base=small?133:115
@@ -118,7 +130,10 @@ for(let [key,node] of labelNodes)if(node.frame!==labelFrame){node.remove();label
 }
 function closest(x,y){return spots.map(a=>[Math.hypot(a[0]-x,a[1]-y),a]).sort((a,b)=>a[0]-b[0])[0]}
 function clamp(x,y){return [Math.max(12,Math.min(map.width-12,x)),Math.max(62,Math.min(map.height-3,y))]}
-map.onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(!arrivalInput())return;let now=performance.now();if(now-lastTagTap<400)return;let a=map.getBoundingClientRect(),x=(e.clientX-a.left)*map.width/a.width,y=(e.clientY-a.top)*map.height/a.height,[d,s]=closest(x,y+13)
+map.onpointerdown=e=>{mapDown={id:e.pointerId,x:e.clientX,y:e.clientY}}
+map.onpointermove=e=>{if(mapDown&&mapDown.id===e.pointerId&&Math.hypot(e.clientX-mapDown.x,e.clientY-mapDown.y)>10)mapDown=null}
+map.onpointercancel=()=>{mapDown=null}
+map.onpointerup=e=>{if(!mapDown||mapDown.id!==e.pointerId)return;let d0=Math.hypot(e.clientX-mapDown.x,e.clientY-mapDown.y);mapDown=null;if(d0>10)return;if(!arrivalInput())return;let now=performance.now();if(now-lastTagTap<400)return;lastTagTap=now;let a=map.getBoundingClientRect(),x=(e.clientX-a.left)*map.width/a.width,y=(e.clientY-a.top)*map.height/a.height,[d,s]=closest(x,y+13)
 if(room===4){let guest=restingAt(x,y);if(guest)return restChat(guest.i,guest.staff);let i=patientAt(x,y);if(i>=0)return patientTalk(i)}
 if(care)return
 let f=walking.findIndex(p=>p&&Math.hypot(x-p[0],y+13-p[1])<15);if(f>=0)return meet(f)
