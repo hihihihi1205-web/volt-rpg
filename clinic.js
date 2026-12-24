@@ -140,7 +140,7 @@ function chessPuzzle(pidx){
  draw()
 }
 function consult(){
- let scenes=nurseScenes,idx=(sequences.nurseScene??0)%scenes.length
+ let scenes=nurseScenes,idx=Math.floor(Math.random()*scenes.length)
  function showNurse(picked=-1){
   let s=scenes[idx]
   let low=S.hp<=20&&!care
@@ -154,7 +154,7 @@ function consult(){
   let btns=(low?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button class=gold onclick="chessPuzzle()">선생님과 놀기</button> <button onclick="prank()">꾀병 부리기</button>'
   panel(nurseName,head+choices+sub+btns)
   dlg.querySelectorAll('[data-nopt]').forEach(b=>b.onclick=()=>showNurse(+b.dataset.nopt))
-  if($('#nextNurse'))$('#nextNurse').onclick=()=>{sequences.nurseScene=(idx+1)%scenes.length;idx=sequences.nurseScene;showNurse(-1)}
+  if($('#nextNurse'))$('#nextNurse').onclick=()=>{let next=idx;if(scenes.length>1)while(next===idx)next=Math.floor(Math.random()*scenes.length);idx=next;showNurse(-1)}
  }
  showNurse(-1)
 }

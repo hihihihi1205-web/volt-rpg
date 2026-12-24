@@ -137,7 +137,7 @@ const branchTalks=[
 function meet(i){
 if(inWard(i))return patientTalk(i)
 if(room===4&&resting.some(a=>!a.staff&&a.i===i))return restChat(i,false)
-let scenes=branchTalks[i],idx=(sequences['branch'+i]??0)%scenes.length
+let scenes=branchTalks[i],idx=Math.floor(Math.random()*scenes.length)
 function showScene(picked=-1){
  let s=scenes[idx]
  let body=picked<0
@@ -146,7 +146,7 @@ function showScene(picked=-1){
  let actions='<div id=menu style="margin-top:8px">'+(!room&&visitor<0?'<button id=ramenTogether>같이 라면 먹자! · 20코인</button>':'')+'<button class=gold onclick="start(3,'+i+')">⚡ 대결하기</button><button onclick="start('+[2,0,1][i]+')">같이 공부하기</button></div>'
  panel(friends[i]+' · 찐친 수다',body+actions)
  dlg.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>showScene(+b.dataset.opt))
- if($('#nextTalk'))$('#nextTalk').onclick=()=>{sequences['branch'+i]=(idx+1)%scenes.length;idx=sequences['branch'+i];showScene(-1)}
+ if($('#nextTalk'))$('#nextTalk').onclick=()=>{let next=idx;if(scenes.length>1)while(next===idx)next=Math.floor(Math.random()*scenes.length);idx=next;showScene(-1)}
  if($('#ramenTogether'))$('#ramenTogether').onclick=()=>{dlg.close();inviteMeal(i)}
 }
 showScene(-1)}

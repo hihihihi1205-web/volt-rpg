@@ -174,8 +174,8 @@ const restBranchStaff=[
  ]
 ]
 function restChat(i,staff){
- let key=(staff?'rStaff':'rFriend')+i,scenes=(staff?restBranchStaff:restBranchFriends)[i]
- let idx=(sequences[key]??0)%scenes.length
+ let scenes=(staff?restBranchStaff:restBranchFriends)[i]
+ let idx=Math.floor(Math.random()*scenes.length)
  function show(picked=-1){
   let s=scenes[idx]
   let giftBtn=giftCount()>0?'<button id=giveRestDrink>음료수 주기 · 보유 '+giftCount()+'개</button>':''
@@ -185,7 +185,7 @@ function restChat(i,staff){
   let footer='<div id=menu style="margin-top:8px">'+giftBtn+'<button onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button></div>'
   panel((staff?teachers:friends)[i]+' · 쉬는 중',body+footer)
   dlg.querySelectorAll('[data-ropt]').forEach(b=>b.onclick=()=>show(+b.dataset.ropt))
-  if($('#againRest'))$('#againRest').onclick=()=>{sequences[key]=(idx+1)%scenes.length;idx=sequences[key];show(-1)}
+  if($('#againRest'))$('#againRest').onclick=()=>{let next=idx;if(scenes.length>1)while(next===idx)next=Math.floor(Math.random()*scenes.length);idx=next;show(-1)}
   if($('#giveRestDrink'))$('#giveRestDrink').onclick=()=>giftRest(i,staff)
  }
  show(-1)
