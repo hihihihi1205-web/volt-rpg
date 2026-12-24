@@ -38,6 +38,82 @@ const nurseScenes=[
   ['건냥이 데려오면 더 포근할 텐데!','아이고, 보건실에 냥이 들어오면 약통 다 굴러떨어져! 구경은 교실에서만 하자.']
  ]}
 ]
+const chessPuzzles=[
+ {
+  title:'퍼즐 1 · 백랭크 메이트',
+  hint:'검은 킹(♚)이 자기 폰들 뒤에 갇혀 있어요! 맨 윗줄로 올라가 볼까요?',
+  board:{d1:'♖',g1:'♔',g8:'♚',f7:'♟',g7:'♟',h7:'♟'},
+  opts:[['♖ 룩을 d8로 이동 (Rd8#)','정답! 체크메이트! 폰들이 길막을 해서 킹이 도망갈 곳이 없어요!'],
+        ['♖ 룩을 d7로 이동','아쉽! 킹이 g8에서 빠져나가거나 f7 폰이 잡을 수 있어요.'],
+        ['♔ 킹을 f2로 이동','킹은 쉬고 룩이 출동할 차례예요!']],
+  ans:0
+ },
+ {
+  title:'퍼즐 2 · 구석 퀸 메이트',
+  hint:'검은 킹(♚)이 a8 구석에 있어요. 백 퀸(♕) 한 방이면 끝!',
+  board:{c1:'♕',g1:'♔',a8:'♚',a7:'♟',b7:'♟'},
+  opts:[['♕ 퀸을 c8로 이동 (Qc8#)','정답! 체크메이트! 8번 줄이 쫙 막혀서 꼼짝 못 해요!'],
+        ['♕ 퀸을 c7로 이동','아쉽! b7 폰이 바로 퀸을 잡아 버려요!'],
+        ['♕ 퀸을 a3로 이동','아쉽! a7 폰 때문에 체크가 안 돼요.']],
+  ans:0
+ },
+ {
+  title:'퍼즐 3 · 킹 + 퀸 협동 메이트',
+  hint:'백 킹(♔)이 g6에서 g7을 지켜 주고 있어요!',
+  board:{e7:'♕',g6:'♔',g8:'♚'},
+  opts:[['♕ 퀸을 e8로 이동','체크지만 g8 킹이 f7이나 h7으로 도망갈 수 있어요!'],
+        ['♕ 퀸을 g7으로 이동 (Qg7#)','정답! 체크메이트! 킹이 퀸을 지켜 줘서 킹이 못 잡아요!'],
+        ['♔ 킹을 f6로 이동','지금은 퀸이 결정타를 날릴 타이밍이에요!']],
+  ans:1
+ },
+ {
+  title:'퍼즐 4 · 멀리서 날아가는 룩 메이트',
+  hint:'백 룩(♖)이 a1에서 맨 윗줄(8번 줄)까지 한 번에!',
+  board:{a1:'♖',g1:'♔',h8:'♚',g7:'♟',h7:'♟'},
+  opts:[['♖ 룩을 h1로 이동','아쉽! h7 폰이 길목을 막고 있어요!'],
+        ['♖ 룩을 a8로 이동 (Ra8#)','정답! 체크메이트! 멋지게 멀리서 쾅!'],
+        ['♖ 룩을 a7로 이동','아쉽! 체크가 아니라 그냥 놀러 간 셈이에요~']],
+  ans:1
+ },
+ {
+  title:'퍼즐 5 · 비숍 & 퀸 합작 메이트',
+  hint:'백 비숍(♗)이 c4에서 f7을 노려보고 있어요!',
+  board:{h5:'♕',c4:'♗',g1:'♔',e8:'♚',d8:'♛',f8:'♝',d7:'♟',e7:'♟',f7:'♟'},
+  opts:[['♕ 퀸으로 f7 폰 잡기 (Qxf7#)','정답! 체크메이트! 비숍이 퀸을 지켜 줘서 검은 킹이 못 잡아요!'],
+        ['♗ 비숍으로 f7 폰 잡기','체크지만 검은 킹이 d8·f8에 막혀 있어도 비숍은 퀸만큼 위협적이지 않… 어, 사실 e8 킹이 못 도망가도… 킹이 비숍을 잡을 수 있어요!'],
+        ['♕ 퀸을 g4로 이동','아쉽! 다음 수엔 검은 킹이 도망쳐요!']],
+  ans:0
+ }
+]
+function renderChessBoard(board){
+ let html='<div style="display:grid;grid-template-columns:repeat(8,1fr);width:min(240px,100%);margin:8px auto;border:2px solid #5c3d2e;box-shadow:0 3px 0 #31334c">'
+ for(let r=8;r>=1;r--){
+  for(let fi=0;fi<8;fi++){
+   let f='abcdefgh'[fi],sq=f+r,light=(fi+r)%2===1
+   let piece=board[sq]||''
+   html+='<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;background:'+(light?'#f0d9b5':'#b58863')+';color:'+(piece&&'♔♕♖♗♘♙'.includes(piece)?'#fff':'#1d1f2f')+';text-shadow:'+(piece&&'♔♕♖♗♘♙'.includes(piece)?'0 1px 2px #000,0 0 1px #000':'none')+'">'+piece+'</div>'
+  }
+ }
+ return html+'</div>'
+}
+function chessPuzzle(pidx){
+ let idx=pidx??((sequences.cpuz??0)%chessPuzzles.length)
+ let p=chessPuzzles[idx]
+ function draw(picked=-1){
+  let feedback=picked<0
+   ?'<p style="margin:6px 0">'+p.hint+'</p><div id=menu>'+p.opts.map((o,k)=>'<button data-cp="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
+   :'<article><b>'+nurseName+'</b><br>'+(picked===p.ans?'🎉 ':'😅 ')+p.opts[picked][1]+'</article><div id=menu>'+(picked===p.ans?'<button class=gold id=nextCpuz>다음 퍼즐</button>':'<button class=gold id=retryCpuz>다시 풀어 보기</button><button id=nextCpuz>다른 퍼즐</button>')+'<button onclick="consult()">선생님께 돌아가기</button></div>'
+  panel(nurseName+' · '+p.title,renderChessBoard(p.board)+feedback)
+  dlg.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{
+   let k=+b.dataset.cp
+   sfx(k===p.ans?'right':'wrong',.7,k===p.ans?1.2:0.9)
+   draw(k)
+  })
+  if($('#retryCpuz'))$('#retryCpuz').onclick=()=>draw(-1)
+  if($('#nextCpuz'))$('#nextCpuz').onclick=()=>{sequences.cpuz=(idx+1)%chessPuzzles.length;chessPuzzle(sequences.cpuz)}
+ }
+ draw(-1)
+}
 function consult(){
  let scenes=nurseScenes,idx=(sequences.nurseScene??0)%scenes.length
  function showNurse(picked=-1){
@@ -50,7 +126,7 @@ function consult(){
    ?'<div id=menu>'+s.opts.map((o,k)=>'<button data-nopt="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
    :'<div id=menu><button id=nextNurse>다른 이야기</button></div>'
   let sub='<p>'+(care?'침대에서 푹 쉬면서 얘기해도 괜찮아! 1초마다 HP +2':'HP가 20 이하라면 무료로 1초에 2씩 회복해요. 최대 100까지 쉴 수 있어요.')+'</p>'
-  let btns=(low?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button onclick="prank()">꾀병 부리기</button> <button onclick="dlg.close()">'+(care?'계속 쉬기':'잘 다녀올게요!')+'</button>'
+  let btns=(low?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button class=gold onclick="chessPuzzle()">♟️ 한 수 퍼즐</button> <button onclick="prank()">꾀병 부리기</button> <button onclick="dlg.close()">'+(care?'계속 쉬기':'잘 다녀올게요!')+'</button>'
   panel(nurseName,head+choices+sub+btns)
   dlg.querySelectorAll('[data-nopt]').forEach(b=>b.onclick=()=>showNurse(+b.dataset.nopt))
   if($('#nextNurse'))$('#nextNurse').onclick=()=>{sequences.nurseScene=(idx+1)%scenes.length;idx=sequences.nurseScene;showNurse(-1)}
@@ -78,6 +154,8 @@ function clinicArt(){
  let m=map.width/2,y=base,x=spots[2][0]
  bed(spots[0][0],y,'#5adac7');bed(spots[0][0],map.height-5,'#7fb9e8');bed(x,map.height-5,'#a799ed')
  nurse(m,y-3);box(m-16,y-10,33,12,'#76b9ac');box(m-18,y-11,37,5,white)
+ for(let cr=0;cr<3;cr++)for(let cc=0;cc<6;cc++)r(m+4+cc*2,y-13+cr*2,2,2,(cr+cc)%2?'#5c3d2e':'#f0d9b5')
+ r(m+5,y-15,1,2,white);r(m+13,y-15,1,2,ink)
  box(x-13,y-29,27,30,'#65b4bd');box(x-11,y-27,23,17,white)
  r(x-2,y-25,5,13,'#ef5573');r(x-6,y-21,13,5,'#ef5573')
  box(x-10,y-8,21,6,'#d6f5fa');r(x-3,y-6,7,1,ink)
