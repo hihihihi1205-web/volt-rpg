@@ -41,78 +41,86 @@ const nurseScenes=[
 const chessPuzzles=[
  {
   title:'퍼즐 1 · 백랭크 메이트',
-  hint:'검은 킹(♚)이 자기 폰들 뒤에 갇혀 있어요! 맨 윗줄로 올라가 볼까요?',
+  hint:'검은 킹(♚)이 자기 폰들 뒤에 갇혀 있어요! 흰 말을 눌러 이동시킬 칸을 탭해 보세요.',
   board:{d1:'♖',g1:'♔',g8:'♚',f7:'♟',g7:'♟',h7:'♟'},
-  opts:[['♖ 룩을 d8로 이동 (Rd8#)','정답! 체크메이트! 폰들이 길막을 해서 킹이 도망갈 곳이 없어요!'],
-        ['♖ 룩을 d7로 이동','아쉽! 킹이 g8에서 빠져나가거나 f7 폰이 잡을 수 있어요.'],
-        ['♔ 킹을 f2로 이동','킹은 쉬고 룩이 출동할 차례예요!']],
-  ans:0
+  from:'d1',to:'d8',
+  win:'정답! 체크메이트! 폰들이 길막을 해서 검은 킹이 도망갈 곳이 없어요!',
+  miss:'아쉽! 그 수로는 검은 킹이 빠져나갈 수 있어요. 맨 윗줄(8번 줄)을 노려 볼까요?'
  },
  {
   title:'퍼즐 2 · 구석 퀸 메이트',
-  hint:'검은 킹(♚)이 a8 구석에 있어요. 백 퀸(♕) 한 방이면 끝!',
+  hint:'검은 킹(♚)이 a8 구석에 있어요. 백 퀸(♕)을 직접 움직여 보세요!',
   board:{c1:'♕',g1:'♔',a8:'♚',a7:'♟',b7:'♟'},
-  opts:[['♕ 퀸을 c8로 이동 (Qc8#)','정답! 체크메이트! 8번 줄이 쫙 막혀서 꼼짝 못 해요!'],
-        ['♕ 퀸을 c7로 이동','아쉽! b7 폰이 바로 퀸을 잡아 버려요!'],
-        ['♕ 퀸을 a3로 이동','아쉽! a7 폰 때문에 체크가 안 돼요.']],
-  ans:0
+  from:'c1',to:'c8',
+  win:'정답! 체크메이트! 8번 줄이 쫙 막혀서 꼼짝 못 해요!',
+  miss:'아쉽! b7 폰이 퀸을 잡거나 체크가 안 돼요. 맨 윗줄 c8을 보세요!'
  },
  {
   title:'퍼즐 3 · 킹 + 퀸 협동 메이트',
-  hint:'백 킹(♔)이 g6에서 g7을 지켜 주고 있어요!',
+  hint:'백 킹(♔)이 g6에서 g7을 든든하게 지켜 주고 있어요!',
   board:{e7:'♕',g6:'♔',g8:'♚'},
-  opts:[['♕ 퀸을 e8로 이동','체크지만 g8 킹이 f7이나 h7으로 도망갈 수 있어요!'],
-        ['♕ 퀸을 g7으로 이동 (Qg7#)','정답! 체크메이트! 킹이 퀸을 지켜 줘서 킹이 못 잡아요!'],
-        ['♔ 킹을 f6로 이동','지금은 퀸이 결정타를 날릴 타이밍이에요!']],
-  ans:1
+  from:'e7',to:'g7',
+  win:'정답! 체크메이트! 킹이 퀸을 지켜 줘서 검은 킹이 못 잡아요!',
+  miss:'아쉽! 아직 도망갈 칸이 남았어요. 검은 킹 코앞 g7을 노려 보세요!'
  },
  {
   title:'퍼즐 4 · 멀리서 날아가는 룩 메이트',
-  hint:'백 룩(♖)이 a1에서 맨 윗줄(8번 줄)까지 한 번에!',
+  hint:'백 룩(♖)을 눌러 맨 윗줄(8번 줄)까지 한 번에 날려 보세요!',
   board:{a1:'♖',g1:'♔',h8:'♚',g7:'♟',h7:'♟'},
-  opts:[['♖ 룩을 h1로 이동','아쉽! h7 폰이 길목을 막고 있어요!'],
-        ['♖ 룩을 a8로 이동 (Ra8#)','정답! 체크메이트! 멋지게 멀리서 쾅!'],
-        ['♖ 룩을 a7로 이동','아쉽! 체크가 아니라 그냥 놀러 간 셈이에요~']],
-  ans:1
+  from:'a1',to:'a8',
+  win:'정답! 체크메이트! 멀리서 멋지게 쾅!',
+  miss:'아쉽! 룩이 직선으로 맨 윗줄까지 올라갈 수 있는 칸을 찾아보세요!'
  },
  {
   title:'퍼즐 5 · 비숍 & 퀸 합작 메이트',
-  hint:'백 비숍(♗)이 c4에서 f7을 노려보고 있어요!',
+  hint:'백 비숍(♗)이 c4에서 f7을 노려보고 있어요! 어떤 말이 f7을 잡으면 좋을까요?',
   board:{h5:'♕',c4:'♗',g1:'♔',e8:'♚',d8:'♛',f8:'♝',d7:'♟',e7:'♟',f7:'♟'},
-  opts:[['♕ 퀸으로 f7 폰 잡기 (Qxf7#)','정답! 체크메이트! 비숍이 퀸을 지켜 줘서 검은 킹이 못 잡아요!'],
-        ['♗ 비숍으로 f7 폰 잡기','체크지만 검은 킹이 d8·f8에 막혀 있어도 비숍은 퀸만큼 위협적이지 않… 어, 사실 e8 킹이 못 도망가도… 킹이 비숍을 잡을 수 있어요!'],
-        ['♕ 퀸을 g4로 이동','아쉽! 다음 수엔 검은 킹이 도망쳐요!']],
-  ans:0
+  from:'h5',to:'f7',
+  win:'정답! 체크메이트! 비숍이 퀸을 지켜 줘서 검은 킹이 못 잡아요!',
+  miss:'아쉽! 비숍으로 잡으면 킹이 되잡을 수 있고, 다른 수는 늦어요. 퀸(♕)으로 f7!'
  }
 ]
-function renderChessBoard(board){
- let html='<div style="display:grid;grid-template-columns:repeat(8,1fr);width:min(240px,100%);margin:8px auto;border:2px solid #5c3d2e;box-shadow:0 3px 0 #31334c">'
+function renderChessBoard(board,sel=null,moved=null){
+ let html='<div style="display:grid;grid-template-columns:16px repeat(8,1fr);width:min(336px,100%);margin:8px auto;user-select:none">'
  for(let r=8;r>=1;r--){
+  html+='<div style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#9da5c4">'+r+'</div>'
   for(let fi=0;fi<8;fi++){
    let f='abcdefgh'[fi],sq=f+r,light=(fi+r)%2===1
-   let piece=board[sq]||''
-   html+='<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;background:'+(light?'#f0d9b5':'#b58863')+';color:'+(piece&&'♔♕♖♗♘♙'.includes(piece)?'#fff':'#1d1f2f')+';text-shadow:'+(piece&&'♔♕♖♗♘♙'.includes(piece)?'0 1px 2px #000,0 0 1px #000':'none')+'">'+piece+'</div>'
+   let piece=board[sq]||'',isW=piece&&'♔♕♖♗♘♙'.includes(piece)
+   let bg=light?'#f0d9b5':'#b58863'
+   if(sel===sq)bg='#ffe066'
+   else if(moved&&moved.to===sq)bg=moved.ok?'#7ce0a8':'#f48c8c'
+   else if(moved&&moved.from===sq)bg=light?'#e6df9c':'#c4ba68'
+   html+='<button data-sq="'+sq+'" style="all:unset;box-sizing:border-box;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,6.8vw,30px);line-height:1;cursor:pointer;background:'+bg+';color:'+(isW?'#fff':'#1d1f2f')+';text-shadow:'+(isW?'0 1px 2px #000,0 0 2px #000':'none')+';border:'+(sel===sq?'2px solid #d97706':'1px solid rgba(0,0,0,.06)')+'">'+piece+'</button>'
   }
  }
+ html+='<div></div>'+'abcdefgh'.split('').map(f=>'<div style="text-align:center;font-size:10px;color:#9da5c4;padding-top:2px">'+f+'</div>').join('')
  return html+'</div>'
 }
 function chessPuzzle(pidx){
  let idx=pidx??((sequences.cpuz??0)%chessPuzzles.length)
- let p=chessPuzzles[idx]
- function draw(picked=-1){
-  let feedback=picked<0
-   ?'<p style="margin:6px 0">'+p.hint+'</p><div id=menu>'+p.opts.map((o,k)=>'<button data-cp="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
-   :'<article><b>'+nurseName+'</b><br>'+(picked===p.ans?'🎉 ':'😅 ')+p.opts[picked][1]+'</article><div id=menu>'+(picked===p.ans?'<button class=gold id=nextCpuz>다음 퍼즐</button>':'<button class=gold id=retryCpuz>다시 풀어 보기</button><button id=nextCpuz>다른 퍼즐</button>')+'<button onclick="consult()">선생님께 돌아가기</button></div>'
-  panel(nurseName+' · '+p.title,renderChessBoard(p.board)+feedback)
-  dlg.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{
-   let k=+b.dataset.cp
-   sfx(k===p.ans?'right':'wrong',.7,k===p.ans?1.2:0.9)
-   draw(k)
+ let p=chessPuzzles[idx],sel=null,moved=null,curBoard={...p.board}
+ function draw(){
+  let status=moved
+   ?'<article><b>'+nurseName+'</b><br>'+(moved.ok?'🎉 '+p.win:'😅 '+p.miss)+'</article><div id=menu>'+(moved.ok?'<button class=gold id=nextCpuz>다음 판</button>':'<button class=gold id=retryCpuz>다시 두기</button><button id=nextCpuz>다른 판</button>')+'<button onclick="consult()">선생님께 돌아가기</button></div>'
+   :'<p style="margin:6px 0">'+(sel?'<b>'+sel+'</b> 말을 골랐어요! 옮길 칸을 눌러 주세요.':p.hint)+'</p><div id=menu><button onclick="consult()">선생님께 돌아가기</button></div>'
+  panel(nurseName+' · '+p.title,renderChessBoard(curBoard,sel,moved)+status)
+  if(!moved)dlg.querySelectorAll('[data-sq]').forEach(el=>el.onclick=()=>{
+   let sq=el.dataset.sq,piece=curBoard[sq]
+   if(piece&&'♔♕♖♗♘♙'.includes(piece)){
+    sel=sel===sq?null:sq;sfx('step',.3,1.3);draw();return
+   }
+   if(sel){
+    let ok=sel===p.from&&sq===p.to
+    curBoard[sq]=curBoard[sel];delete curBoard[sel]
+    moved={from:sel,to:sq,ok};sel=null
+    sfx(ok?'right':'wrong',.7,ok?1.2:0.9);draw()
+   }
   })
-  if($('#retryCpuz'))$('#retryCpuz').onclick=()=>draw(-1)
+  if($('#retryCpuz'))$('#retryCpuz').onclick=()=>{sel=null;moved=null;curBoard={...p.board};draw()}
   if($('#nextCpuz'))$('#nextCpuz').onclick=()=>{sequences.cpuz=(idx+1)%chessPuzzles.length;chessPuzzle(sequences.cpuz)}
  }
- draw(-1)
+ draw()
 }
 function consult(){
  let scenes=nurseScenes,idx=(sequences.nurseScene??0)%scenes.length
@@ -126,7 +134,7 @@ function consult(){
    ?'<div id=menu>'+s.opts.map((o,k)=>'<button data-nopt="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
    :'<div id=menu><button id=nextNurse>다른 이야기</button></div>'
   let sub='<p>'+(care?'침대에서 푹 쉬면서 얘기해도 괜찮아! 1초마다 HP +2':'HP가 20 이하라면 무료로 1초에 2씩 회복해요. 최대 100까지 쉴 수 있어요.')+'</p>'
-  let btns=(low?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button class=gold onclick="chessPuzzle()">♟️ 한 수 퍼즐</button> <button onclick="prank()">꾀병 부리기</button> <button onclick="dlg.close()">'+(care?'계속 쉬기':'잘 다녀올게요!')+'</button>'
+  let btns=(low?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button class=gold onclick="chessPuzzle()">선생님과 놀기</button> <button onclick="prank()">꾀병 부리기</button> <button onclick="dlg.close()">'+(care?'계속 쉬기':'잘 다녀올게요!')+'</button>'
   panel(nurseName,head+choices+sub+btns)
   dlg.querySelectorAll('[data-nopt]').forEach(b=>b.onclick=()=>showNurse(+b.dataset.nopt))
   if($('#nextNurse'))$('#nextNurse').onclick=()=>{sequences.nurseScene=(idx+1)%scenes.length;idx=sequences.nurseScene;showNurse(-1)}
