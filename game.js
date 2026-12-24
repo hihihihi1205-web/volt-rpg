@@ -1,6 +1,6 @@
 const rooms=['교실','교무실','탕비실','화장실','보건실'],sub=['이론','기기','설비'],keys=['theory','machine','installation'],teachers=['피카츄 선생님','라이츄 선생님','꼬부기 선생님'],names=[[],sub.map((s,i)=>teachers[i]),['자판기','커피포트','라면 코너'],['세면대','소변기','화장실 칸']],dlg=$('dialog'),nav=$('nav'),img=i=>'<img alt="" src="'+icon(i)+'">'
 let S=JSON.parse(localStorage.getItem('volt1')||'null')||{hp:100,xp:0,w:0,l:0,coins:0,b:[],bad:[],buff:0},room=0,spots=[],base,P,T,held={},bank=sample
-if(location.protocol!='file:')fetch('questions.json').then(a=>a.json()).then(a=>bank=a).catch(()=>$('#hint').textContent='기본 문제로 진행합니다.')
+if(location.protocol!='file:')fetch('questions.json?v=2').then(a=>a.json()).then(a=>bank=a).catch(()=>$('#hint').textContent='기본 문제로 진행합니다.')
 function save(){try{localStorage.setItem('volt1',JSON.stringify(S))}catch{$('.muted').textContent='저장 공간을 확인하세요. 기록을 저장할 수 없습니다.'}}
 function today(){let d=new Date();return Math.floor((+d-d.getTimezoneOffset()*60000)/86400000)}
 function bar(name,n,color){return '<div class=meter>'+name+'<i><em style="--c:'+color+';width:'+n+'%"></em></i>'+n+' / 100</div>'}

@@ -1426,5 +1426,1280 @@
       "선전류 = P/(√3 V cos φ) = 100 A예요.",
       "3I²R = 3 × 100² × 0.1 = 3000 W"
     ]
+  },
+  {
+    "id": "theory-29",
+    "subject": "theory",
+    "difficulty": 1,
+    "prompt": "전류의 국제 단위(SI)는?",
+    "options": [
+      "A(암페어)",
+      "V(볼트)",
+      "Ω(옴)",
+      "W(와트)"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전류는 단위 시간당 흐르는 전하량이에요.",
+      "기호는 I, 단위는 A(암페어)를 써요."
+    ]
+  },
+  {
+    "id": "theory-30",
+    "subject": "theory",
+    "difficulty": 1,
+    "prompt": "전압 12 V를 저항 4 Ω에 걸면 흐르는 전류는?",
+    "options": [
+      "2 A",
+      "3 A",
+      "4 A",
+      "48 A"
+    ],
+    "answer": 1,
+    "concepts": [
+      "I = V ÷ R 공식을 써요.",
+      "12 ÷ 4 = 3 A예요."
+    ]
+  },
+  {
+    "id": "theory-31",
+    "subject": "theory",
+    "difficulty": 1,
+    "prompt": "전기저항의 단위는?",
+    "options": [
+      "F",
+      "H",
+      "Ω",
+      "J"
+    ],
+    "answer": 2,
+    "concepts": [
+      "전기저항은 전류의 흐름을 방해하는 성질이에요.",
+      "단위는 Ω(옴)이에요."
+    ]
+  },
+  {
+    "id": "theory-32",
+    "subject": "theory",
+    "difficulty": 1,
+    "prompt": "직류 전원에서 전류의 방향은?",
+    "options": [
+      "일정하게 흐른다",
+      "주기적으로 바뀐다",
+      "항상 0이다",
+      "랜덤하게 바뀐다"
+    ],
+    "answer": 0,
+    "concepts": [
+      "직류(DC)는 시간과 관계없이 방향이 일정해요.",
+      "건전지·축전지가 대표적인 직류 전원이에요."
+    ]
+  },
+  {
+    "id": "theory-33",
+    "subject": "theory",
+    "difficulty": 1,
+    "prompt": "콘덴서의 전기용량을 나타내는 단위는?",
+    "options": [
+      "H(헨리)",
+      "F(패럿)",
+      "S(지멘스)",
+      "T(테슬라)"
+    ],
+    "answer": 1,
+    "concepts": [
+      "콘덴서는 전하를 저장하는 소자예요.",
+      "정전용량 C의 단위는 F(패럿)이에요."
+    ]
+  },
+  {
+    "id": "theory-34",
+    "subject": "theory",
+    "difficulty": 2,
+    "prompt": "6 Ω 저항 두 개를 병렬로 연결하면 합성저항은?",
+    "options": [
+      "12 Ω",
+      "6 Ω",
+      "3 Ω",
+      "1.5 Ω"
+    ],
+    "answer": 2,
+    "concepts": [
+      "같은 저항 R 2개 병렬은 R ÷ 2예요.",
+      "6 ÷ 2 = 3 Ω이에요."
+    ]
+  },
+  {
+    "id": "theory-35",
+    "subject": "theory",
+    "difficulty": 2,
+    "prompt": "전압 100 V, 전류 5 A일 때 소비전력은?",
+    "options": [
+      "20 W",
+      "105 W",
+      "500 W",
+      "2500 W"
+    ],
+    "answer": 2,
+    "concepts": [
+      "전력 P = V × I예요.",
+      "100 × 5 = 500 W예요."
+    ]
+  },
+  {
+    "id": "theory-36",
+    "subject": "theory",
+    "difficulty": 2,
+    "prompt": "주파수가 60 Hz일 때 주기는 약 몇 ms인가?",
+    "options": [
+      "16.7 ms",
+      "60 ms",
+      "33.3 ms",
+      "8.3 ms"
+    ],
+    "answer": 0,
+    "concepts": [
+      "주기 T = 1 ÷ f예요.",
+      "1 ÷ 60 ≈ 0.0167초 = 16.7 ms예요."
+    ]
+  },
+  {
+    "id": "theory-37",
+    "subject": "theory",
+    "difficulty": 2,
+    "prompt": "도체에 전류가 흐를 때 발생하는 열에 대한 법칙은?",
+    "options": [
+      "줄의 법칙",
+      "쿨롱의 법칙",
+      "패러데이의 법칙",
+      "렌츠의 법칙"
+    ],
+    "answer": 0,
+    "concepts": [
+      "줄열 Q = I²Rt로 계산해요.",
+      "열에너지의 단위는 J(줄)이에요."
+    ]
+  },
+  {
+    "id": "theory-38",
+    "subject": "theory",
+    "difficulty": 2,
+    "prompt": "코일의 자기인덕턴스 단위는?",
+    "options": [
+      "F",
+      "H",
+      "Ω",
+      "Wb"
+    ],
+    "answer": 1,
+    "concepts": [
+      "인덕턴스 L은 자속의 변화를 방해하는 정도예요.",
+      "단위는 H(헨리)예요."
+    ]
+  },
+  {
+    "id": "theory-39",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "저항 10 Ω에 2 A가 흐를 때 소비전력은?",
+    "options": [
+      "20 W",
+      "40 W",
+      "5 W",
+      "100 W"
+    ],
+    "answer": 1,
+    "concepts": [
+      "P = I²R 공식을 이용해요.",
+      "2² × 10 = 40 W예요."
+    ]
+  },
+  {
+    "id": "theory-40",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "3 μF과 6 μF 콘덴서를 직렬로 연결한 합성정전용량은?",
+    "options": [
+      "9 μF",
+      "2 μF",
+      "4.5 μF",
+      "1.5 μF"
+    ],
+    "answer": 1,
+    "concepts": [
+      "콘덴서 직렬은 저항 병렬과 같은 식이에요.",
+      "(3 × 6) ÷ (3 + 6) = 2 μF이에요."
+    ]
+  },
+  {
+    "id": "theory-41",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "정현파 교류의 실효값이 100 V일 때 최댓값은 약 얼마인가?",
+    "options": [
+      "70.7 V",
+      "100 V",
+      "141.4 V",
+      "200 V"
+    ],
+    "answer": 2,
+    "concepts": [
+      "최댓값 Vm = √2 × 실효값이에요.",
+      "1.414 × 100 ≈ 141.4 V예요."
+    ]
+  },
+  {
+    "id": "theory-42",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "키르히호프의 제1법칙(전류법칙)이 뜻하는 것은?",
+    "options": [
+      "접속점에 들어오는 전류와 나가는 전류의 합은 같다",
+      "폐회로 전압의 합은 0이다",
+      "전력은 항상 일정하다",
+      "저항은 온도에 비례한다"
+    ],
+    "answer": 0,
+    "concepts": [
+      "KCL은 전하 보존 법칙에서 나와요.",
+      "한 마디(노드)에서 ΣI = 0이에요."
+    ]
+  },
+  {
+    "id": "theory-43",
+    "subject": "theory",
+    "difficulty": 3,
+    "prompt": "자기력선의 성질로 틀린 것은?",
+    "options": [
+      "N극에서 나와 S극으로 들어간다",
+      "서로 교차하지 않는다",
+      "끊어지지 않는 폐곡선이다",
+      "S극에서 나와 N극으로 들어간다"
+    ],
+    "answer": 3,
+    "concepts": [
+      "자석 외부에서 자기력선은 N → S 방향이에요.",
+      "서로 반발하여 절대 교차하지 않아요."
+    ]
+  },
+  {
+    "id": "theory-44",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "저항 6 Ω, 용량 리액턴스 8 Ω인 RC 직렬 회로의 임피던스는?",
+    "options": [
+      "14 Ω",
+      "10 Ω",
+      "2 Ω",
+      "48 Ω"
+    ],
+    "answer": 1,
+    "concepts": [
+      "Z = √(R² + Xc²)예요.",
+      "√(6² + 8²) = √100 = 10 Ω이에요."
+    ]
+  },
+  {
+    "id": "theory-45",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "유효전력이 800 W, 무효전력이 600 var일 때 피상전력은?",
+    "options": [
+      "1400 VA",
+      "1000 VA",
+      "200 VA",
+      "700 VA"
+    ],
+    "answer": 1,
+    "concepts": [
+      "피상전력 Pa = √(P² + Pr²)예요.",
+      "√(800² + 600²) = 1000 VA예요."
+    ]
+  },
+  {
+    "id": "theory-46",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "평형 3상 Y결선에서 선간전압 VL과 상전압 Vp의 관계는?",
+    "options": [
+      "VL = Vp",
+      "VL = √3 Vp",
+      "VL = 3 Vp",
+      "VL = Vp / √3"
+    ],
+    "answer": 1,
+    "concepts": [
+      "Y결선은 선전류와 상전류가 같아요.",
+      "선간전압은 상전압의 √3배예요."
+    ]
+  },
+  {
+    "id": "theory-47",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "평형 3상 Δ결선에서 선전류 IL과 상전류 Ip의 관계는?",
+    "options": [
+      "IL = Ip",
+      "IL = √3 Ip",
+      "IL = 3 Ip",
+      "IL = Ip / √3"
+    ],
+    "answer": 1,
+    "concepts": [
+      "Δ결선은 선간전압과 상전압이 같아요.",
+      "선전류는 상전류의 √3배예요."
+    ]
+  },
+  {
+    "id": "theory-48",
+    "subject": "theory",
+    "difficulty": 4,
+    "prompt": "직렬 공진 회로에서 임피던스는 어떻게 되는가?",
+    "options": [
+      "최대가 된다",
+      "최소(R)가 된다",
+      "무한대가 된다",
+      "항상 0이 된다"
+    ],
+    "answer": 1,
+    "concepts": [
+      "직렬 공진 시 XL = Xc로 서로 상쇄돼요.",
+      "따라서 Z = R로 최소, 전류는 최대가 돼요."
+    ]
+  },
+  {
+    "id": "theory-49",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "20 Ω, 30 Ω, 60 Ω 세 저항을 병렬로 연결한 합성저항은?",
+    "options": [
+      "10 Ω",
+      "15 Ω",
+      "20 Ω",
+      "110 Ω"
+    ],
+    "answer": 0,
+    "concepts": [
+      "1/R = 1/20 + 1/30 + 1/60 = 6/60이에요.",
+      "역수를 취하면 R = 10 Ω이에요."
+    ]
+  },
+  {
+    "id": "theory-50",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "코일 L = 10 mH에 전류가 0.1초 동안 2 A 변할 때 유도기전력은?",
+    "options": [
+      "0.2 V",
+      "2 V",
+      "20 V",
+      "0.02 V"
+    ],
+    "answer": 0,
+    "concepts": [
+      "e = L × (ΔI ÷ Δt)예요.",
+      "0.01 × (2 ÷ 0.1) = 0.2 V예요."
+    ]
+  },
+  {
+    "id": "theory-51",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "RL 직렬 회로의 시정수 τ를 구하는 식은?",
+    "options": [
+      "R × L",
+      "L / R",
+      "R / L",
+      "1 / (R × L)"
+    ],
+    "answer": 1,
+    "concepts": [
+      "RL 회로의 시정수는 τ = L ÷ R이에요.",
+      "RC 회로는 τ = R × C예요."
+    ]
+  },
+  {
+    "id": "theory-52",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "선간전압 200 V, 선전류 10 A, 역률 0.8인 평형 3상 부하의 소비전력은?",
+    "options": [
+      "1600 W",
+      "2000 W",
+      "2771 W",
+      "3464 W"
+    ],
+    "answer": 2,
+    "concepts": [
+      "P = √3 × VL × IL × cosθ예요.",
+      "1.732 × 200 × 10 × 0.8 ≈ 2771 W예요."
+    ]
+  },
+  {
+    "id": "theory-53",
+    "subject": "theory",
+    "difficulty": 5,
+    "prompt": "정전용량 100 μF에 100 V를 충전했을 때 저장되는 에너지는?",
+    "options": [
+      "0.5 J",
+      "5 J",
+      "50 J",
+      "0.05 J"
+    ],
+    "answer": 0,
+    "concepts": [
+      "W = ½CV² 공식을 써요.",
+      "0.5 × 0.0001 × 10000 = 0.5 J예요."
+    ]
+  },
+  {
+    "id": "machine-29",
+    "subject": "machine",
+    "difficulty": 1,
+    "prompt": "교류 전압의 크기를 높이거나 낮추는 정지 기기는?",
+    "options": [
+      "변압기",
+      "전동기",
+      "발전기",
+      "정류기"
+    ],
+    "answer": 0,
+    "concepts": [
+      "변압기는 전자유도 작용으로 전압을 바꿔요.",
+      "회전하는 부품이 없는 정지 기기예요."
+    ]
+  },
+  {
+    "id": "machine-30",
+    "subject": "machine",
+    "difficulty": 1,
+    "prompt": "전기 에너지를 기계적 에너지로 바꾸는 장치는?",
+    "options": [
+      "발전기",
+      "전동기",
+      "변압기",
+      "계전기"
+    ],
+    "answer": 1,
+    "concepts": [
+      "전동기(모터)는 전기를 받아 회전력을 만들어요.",
+      "발전기는 반대로 회전력을 전기로 바꿔요."
+    ]
+  },
+  {
+    "id": "machine-31",
+    "subject": "machine",
+    "difficulty": 1,
+    "prompt": "기계적 에너지를 전기 에너지로 바꾸는 장치는?",
+    "options": [
+      "발전기",
+      "전동기",
+      "차단기",
+      "콘덴서"
+    ],
+    "answer": 0,
+    "concepts": [
+      "발전기는 패러데이 전자유도 법칙을 이용해요.",
+      "수력·화력·풍력 발전소에서 사용해요."
+    ]
+  },
+  {
+    "id": "machine-32",
+    "subject": "machine",
+    "difficulty": 1,
+    "prompt": "직류기에서 교류를 직류로 바꿔 주는 회전 부품은?",
+    "options": [
+      "정류자",
+      "슬립링",
+      "철심",
+      "계자"
+    ],
+    "answer": 0,
+    "concepts": [
+      "정류자와 브러시가 함께 정류 작용을 해요.",
+      "교류기는 정류자 대신 슬립링을 써요."
+    ]
+  },
+  {
+    "id": "machine-33",
+    "subject": "machine",
+    "difficulty": 1,
+    "prompt": "유도전동기에서 회전하지 않고 고정된 바깥 부분은?",
+    "options": [
+      "고정자",
+      "회전자",
+      "브러시",
+      "축"
+    ],
+    "answer": 0,
+    "concepts": [
+      "고정자(Stator)에 전원을 넣어 회전자계를 만들어요.",
+      "안쪽 회전하는 부분은 회전자(Rotor)예요."
+    ]
+  },
+  {
+    "id": "machine-34",
+    "subject": "machine",
+    "difficulty": 2,
+    "prompt": "60 Hz, 4극 유도전동기의 동기속도는?",
+    "options": [
+      "1200 rpm",
+      "1500 rpm",
+      "1800 rpm",
+      "3600 rpm"
+    ],
+    "answer": 2,
+    "concepts": [
+      "Ns = 120f ÷ P 공식을 써요.",
+      "120 × 60 ÷ 4 = 1800 rpm이에요."
+    ]
+  },
+  {
+    "id": "machine-35",
+    "subject": "machine",
+    "difficulty": 2,
+    "prompt": "60 Hz, 6극 동기기의 동기속도는?",
+    "options": [
+      "900 rpm",
+      "1200 rpm",
+      "1800 rpm",
+      "3600 rpm"
+    ],
+    "answer": 1,
+    "concepts": [
+      "Ns = 120 × 60 ÷ 6이에요.",
+      "결과는 1200 rpm이에요."
+    ]
+  },
+  {
+    "id": "machine-36",
+    "subject": "machine",
+    "difficulty": 2,
+    "prompt": "변압기의 1차 권수 400회, 2차 권수 100회일 때 권수비는?",
+    "options": [
+      "0.25",
+      "2",
+      "4",
+      "40"
+    ],
+    "answer": 2,
+    "concepts": [
+      "권수비 a = N1 ÷ N2예요.",
+      "400 ÷ 100 = 4예요."
+    ]
+  },
+  {
+    "id": "machine-37",
+    "subject": "machine",
+    "difficulty": 2,
+    "prompt": "교류를 직류로 변환하는 장치는?",
+    "options": [
+      "정류기",
+      "인버터",
+      "변압기",
+      "조속기"
+    ],
+    "answer": 0,
+    "concepts": [
+      "정류기(컨버터)는 AC → DC 변환 장치예요.",
+      "인버터는 반대로 DC → AC로 바꿔요."
+    ]
+  },
+  {
+    "id": "machine-38",
+    "subject": "machine",
+    "difficulty": 2,
+    "prompt": "직류를 교류로 변환하는 장치는?",
+    "options": [
+      "정류기",
+      "인버터",
+      "변압기",
+      "개폐기"
+    ],
+    "answer": 1,
+    "concepts": [
+      "인버터는 DC → AC 변환 장치예요.",
+      "태양광 발전·전동기 속도제어에 많이 써요."
+    ]
+  },
+  {
+    "id": "machine-39",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "변압기 1차 전압이 220 V, 권수비가 2일 때 이상적 2차 전압은?",
+    "options": [
+      "110 V",
+      "220 V",
+      "440 V",
+      "55 V"
+    ],
+    "answer": 0,
+    "concepts": [
+      "V1 ÷ V2 = a (권수비)예요.",
+      "220 ÷ 2 = 110 V예요."
+    ]
+  },
+  {
+    "id": "machine-40",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "유도전동기의 회전 방향을 반대로 바꾸는 방법은?",
+    "options": [
+      "전원 3상 중 2선을 맞바꾼다",
+      "3선을 모두 바꾼다",
+      "주파수를 높인다",
+      "전압을 낮춘다"
+    ],
+    "answer": 0,
+    "concepts": [
+      "2선을 바꾸면 회전자계 방향이 반대가 돼요.",
+      "3선을 다 바꾸면 상순이 그대로라 안 바뀌어요."
+    ]
+  },
+  {
+    "id": "machine-41",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "변압기 철손에 포함되는 손실 두 가지는?",
+    "options": [
+      "히스테리시스손과 와류손",
+      "동손과 기계손",
+      "마찰손과 풍손",
+      "동손과 유전체손"
+    ],
+    "answer": 0,
+    "concepts": [
+      "철손은 무부하 때도 일정하게 발생해요.",
+      "히스테리시스손 + 와전류손(와류손)이에요."
+    ]
+  },
+  {
+    "id": "machine-42",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "유도전동기에서 동기속도 Ns=1800 rpm, 실제 속도 N=1710 rpm일 때 슬립은?",
+    "options": [
+      "3%",
+      "5%",
+      "10%",
+      "15%"
+    ],
+    "answer": 1,
+    "concepts": [
+      "슬립 s = (Ns - N) ÷ Ns × 100%예요.",
+      "(1800 - 1710) ÷ 1800 = 0.05 = 5%예요."
+    ]
+  },
+  {
+    "id": "machine-43",
+    "subject": "machine",
+    "difficulty": 3,
+    "prompt": "변압기 효율이 최대가 되는 조건은?",
+    "options": [
+      "철손 = 동손",
+      "철손 > 동손",
+      "철손 = 0",
+      "동손 = 0"
+    ],
+    "answer": 0,
+    "concepts": [
+      "무부하손(철손)과 부하손(동손)이 같을 때 효율이 최대예요.",
+      "실무 설계에서 중요한 조건이에요."
+    ]
+  },
+  {
+    "id": "machine-44",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "변압기에서 유입자냉식의 절연유 역할이 아닌 것은?",
+    "options": [
+      "냉각 작용",
+      "절연 작용",
+      "수분·산화 방지",
+      "전압 상승 작용"
+    ],
+    "answer": 3,
+    "concepts": [
+      "절연유는 변압기 내부를 식히고 절연해요.",
+      "전압을 바꾸는 건 권수비의 역할이에요."
+    ]
+  },
+  {
+    "id": "machine-45",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "3상 변압기의 병렬운전 조건이 아닌 것은?",
+    "options": [
+      "극성이 같을 것",
+      "권수비가 같을 것",
+      "1·2차 정격전압이 같을 것",
+      "용량이 반드시 같을 것"
+    ],
+    "answer": 3,
+    "concepts": [
+      "용량이 달라도 %임피던스가 같으면 병렬운전이 가능해요.",
+      "극성·권수비·상회전방향·위상변위는 반드시 같아야 해요."
+    ]
+  },
+  {
+    "id": "machine-46",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "동기발전기에서 전기자 반작용에 해당하지 않는 것은?",
+    "options": [
+      "교차 자화 작용",
+      "감자 작용",
+      "증자 작용",
+      "와전류 제동 작용"
+    ],
+    "answer": 3,
+    "concepts": [
+      "전기자 반작용은 부하 역률에 따라 감자·증자·교차자화로 나타나요.",
+      "와전류 제동 작용은 계기 등에 쓰이는 현상이에요."
+    ]
+  },
+  {
+    "id": "machine-47",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "직류 전동기에서 역기전력을 구하는 식은?",
+    "options": [
+      "E = V - IaRa",
+      "E = V + IaRa",
+      "E = V × IaRa",
+      "E = V / IaRa"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전동기는 단자전압 V에서 전압강하 IaRa를 뺀 값이에요.",
+      "발전기 유도기전력은 V + IaRa예요."
+    ]
+  },
+  {
+    "id": "machine-48",
+    "subject": "machine",
+    "difficulty": 4,
+    "prompt": "변압기 부흐홀츠 계전기가 보호하는 대상은?",
+    "options": [
+      "유입 변압기 내부 고장",
+      "송전선 단선",
+      "전동기 과속",
+      "조명 점멸"
+    ],
+    "answer": 0,
+    "concepts": [
+      "유입 변압기 본체와 콘서베이터 사이에 설치해요.",
+      "내부 가스 발생·유류 흐름 이상을 감지해요."
+    ]
+  },
+  {
+    "id": "machine-49",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "출력 95 kW, 손실 합계가 5 kW인 변압기의 효율은?",
+    "options": [
+      "90%",
+      "95%",
+      "98%",
+      "85%"
+    ],
+    "answer": 1,
+    "concepts": [
+      "효율 = 출력 ÷ (출력 + 손실) × 100%예요.",
+      "95 ÷ (95 + 5) × 100 = 95%예요."
+    ]
+  },
+  {
+    "id": "machine-50",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "권선형 유도전동기에서 2차 저항을 키우면 기동 시 변화는?",
+    "options": [
+      "기동전류 감소, 기동토크 증가",
+      "기동전류 증가, 기동토크 감소",
+      "둘 다 감소",
+      "둘 다 증가"
+    ],
+    "answer": 0,
+    "concepts": [
+      "2차 저항 삽입법은 비례추이를 이용해요.",
+      "기동전류는 줄고 기동토크는 커져요."
+    ]
+  },
+  {
+    "id": "machine-51",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "변압기 단락시험으로 주로 측정할 수 있는 것은?",
+    "options": [
+      "동손과 임피던스",
+      "철손과 여자전류",
+      "절연저항",
+      "회전속도"
+    ],
+    "answer": 0,
+    "concepts": [
+      "단락시험은 정격전류를 흘려 동손과 %Z를 구해요.",
+      "무부하시험(개방시험)은 철손을 구해요."
+    ]
+  },
+  {
+    "id": "machine-52",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "동기기의 난조(헌팅)를 방지하기 위해 설치하는 권선은?",
+    "options": [
+      "제동권선",
+      "계자권선",
+      "보극권선",
+      "보상권선"
+    ],
+    "answer": 0,
+    "concepts": [
+      "제동권선은 자극 면에 설치한 농형 도체예요.",
+      "속도 요동을 억제하고 난조를 막아 줘요."
+    ]
+  },
+  {
+    "id": "machine-53",
+    "subject": "machine",
+    "difficulty": 5,
+    "prompt": "직류 분권발전기의 무부하 전압이 오르지 않는 원인으로 가장 거리가 먼 것은?",
+    "options": [
+      "잔류자기가 없다",
+      "계자회로 저항이 너무 크다",
+      "회전방향이 반대이다",
+      "부하가 너무 가볍다"
+    ],
+    "answer": 3,
+    "concepts": [
+      "잔류자기 소실·임계저항 초과·역회전·계자접속 반대는 전압 확립 불능 원인이에요.",
+      "무부하에서는 부하가 원래 연결되어 있지 않아요."
+    ]
+  },
+  {
+    "id": "installation-29",
+    "subject": "installation",
+    "difficulty": 1,
+    "prompt": "과전류로부터 전선을 보호하는 기구는?",
+    "options": [
+      "배선용차단기(MCCB)",
+      "전력량계",
+      "변류기",
+      "콘센트"
+    ],
+    "answer": 0,
+    "concepts": [
+      "MCCB·퓨즈는 과부하나 단락 전류를 차단해요.",
+      "전선의 허용전류를 보호하는 핵심 장치예요."
+    ]
+  },
+  {
+    "id": "installation-30",
+    "subject": "installation",
+    "difficulty": 1,
+    "prompt": "사람의 감전 사고를 막기 위해 누설전류를 감지해 차단하는 장치는?",
+    "options": [
+      "누전차단기(ELB)",
+      "전력량계",
+      "전압계",
+      "점멸기"
+    ],
+    "answer": 0,
+    "concepts": [
+      "ELB는 누설전류를 감지해 빠르게 차단해요.",
+      "습기가 많은 곳·콘센트 회로에 필수예요."
+    ]
+  },
+  {
+    "id": "installation-31",
+    "subject": "installation",
+    "difficulty": 1,
+    "prompt": "전기의 누전 여부를 점검할 때 주로 사용하는 계측기는?",
+    "options": [
+      "절연저항계(메거)",
+      "회전계",
+      "조도계",
+      "소음계"
+    ],
+    "answer": 0,
+    "concepts": [
+      "절연저항계(메거)로 MΩ 단위 절연상태를 재요.",
+      "낮을수록 누전 위험이 크다는 뜻이에요."
+    ]
+  },
+  {
+    "id": "installation-32",
+    "subject": "installation",
+    "difficulty": 1,
+    "prompt": "KEC에서 접지선(보호도체)의 기본 색상은?",
+    "options": [
+      "녹색-노란색 줄무늬",
+      "빨간색",
+      "검은색",
+      "파란색"
+    ],
+    "answer": 0,
+    "concepts": [
+      "KEC 기준 보호도체(PE)는 녹색-노란색 교차 줄무늬예요.",
+      "중성선(N)은 청색(파란색)이에요."
+    ]
+  },
+  {
+    "id": "installation-33",
+    "subject": "installation",
+    "difficulty": 1,
+    "prompt": "전선을 서로 연결하거나 분기할 때 사용하는 상자는?",
+    "options": [
+      "정션박스(접속함)",
+      "변압기",
+      "계전기",
+      "전동기"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전선 접속부는 반드시 박스 안에서 보호해야 해요.",
+      "열화·단락 시 화재를 막는 역할도 해요."
+    ]
+  },
+  {
+    "id": "installation-34",
+    "subject": "installation",
+    "difficulty": 2,
+    "prompt": "KEC 기준 단상 교류 회로에서 중성선(N)의 색상은?",
+    "options": [
+      "청색",
+      "갈색",
+      "흑색",
+      "회색"
+    ],
+    "answer": 0,
+    "concepts": [
+      "KEC 전선 식별색: L1 갈색, L2 흑색, L3 회색이에요.",
+      "중성선(N)은 청색이에요."
+    ]
+  },
+  {
+    "id": "installation-35",
+    "subject": "installation",
+    "difficulty": 2,
+    "prompt": "3상 교류 회로에서 L1, L2, L3 상전선의 올바른 색상은?",
+    "options": [
+      "갈색·흑색·회색",
+      "빨강·노랑·초록",
+      "흰색·청색·흑색",
+      "갈색·청색·녹색"
+    ],
+    "answer": 0,
+    "concepts": [
+      "L1 갈색, L2 흑색, L3 회색 순으로 외워 두면 좋아요.",
+      "보호도체(PE)는 녹색-노란색이에요."
+    ]
+  },
+  {
+    "id": "installation-36",
+    "subject": "installation",
+    "difficulty": 2,
+    "prompt": "전선 굵기를 나타내는 mm²는 무엇을 뜻하는가?",
+    "options": [
+      "단면적",
+      "지름",
+      "길이",
+      "저항"
+    ],
+    "answer": 0,
+    "concepts": [
+      "전선 규격은 도체 단면적(mm²)으로 표시해요.",
+      "단면적이 클수록 더 큰 전류를 안전하게 흘릴 수 있어요."
+    ]
+  },
+  {
+    "id": "installation-37",
+    "subject": "installation",
+    "difficulty": 2,
+    "prompt": "금속관 공사에서 전선관 끝 부분에 끼워 전선 피복 손상을 막는 부속은?",
+    "options": [
+      "부싱",
+      "노멀밴드",
+      "커플링",
+      "새들"
+    ],
+    "answer": 0,
+    "concepts": [
+      "부싱은 관 끝의 날카로운 모서리에서 전선을 보호해요.",
+      "커플링은 관과 관을 직선으로 이어요."
+    ]
+  },
+  {
+    "id": "installation-38",
+    "subject": "installation",
+    "difficulty": 2,
+    "prompt": "금속관과 금속관을 직선으로 연결할 때 쓰는 부속은?",
+    "options": [
+      "커플링",
+      "부싱",
+      "새들",
+      "아웃렛박스"
+    ],
+    "answer": 0,
+    "concepts": [
+      "커플링은 나사산이 있어 두 관을 이어 줘요.",
+      "새들은 관을 벽면에 고정하는 부속이에요."
+    ]
+  },
+  {
+    "id": "installation-39",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "저압 옥내배선의 최대 허용 대지전압(주택용 일반 콘센트 등)과 사용전압이 220 V일 때 최소 절연저항은?",
+    "options": [
+      "0.1 MΩ",
+      "0.2 MΩ",
+      "0.5 MΩ",
+      "1.0 MΩ"
+    ],
+    "answer": 3,
+    "concepts": [
+      "KEC 기준 SELV/PELV 외 500 V 이하 회로는 1.0 MΩ 이상이에요.",
+      "시험 전압은 DC 500 V로 측정해요."
+    ]
+  },
+  {
+    "id": "installation-40",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "합성수지관 공사에서 관을 벽면에 고정할 때 최대 지지점 간격은?",
+    "options": [
+      "1.5 m",
+      "2.0 m",
+      "3.0 m",
+      "4.0 m"
+    ],
+    "answer": 0,
+    "concepts": [
+      "합성수지관(CD/PVC)은 1.5 m 이하 간격으로 고정해요.",
+      "금속관은 2.0 m 이하예요."
+    ]
+  },
+  {
+    "id": "installation-41",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "금속관 공사에서 관의 지지점 간격 기준은?",
+    "options": [
+      "1.0 m 이하",
+      "1.5 m 이하",
+      "2.0 m 이하",
+      "3.0 m 이하"
+    ],
+    "answer": 2,
+    "concepts": [
+      "금속관은 2.0 m 이하마다 견고하게 지지해요.",
+      "합성수지관(1.5 m)과 자주 비교 출제돼요."
+    ]
+  },
+  {
+    "id": "installation-42",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "3로 스위치 두 개를 사용하는 대표적인 경우는?",
+    "options": [
+      "계단 위·아래에서 하나의 등을 제어할 때",
+      "형광등을 직렬 연결할 때",
+      "전동기를 역회전할 때",
+      "전압을 승압할 때"
+    ],
+    "answer": 0,
+    "concepts": [
+      "3로 스위치 2개면 두 곳에서 한 전등을 켜고 끌 수 있어요.",
+      "세 곳 이상이면 중간에 4로 스위치를 추가해요."
+    ]
+  },
+  {
+    "id": "installation-43",
+    "subject": "installation",
+    "difficulty": 3,
+    "prompt": "주택의 욕실·주방 등 습기가 많은 장소에 설치해야 하는 차단기는?",
+    "options": [
+      "고감도·고속형 누전차단기",
+      "비접지 스위치",
+      "단로기",
+      "계기용 변압기"
+    ],
+    "answer": 0,
+    "concepts": [
+      "정격감도전류 30 mA 이하, 동작시간 0.03초 이하가 기본이에요.",
+      "감전 사망사고를 예방해요."
+    ]
+  },
+  {
+    "id": "installation-44",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "가공전선로에서 전주(전봇대)가 쓰러지지 않도록 땅에 매는 선은?",
+    "options": [
+      "지선",
+      "접지선",
+      "중성선",
+      "보호도체"
+    ],
+    "answer": 0,
+    "concepts": [
+      "지선은 수평 장력에 맞서 전주를 버텨 주는 선이에요.",
+      "안전율과 굵기 규정이 정해져 있어요."
+    ]
+  },
+  {
+    "id": "installation-45",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "낙뢰(번개)의 이상전압을 대지로 안전하게 흘려보내는 보호 장치는?",
+    "options": [
+      "피뢰기(LA)",
+      "변류기(CT)",
+      "계기용 변압기(PT)",
+      "차단기(CB)"
+    ],
+    "answer": 0,
+    "concepts": [
+      "피뢰기(Lightning Arrester)는 이상전압만 방전해요.",
+      "속류는 차단하여 계통을 정상 유지해요."
+    ]
+  },
+  {
+    "id": "installation-46",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "대전류를 계측기에 안전하게 낮춰 공급하는 계기용 변성기는?",
+    "options": [
+      "변류기(CT)",
+      "계기용 변압기(PT)",
+      "단로기(DS)",
+      "유입차단기(OCB)"
+    ],
+    "answer": 0,
+    "concepts": [
+      "CT는 큰 전류를 보통 5 A로 낮춰요.",
+      "운전 중 CT 2차측은 절대 개방하면 안 돼요."
+    ]
+  },
+  {
+    "id": "installation-47",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "변류기(CT) 운전 중 2차측을 절대 개방하면 안 되는 이유는?",
+    "options": [
+      "2차측에 고전압이 발생해 위험하므로",
+      "전류가 0이 되어 계기가 꺼지므로",
+      "주파수가 2배가 되므로",
+      "저항이 무한대가 되므로"
+    ],
+    "answer": 0,
+    "concepts": [
+      "CT 2차 개방 시 철심 포화로 위험한 고전압이 유도돼요.",
+      "점검할 때는 반드시 2차측을 단락해야 해요."
+    ]
+  },
+  {
+    "id": "installation-48",
+    "subject": "installation",
+    "difficulty": 4,
+    "prompt": "무부하 상태에서 회로를 열거나 닫는 데 쓰며, 부하전류 차단 능력이 없는 기기는?",
+    "options": [
+      "단로기(DS)",
+      "배선용차단기(MCCB)",
+      "누전차단기(ELB)",
+      "전자접촉기(MC)"
+    ],
+    "answer": 0,
+    "concepts": [
+      "단로기(DS)는 반드시 무부하 상태에서 조작해요.",
+      "부하전류 차단은 차단기(CB)의 역할이에요."
+    ]
+  },
+  {
+    "id": "installation-49",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "전압 220 V, 허용전압강하 2%일 때 허용되는 최대 전압강하 값은?",
+    "options": [
+      "2.2 V",
+      "4.4 V",
+      "6.6 V",
+      "11 V"
+    ],
+    "answer": 1,
+    "concepts": [
+      "전압강하 e = 220 × 0.02예요.",
+      "계산 결과 4.4 V까지 허용돼요."
+    ]
+  },
+  {
+    "id": "installation-50",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "저압 옥내배선 공사 중 전선을 직접 노출해 애자로 지지하는 공사는?",
+    "options": [
+      "애자사용 공사",
+      "금속관 공사",
+      "케이블 트레이 공사",
+      "버스덕트 공사"
+    ],
+    "answer": 0,
+    "concepts": [
+      "애자사용 공사는 점검하기 쉬운 건조한 장소 등에 쓰여요.",
+      "전선 상호 간격과 조영재 이격거리를 지켜야 해요."
+    ]
+  },
+  {
+    "id": "installation-51",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "3상 전동기 회로에서 열동계전기(THR)의 주된 목적은?",
+    "options": [
+      "과부하 보호",
+      "누전 차단",
+      "역률 개선",
+      "전압 승압"
+    ],
+    "answer": 0,
+    "concepts": [
+      "열동계전기는 과부하로 인한 과열을 감지해 제어회로를 끊어요.",
+      "단락 보호는 차단기(MCCB)가 담당해요."
+    ]
+  },
+  {
+    "id": "installation-52",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "KEC에서 저압 교류(AC)의 전압 범위는?",
+    "options": [
+      "1000 V 이하",
+      "600 V 이하",
+      "1500 V 이하",
+      "3300 V 이하"
+    ],
+    "answer": 0,
+    "concepts": [
+      "KEC 개정 후 교류 저압은 1000 V 이하로 통일됐어요.",
+      "직류(DC) 저압은 1500 V 이하예요."
+    ]
+  },
+  {
+    "id": "installation-53",
+    "subject": "installation",
+    "difficulty": 5,
+    "prompt": "KEC에서 저압 직류(DC)의 전압 범위는?",
+    "options": [
+      "600 V 이하",
+      "750 V 이하",
+      "1000 V 이하",
+      "1500 V 이하"
+    ],
+    "answer": 3,
+    "concepts": [
+      "교류(AC) 저압은 1000 V 이하예요.",
+      "직류(DC) 저압은 1500 V 이하예요."
+    ]
   }
 ]
