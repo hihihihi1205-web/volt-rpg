@@ -136,7 +136,7 @@ map.onpointermove=e=>{if(mapDown&&mapDown.id===e.pointerId&&Math.hypot(e.clientX
 map.onpointercancel=()=>{mapDown=null}
 map.onpointerup=e=>{if(!mapDown||mapDown.id!==e.pointerId)return;let d0=Math.hypot(e.clientX-mapDown.x,e.clientY-mapDown.y);mapDown=null;if(d0>10)return;if(!arrivalInput())return;let now=performance.now();if(now-lastTagTap<400)return;lastTagTap=now;let a=map.getBoundingClientRect(),x=(e.clientX-a.left)*map.width/a.width,y=(e.clientY-a.top)*map.height/a.height,[d,s]=closest(x,y+13)
 if(catHit(x,y))return catPanel()
-if(room===4){let guest=restingAt(x,y);if(guest)return restChat(guest.i,guest.staff);let i=patientAt(x,y);if(i>=0)return patientTalk(i)}
+if(room===4){let guest=restingAt(x,y);if(guest)return restChat(guest.i,guest.staff);let i=patientAt(x,y);if(i>=0)return patientTalk(i);if(Math.abs(y-base+13)<22&&Math.abs(x-spots[1][0])<28)return consult()}
 if(care)return
 let f=walking.findIndex(p=>p&&Math.hypot(x-p[0],y+13-p[1])<15);if(f>=0)return meet(f)
 if(room===3&&y>=base-43&&y<=base+3){let fixture=spots.slice(0,3).find(a=>Math.abs(a[0]-x)<=19);if(fixture)return fixture[3]()}

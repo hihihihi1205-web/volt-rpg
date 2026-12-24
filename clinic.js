@@ -6,20 +6,56 @@ function clinicSpots(){
  let m=map.width/2
  return [[round(m*.39),base,'회복 침대',rest],[m,base,nurseName,consult],[round(m*1.61),base,'꾀병 부리기',prank]]
 }
-const nurseLines=[
- '반가워! 나는 솜이야. 공부하다가 가끔 기지개도 쭉 펴 줘.',
- '어라, 잠깐만… 아, 머릿속으로 어제 둔 수 복기하다가 깜빡했네. 무슨 일이야?',
- '오늘 보건실 엄청 조용하지? 따뜻한 차 한 잔 마시고 싶네.',
- '아까 주호박이 왔다가 내 책상 위 체스판 보고 10분 만에 기권하고 갔단다. 후후.',
- '눈이 뻑뻑하면 잠깐 창밖 봐. 대각선으로 멀리 보면 은근 잘 풀리거든.',
- '공부도 쉼도 결국 리듬이야. 서두르다 한 수 실수하면 아깝잖아.',
- '보건실 구석에 작은 체스판 있는 거 봤어? 쉬는 시간에 심심하면 구경하렴.',
- '잘 먹고 잘 자는 게 최고야. 킹도 혼자선 오래 못 버티는 법이거든~',
- '오늘 컨디션 어때? 무리해서 쓰러지기 전에 미리 들르는 게 제일 똑똑한 거야.'
+const nurseScenes=[
+ {open:'어라, 잠깐만… 아, 어제 둔 수 복기하다가 깜빡했네! 미니마니몬, 어디 아파?',opts:[
+  ['아뇨, 선생님 멍때리는 거 구경하러요!','어머~ 딱 걸렸네! 보건실 비밀은 지켜 주렴, 후후.'],
+  ['머리가 지끈거려요. 전기가 과부하인가 봐요!','그럴 땐 잠깐 코드 뽑고 쉬어야지! 물 한 잔 마시고 숨 좀 돌려.'],
+  ['방금 무슨 수 생각하셨어요?','호호, 비밀이야! 맞히면 다음에 따뜻한 차 한 잔 태워 줄게.']
+ ]},
+ {open:'아까 주호박이 왔다 갔는데, 내 책상 위 체스판 보고 10분 만에 기권하고 갔단다. 후후.',opts:[
+  ['역시 주호박다운 마무리네요!','그치? 호박 펀치는 세다면서 말(나이트) 움직이는 건 헷갈려 하더라~'],
+  ['선생님 혹시 숨은 고수세요?','에이, 그냥 취미지~ 졌다가도 한 수 배우는 재미로 두는 거란다.'],
+  ['저도 나중에 도전해 봐도 돼요?','어머, 언제든 환영이야! 대신 지고 나서 보건실에 눕진 말기?']
+ ]},
+ {open:'공부도 쉼도 결국 리듬이야. 서두르다 한 수 실수하면 아깝잖아.',opts:[
+  ['맞아요… 저 방금 찍었다가 틀렸어요!','아이고~ 그래도 찍은 게 틀려 봐야 진짜 기억에 오래 남는 법이지!'],
+  ['저는 쉴 때가 제일 리듬이 좋아요!','크크, 솔직해서 좋네! 그래도 가끔은 문제도 한두 개씩 풀어 주렴~'],
+  ['선생님은 공부할 때 안 졸렸어요?','나도 엄청 졸렸지! 그때마다 찬물로 세수하고 창밖을 봤단다.']
+ ]},
+ {open:'눈이 뻑뻑하면 잠깐 창밖 봐. 대각선으로 멀리 보면 은근 잘 풀리거든.',opts:[
+  ['오, 왜 하필 대각선이에요?','음… 그냥 버릇이야! 대각선 끝까지 시야가 트여야 마음이 편하거든, 후후.'],
+  ['창밖 봤더니 탕비실 라면 냄새가 보여요!','냄새가 보일 정도면 진짜 배고픈 거네! 푹 쉬고 얼른 다녀오렴.'],
+  ['눈 감고 있어도 되죠?','응~ 3분만 감아. 대신 코 골면 내가 이불 꼭 덮어 놓는다!']
+ ]},
+ {open:'잘 먹고 잘 자는 게 최고야. 킹도 혼자선 오래 못 버티는 법이거든~',opts:[
+  ['그럼 제가 미니마니몬 킹이네요!','그래, 우리 반 귀한 킹이지! 그래서 쓰러지기 전에 보건실로 와야 한단다.'],
+  ['어제 밤늦게까지 안 잤어요…','에고, 밤샘은 체력 도둑이야! 오늘은 꼭 일찍 자렴, 약속!'],
+  ['건강 비법이 체스랑 간식인가요?','정답! 달콤한 거 조금이랑 머리 쓰는 놀이 하나면 하루가 거뜬하지!']
+ ]},
+ {open:'오늘 보건실 엄청 조용하지? 따뜻한 차 한 잔 마시고 싶네.',opts:[
+  ['제가 탕비실에서 타 올까요?','마음만 받아도 벌써 따뜻해지네! 넌 네 몸부터 챙기렴.'],
+  ['조용할 때 몰래 한숨 자는 거 아니죠?','어머, 보건 선생님이 졸면 큰일 나지! 눈만 잠깐 깜빡인 거란다~'],
+  ['건냥이 데려오면 더 포근할 텐데!','아이고, 보건실에 냥이 들어오면 약통 다 굴러떨어져! 구경은 교실에서만 하자.']
+ ]}
 ]
 function consult(){
- let greet=S.hp<=20?'많이 지쳤구나. 이럴 땐 잠깐 캐슬링하는 셈 치고 왼쪽 침대에서 푹 쉬렴.':nurseLines[Math.floor(Math.random()*nurseLines.length)]
- panel(nurseName,'<article>'+greet+'</article><p>HP가 20 이하라면 무료로 1초에 2씩 회복해요. 최대 100까지 쉴 수 있어요.</p>'+(S.hp<=20?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button onclick="prank()">꾀병 부리기</button>')
+ let scenes=nurseScenes,idx=(sequences.nurseScene??0)%scenes.length
+ function showNurse(picked=-1){
+  let s=scenes[idx]
+  let low=S.hp<=20&&!care
+  let head=picked<0
+   ?'<article><b>'+nurseName+'</b><br>'+(low?'많이 지쳤구나. 이럴 땐 잠깐 캐슬링하는 셈 치고 왼쪽 침대에서 푹 쉬렴.':s.open)+'</article>'
+   :'<article><b>미니마니몬</b><br>'+s.opts[picked][0]+'</article><article><b>'+nurseName+'</b><br>'+s.opts[picked][1]+'</article>'
+  let choices=picked<0
+   ?'<div id=menu>'+s.opts.map((o,k)=>'<button data-nopt="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
+   :'<div id=menu><button id=nextNurse>다른 이야기</button></div>'
+  let sub='<p>'+(care?'침대에서 푹 쉬면서 얘기해도 괜찮아! 1초마다 HP +2':'HP가 20 이하라면 무료로 1초에 2씩 회복해요. 최대 100까지 쉴 수 있어요.')+'</p>'
+  let btns=(low?'<button class=gold onclick="dlg.close();rest()">쉬러 가기</button> ':'')+'<button onclick="prank()">꾀병 부리기</button> <button onclick="dlg.close()">'+(care?'계속 쉬기':'잘 다녀올게요!')+'</button>'
+  panel(nurseName,head+choices+sub+btns)
+  dlg.querySelectorAll('[data-nopt]').forEach(b=>b.onclick=()=>showNurse(+b.dataset.nopt))
+  if($('#nextNurse'))$('#nextNurse').onclick=()=>{sequences.nurseScene=(idx+1)%scenes.length;idx=sequences.nurseScene;showNurse(-1)}
+ }
+ showNurse(-1)
 }
 function nurse(x,y){
  let k=round(Math.sin(clockTime/310));y+=k
