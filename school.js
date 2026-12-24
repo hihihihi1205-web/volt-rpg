@@ -33,16 +33,93 @@ const talks=[
 [['오늘은 내 호박 펀치를 조심해!','약점이 뭐야?','병렬저항! 같은 저항 두 개면 절반이래. 자꾸 더하고 싶다니까.']],
 [['자판기에서 레몬 탄산 뽑았어. 한 모금 할래?','넌 공부할 때 뭐부터 해?','나는 옴의 법칙부터! V = IR만 알아도 풀리는 문제가 꽤 많거든.'],['아까 교무실에서 퀴즈 다 맞혔다!','비결이 뭐야?','단위를 먼저 봐. 전류는 A, 전력은 W!']],
 [['나 오늘 변압기 문제 풀다가 배에서 꼬르륵 소리 났어.','같이 라면 먹으러 갈까?','좋지! 난 치즈 라면. 대결에서 지는 사람이 물 붓기다!'],['모터가 도는 속도, 어떻게 외워?','극수가 늘면 느려져!','맞아! 같은 주파수에서 극수가 두 배면 동기속도는 절반이지.']]]
+const branchTalks=[
+ // 주호박
+ [
+  {open:'야 미니마니몬! 오늘 내 호박 펀치 100만 볼트짜리다!',opts:[
+   ['100만은 무슨, 건전지 AA 하나 수준이지~','야!! 방금 건전지라고 했냐? 이따 대결에서 보여 준다!'],
+   ['그럼 난 고무장갑 끼고 온다!','치사하게 절연체를 써? 반칙이야, 바봉!'],
+   ['우와 무섭다~ (하품)','하품하지 마!! 자존심 스크래치 났잖아!']
+  ]},
+  {open:'솔직히 말해 봐. 우리 반에서 누가 제일 잘생겼냐?',opts:[
+   ['거울 안 보고 사는 거지?','말이 너무 심하잖아! 난 호박계 원빈이라고!'],
+   ['당연히 건냥이지!','…인정. 걔한테는 나도 못 이긴다.'],
+   ['너 빼고 다!','야! 거기 서! 호박 어퍼컷 날아간다!']
+  ]},
+  {open:'나 어제 밤새 전기기능사 공부했다!',opts:[
+   ['그래서 몇 쪽 봤는데?','…목차 1쪽? 제목이 너무 길더라.'],
+   ['꿈에서 공부한 거 아냐?','어? 어떻게 알았어? 꿈에선 만점이었는데!'],
+   ['대단한데? 그럼 한 판 붙자!','좋아! 근데 지면 라면 물 끓이기다!']
+  ]},
+  {open:'야, 너 코인 몇 개나 있어? 나 완전 부자야!',opts:[
+   ['그럼 라면 좀 사 줘라~','에이~ 내 코인은 눈으로만 보는 관상용이야!'],
+   ['부자면 내 음료수도 하나 쏴!','싫어! 나처럼 문제 맞혀서 벌어라, 바봉!'],
+   ['몇 개인지 까 보든가!','…비밀이야! 프라이버시 지켜 줘!']
+  ]}
+ ],
+ // 번개준
+ [
+  {open:'오늘 내 집중력 100%! 방금 공식 세 개나 외웠어.',opts:[
+   ['그중에 맞는 게 몇 개인데?','잠깐만… 옴의 법칙이 V = I + R이었나?'],
+   ['와 진짜? 나한테도 알려 줘!','좋아! 대신 매운 라면 한 젓가락 줘야 돼.'],
+   ['5분 뒤면 다 까먹을걸?','어떻게 알았냐… 벌써 하나 날아갔어!']
+  ]},
+  {open:'너 아까 대결할 때 손 떨렸지? 다 봤다~',opts:[
+   ['너 보다가 웃겨서 떨린 거야!','뭐야, 내 얼굴이 개그냐고!'],
+   ['추워서 그랬어! 에어컨 꺼!','지금 겨울이잖아, 바봉!'],
+   ['다음 판에 누가 떠는지 보자!','오, 승부욕! 콜이다!']
+  ]},
+  {open:'변압기 문제랑 라면 끓이기 중에 뭐가 더 어려워?',opts:[
+   ['라면 물 맞추기!','역시 너도 미식가구나. 나도 매번 한강이야.'],
+   ['둘 다 너한테는 어렵지~','야! 난 치즈 라면 장인이거든?!'],
+   ['당연히 변압기지!','맞아… 권수비 생각하다가 라면 다 불었어!']
+  ]},
+  {open:'야, 사실 나 어제 시험 문제 하나 맞혀서 기분 엄청 좋아.',opts:[
+   ['하나? 열 개 중 하나?','하나가 어때서! 시작이 반이라고!'],
+   ['찍어서 맞힌 거지?','쉿! 찍는 것도 실력이다!'],
+   ['축하한다, 찐천재님~','크크, 이따 사인 필요하면 줄 서라!']
+  ]}
+ ],
+ // 전류찬
+ [
+  {open:'매운 라면에 치즈 한 장, 두 장? 인생 최대 고민이다.',opts:[
+   ['무조건 두 장이지!','역시 넌 내 영혼의 단짝이다!'],
+   ['라면 먹고 공부나 해라, 바봉!','배고프면 머리가 안 돌아간다고! 이거 과학이야!'],
+   ['난 그냥 한 장 빼고 줘.','허억… 라면한테 사과해!']
+  ]},
+  {open:'나 방금 건냥이한테 손 핥아졌어! 완전 선택받았지?',opts:[
+   ['손에 라면 국물 묻은 거 아냐?','…어쩐지 엄청 정성스럽게 핥더라…'],
+   ['부럽다! 나는 씹혔는데…','크크, 집사 레벨 차이가 좀 나지~'],
+   ['건냥이가 너 짠맛 테스트한 거래!','야!! 낭만 좀 지켜 줘라!']
+  ]},
+  {open:'오늘 대결 지는 사람이 청소 당번 하는 거 어때?',opts:[
+   ['좋아! 건냥이 응가도 포함!','어어? 그건 좀 센데… 좋다, 내가 이기면 돼!'],
+   ['넌 어차피 질 건데 빗자루 미리 들어!','말이 너무 심하잖아! 이따 두고 보자!'],
+   ['싫어, 난 이미 공부로 바쁘거든?','오~ 겁먹었구나? 봐준다, 바봉!']
+  ]},
+  {open:'미니마니몬, 솔직히 나 없으면 교실 심심하지?',opts:[
+   ['응, 좀 조용해서 좋더라!','야!! 진짜 나쁘다! 상처받았어!'],
+   ['맞아, 네가 제일 웃겨~','헤헤, 역시 그럴 줄 알았지!'],
+   ['건냥이가 있어서 괜찮은데?','고양이한테 밀렸다… 내 인생…']
+  ]}
+ ]
+]
 function meet(i){
 if(inWard(i))return patientTalk(i)
 if(room===4&&resting.some(a=>!a.staff&&a.i===i))return restChat(i,false)
-let lines=talks[i],n=lines.indexOf(nextLine("friend"+i,lines))
-function say(reply){
-let a=lines[n]
-panel(friends[i],'<article>'+a[reply?2:0]+'</article><div id=menu><button id=reply>'+(reply?'다른 이야기':a[1])+'</button>'+(!room&&visitor<0?'<button id=ramenTogether>같이 라면 먹자! · 20코인</button>':'')+'<button class=gold onclick="start(3,'+i+')">⚡ 대결하기</button><button onclick="start('+[2,0,1][i]+')">같이 공부하기</button></div>')
-if($('#ramenTogether'))$('#ramenTogether').onclick=()=>{dlg.close();inviteMeal(i)}
-$('#reply').onclick=()=>{if(reply)n=lines.indexOf(nextLine("friend"+i,lines));say(!reply)}}
-say(false)}
+let scenes=branchTalks[i],idx=(sequences['branch'+i]??0)%scenes.length
+function showScene(picked=-1){
+ let s=scenes[idx]
+ let body=picked<0
+  ?'<article><b>'+friends[i]+'</b><br>'+s.open+'</article><div id=menu>'+s.opts.map((o,k)=>'<button data-opt="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
+  :'<article><b>미니마니몬</b><br>'+s.opts[picked][0]+'</article><article><b>'+friends[i]+'</b><br>'+s.opts[picked][1]+'</article><div id=menu><button id=nextTalk>다른 이야기</button></div>'
+ let actions='<div id=menu style="margin-top:8px">'+(!room&&visitor<0?'<button id=ramenTogether>같이 라면 먹자! · 20코인</button>':'')+'<button class=gold onclick="start(3,'+i+')">⚡ 대결하기</button><button onclick="start('+[2,0,1][i]+')">같이 공부하기</button></div>'
+ panel(friends[i]+' · 찐친 수다',body+actions)
+ dlg.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>showScene(+b.dataset.opt))
+ if($('#nextTalk'))$('#nextTalk').onclick=()=>{sequences['branch'+i]=(idx+1)%scenes.length;idx=sequences['branch'+i];showScene(-1)}
+ if($('#ramenTogether'))$('#ramenTogether').onclick=()=>{dlg.close();inviteMeal(i)}
+}
+showScene(-1)}
 let seatPath=[]
 function walkToDesk(){
 if(room||seated)return
