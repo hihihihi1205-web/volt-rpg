@@ -182,7 +182,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()
 function start(i,foe=0){if(i===3){if(inWard(foe))return patientTalk(foe);opponent=foe}
 if(i==3&&!S.hp)return emergency()
 stopClock();mode=i;match=rank();list=i===4?shuffle(bank.filter(a=>S.bad.includes(a.id))):questionsFor(keys[i],match)
-if(!list.length)return panel('오답노트','<p>깨끗해! 남은 오답이 없어.</p>')
+if(!list.length)return panel('오답노트',S.bad.length?'<p>저장된 오답의 문제를 현재 불러올 수 없어요. 최신 문제 파일을 확인해 주세요. 오답 기록은 보존됩니다.</p>':'<p>깨끗해! 남은 오답이 없어.</p>')
 if(i<3)list=list.slice(0,5)
 enemy=match.hp;combo=score=num=0;ask()}
 function ask(){stopClock();q=list.pop();num++;done=false
