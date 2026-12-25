@@ -467,14 +467,14 @@ function drawGetWell(t){
   ['야~ 공부도 못하는 게 나한테 덤비다가 실려 왔냐?','완전 KO패네~ 그래도 같은 반이니까 봐준다!','에휴, 문제 좀 더 풀고 와라~ 안타까워서']
  ][i]
  let opener=roastOpen[Math.floor(Math.random()*roastOpen.length)]
- box.innerHTML='<div><b>'+friends[i]+'</b><br>'+opener+' '+food[0][i]+' 하나 던져 준다!</div><button class=gold id=takeDrink>흥, 고맙다…</button><button id=passDrink>필요 없어, 너 마셔!</button>'
+ box.innerHTML='<div><b>'+friends[i]+'</b><br>'+opener+' '+food[0][i]+' 하나 던져 준다!</div><button class=gold id=takeDrink>으응~ 고마워~</button><button id=passDrink>음… 괜찮아, 너 마셔~</button>'
  function reply(take){
   if(care!==a||a.bye)return
   a.bye=performance.now();a.received=take
   let hp=S.hp
   if(take){S.hp=Math.min(100,hp+recovery[0]);save();hud()}
-  let takeLine=['자존심은 접고 마셔라~ 얼른 나아서 다시 붙자!　HP +'+(S.hp-hp),'다 마시고 공부 좀 하고 와라, 바봉!　HP +'+(S.hp-hp),'내가 사 준 거니까 다음 판엔 좀 버텨 봐라~　HP +'+(S.hp-hp)][i]
-  let passLine=['흥, 삐졌냐? 내 배만 불렀네~','오~ 자존심 센데? 이따 교실에서 보자!','그럼 내가 마신다~ 얼른 일어나라, 바봉!'][i]
+  let takeLine=['에헤, 마시고 기운 차려라~ 이따 같이 놀자!　HP +'+(S.hp-hp),'다 마시고 천천히 일어나~　HP +'+(S.hp-hp),'맛있게 마셔! 다음엔 같이 힘내 보자~　HP +'+(S.hp-hp)][i]
+  let passLine=['어~ 그럼 내가 마실게! 천천히 쉬어~','으응, 진짜 괜찮아? 이따 교실에서 보자!','그럼 내가 마신다~ 푹 쉬고 나와~'][i]
   box.innerHTML='<div><b>'+friends[i]+'</b><br>'+(take?takeLine:passLine)+'</div>'
  }
  $('#takeDrink').onclick=()=>reply(true)
