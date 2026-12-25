@@ -182,9 +182,10 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()
 function start(i,foe=0){if(i===3){if(inWard(foe))return patientTalk(foe);opponent=foe}
 if(i==3&&!S.hp)return emergency()
 stopClock();mode=i;match=rank();list=i===4?shuffle(bank.filter(a=>S.bad.includes(a.id))):questionsFor(keys[i],match)
-if(!list.length)return panel('오답노트',S.bad.length?'<p>저장된 오답의 문제를 현재 불러올 수 없어요. 최신 문제 파일을 확인해 주세요. 오답 기록은 보존됩니다.</p>':'<p>깨끗해! 남은 오답이 없어.</p>')
+if(i===4){let missing=S.bad.filter(id=>!bank.some(a=>a.id===id)).length;if(missing)return panel('오답노트','<p>저장된 오답 '+S.bad.length+'개 중 '+missing+'개를 현재 불러올 수 없어요. 기록은 보존됩니다. 최신 문제 파일을 확인해 주세요.</p>'+(list.length?'<p>나머지 '+list.length+'문제는 복습할 수 있어요.</p><button class=gold onclick="reviewAvailable()">불러온 문제 복습하기</button>':''));if(!list.length)return panel('오답노트','<p>깨끗해! 남은 오답이 없어.</p>')}else if(!list.length)return panel('문제 불러오기','<p>현재 풀 수 있는 문제가 없어요. 문제 파일을 확인해 주세요.</p>')
 if(i<3)list=list.slice(0,5)
 enemy=match.hp;combo=score=num=0;ask()}
+function reviewAvailable(){if(mode!==4)return;list=shuffle(bank.filter(a=>S.bad.includes(a.id)));if(!list.length)return start(4);enemy=match.hp;combo=score=num=0;ask()}
 function ask(){stopClock();q=list.pop();num++;done=false
 panel(mode==3?'파이터 배틀　'+S.w+'승 '+S.l+'패':mode==4?'오답 복습 · 남은 문제 '+(list.length+1):teachers[mode]+' · '+medals[Math.min(3,S.tiers[mode]+1)]+' '+num+' / 5　정답 '+score,
 (mode==3?'<div id=status></div><canvas id=ring width=224 height=86></canvas>':'')+'<small>전기'+sub[keys.indexOf(q.subject)]+' · '+ranks[(q.difficulty||1)-1].name+' 연습문제<b id=battleTime></b></small><h3>'+q.prompt+'</h3><div class=grid>'+shuffle([0,1,2,3]).map((a,i)=>'<button data-a="'+a+'"><b>'+(i+1)+'</b> '+q.options[a]+'</button>').join('')+'</div><div id=result></div>')
