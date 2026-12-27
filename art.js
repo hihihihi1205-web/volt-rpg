@@ -25,7 +25,7 @@ c.translate(0,-k)
 dot(-8,-19,'....#########.../...#hhhhhhhhh#../..#hhhhhhhhhhh#./..#h#ssssssss#h#/.#hh#sfffffff#h#/.#hsfsf##ff##ff#/.#hsfff#fff#fff#/..#ssff#fff#ff#./...#sffffffff#../....#########.../...#aaywwyaa#.../..#aaabywbaa#.../..#yyabaybaay#../..#ffabyybaff#../...##########...',{'#':ink,h:'#333052',s:'#ef9170',f:'#ffce92',a:j?'#ab3950':'#4169c0',b:'#292545',w:white,y:j?'#ff8b2e':yell})
 if(!j)dot(-9,-24,'....#....##/..##h####bh###/.#bhhbbhhbbhhh##/##hbbhhbbhhhhhhh#/.#bhhhhhhhhhhbbhh#/##hhhhhhhhhhhhhhh#/.#hhhhh#hhhhh#hh#/..#hhh#.#hhh#.#h#/..#hh#...#h#...#/...##.....#',{'#':ink,h:'#292341',b:'#49467a'})
 else dot(-9,-26,'.........###/........#gg#/.#######gg######/#rooooyoooooyoor#/#royyoyooyyoyooyr#/#royoooooyooyooyr#/#roooroooroooroor#/.#rrr#rrr#rrr#rr#/..##############',{'#':ink,g:'#82c340',o:'#ff8525',r:'#c34626',y:'#ffc639'})
-if(!j){dot(-11,-19,'..y/.yy/y/yyy/.y/y',{y:yell});spark(11,-10-k*4,yell);spark(-10,-5+k,teal);r(-6,-16,3,2,yell)}
+if(!j){if(S.shop?.earbudsOn){r(-8,-17,2,5,'#ffffff');r(-8,-13,2,2,'#b9c1dc');r(-8,-18,2,1,ink);r(6,-17,2,5,'#ffffff');r(6,-13,2,2,'#b9c1dc');r(6,-18,2,1,ink)}dot(-11,-19,'..y/.yy/y/yyy/.y/y',{y:yell});spark(11,-10-k*4,yell);spark(-10,-5+k,teal);r(-6,-16,3,2,yell)}
 c.restore()}
 function desk(x,y,j){
 r(x-16,y-3,34,5,'#381d3e55')
@@ -67,4 +67,5 @@ classroom()
 if(room==1){desk(x,y+5,i);officeTeacher(i,x,y)}
 if(room==2){if(i===1)dining(m,h-6);if(!i){box(x-15,y-42,30,42,'#ca4151');box(x-12,y-38,24,22,'#4b3655');for(let a=0;a<10;a++)r(x-10+a%5*4,y-36+Math.floor(a/5)*10,3,7,[teal,white,yell][a%3]);box(x-8,y-10,17,6,ink)}else{desk(x,y,1);box(x-8,y-30,16,16,i==1?'#d3e2ec':'#e94532');if(i==1)box(x+6,y-28,7,10,ink);r(x-6,y-24,12,3,yell);r(x-2,y-38,2,6,white)}}
 if(b&&i==1){box(x-9,y-40,19,39,white);box(x-6,y-30,13,21,"#94c6da");box(x-11,y-13,23,9,white);box(x-3,y-38,7,6,"#8295bb")}else if(b){box(x-15,y-40,30,40,i==2?'#5598bc':white);box(x-12,y-37,24,22,'#82c4db');r(x-10,y-34,3,13,white);if(i==2)box(x+7,y-12,4,4,yell);else{box(x-17,y-15,34,9,'#ebfcff');box(x-2,y-20,5,8,'#8998af')}}}
+if(room===2)shopArt(spots[3][0],base)
 }

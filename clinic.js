@@ -427,8 +427,9 @@ function patientTalk(i){
  let topic=nextLine('ward'+i,restChats[i])
  function say(n){
   if(!inWard(i))return meet(i)
-  panel(name+' · 회복 중','<small id=wardClock>HP '+patientHP(i)+' / '+S.ward[i].max+'　·　약 '+Math.ceil((S.ward[i].until-Date.now())/1000)+'초 뒤 복귀</small><article>'+(n===3?topic[0]:n===4?topic[2]:lines[n])+'</article><div id=menu><button id=wardReply>'+(n===3?topic[1]:'다른 이야기')+'</button><button id=checkFriend>괜찮아? 많이 아파?</button><button id=rematch>다 나으면 다시 붙자!</button><button id=sendDrink>음료 선물하기 · 보유 '+giftCount()+'개</button><button class=gold onclick="dlg.close()">푹 쉬어!</button></div>')
+  panel(name+' · 회복 중','<small id=wardClock>HP '+patientHP(i)+' / '+S.ward[i].max+'　·　약 '+Math.ceil((S.ward[i].until-Date.now())/1000)+'초 뒤 복귀</small><article>'+(n===3?topic[0]:n===4?topic[2]:lines[n])+'</article><div id=menu><button id=wardReply>'+(n===3?topic[1]:'다른 이야기')+'</button><button id=checkFriend>괜찮아? 많이 아파?</button><button id=rematch>다 나으면 다시 붙자!</button><button id=sendDrink>음료 선물하기 · 보유 '+giftCount()+'개</button>'+(dollCount()>0?'<button id=sendDoll>🎁 인형 선물 · 보유 '+dollCount()+'개</button>':'')+'<button class=gold onclick="dlg.close()">푹 쉬어!</button></div>')
   $('#wardReply').onclick=()=>{if(n===3)say(4);else{topic=nextLine('ward'+i,restChats[i]);say(3)}};$('#sendDrink').onclick=()=>giftBag(i)
+  if($('#sendDoll'))$('#sendDoll').onclick=()=>giftDoll(i,false)
   let timerLabel=$('#wardClock')
   let interval=setInterval(()=>{
    if(!timerLabel.isConnected||!dlg.open){clearInterval(interval);return}

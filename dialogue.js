@@ -179,14 +179,16 @@ function restChat(i,staff){
  function show(picked=-1){
   let s=scenes[idx]
   let giftBtn=giftCount()>0?'<button id=giveRestDrink>음료수 주기 · 보유 '+giftCount()+'개</button>':''
+  let dollBtn=dollCount()>0?'<button id=giveRestDoll>🎁 인형 선물 · 보유 '+dollCount()+'개</button>':''
   let body=picked<0
    ?'<article><b>'+(staff?teachers:friends)[i]+'</b><br>'+s.open+'</article><div id=menu>'+s.opts.map((o,k)=>'<button data-ropt="'+k+'">'+(k+1)+'. '+o[0]+'</button>').join('')+'</div>'
    :'<article><b>미니마니몬</b><br>'+s.opts[picked][0]+'</article><article><b>'+(staff?teachers:friends)[i]+'</b><br>'+s.opts[picked][1]+'</article><div id=menu><button id=againRest>다른 이야기</button></div>'
-  let footer='<div id=menu style="margin-top:8px">'+giftBtn+'<button onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button></div>'
+  let footer='<div id=menu style="margin-top:8px">'+giftBtn+dollBtn+'<button onclick="dlg.close()">'+(staff?'푹 쉬세요!':'푹 쉬어!')+'</button></div>'
   panel((staff?teachers:friends)[i]+' · 쉬는 중',body+footer)
   dlg.querySelectorAll('[data-ropt]').forEach(b=>b.onclick=()=>show(+b.dataset.ropt))
   if($('#againRest'))$('#againRest').onclick=()=>{let next=idx;if(scenes.length>1)while(next===idx)next=Math.floor(Math.random()*scenes.length);idx=next;show(-1)}
   if($('#giveRestDrink'))$('#giveRestDrink').onclick=()=>giftRest(i,staff)
+  if($('#giveRestDoll'))$('#giveRestDoll').onclick=()=>giftDoll(i,staff)
  }
  show(-1)
 }

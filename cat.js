@@ -145,7 +145,7 @@ const catGreetings=[
  '야하~ 냐옹!'
 ]
 function catPanel(note='',anim='sit'){
- let st=catState()
+ let st=catState(),shop=shopState()
  let greet=note||catGreetings[Math.floor(Math.random()*catGreetings.length)]
  panel(st.name+' · 교실 고양이',
   '<canvas id=catScene width=260 height=112 style="width:100%;display:block;margin:4px 0 8px;background:#262b52;border:2px solid #585d87;image-rendering:pixelated"></canvas>'+
@@ -159,6 +159,7 @@ function catPanel(note='',anim='sit'){
    '<button id=catWater>💧 물 주기</button>'+
    '<button id=catPlay>🧶 놀아 주기</button>'+
    '<button id=catPet>🐾 쓰다듬기</button>'+
+   '<button id=catChuru style="grid-column:1/-1;'+(shop.churu?'color:'+yell:'')+'">🍬 츄르 주기 (보유 '+shop.churu+'개)</button>'+
   '</div>'+
   '<div class=row style="margin-top:8px"><button id=catClean style="flex:1"'+(st.poops?' class=gold':'')+'>💩 응가 치우기 '+(st.poops?'('+st.poops+'개)':'(깨끗함)')+'</button><button class=gold onclick="dlg.close()">닫기</button></div>'
  )
@@ -210,10 +211,16 @@ function catPanel(note='',anim='sit'){
    spark(tipX,tipY-8,yell)
   }
   // gentle petting hand + floating hearts!
-  if(anim==='pet'){
-   let px=Math.round(118+Math.sin(elapsed/240)*18),py=Math.round(28+Math.cos(elapsed/240)*3)
-   c.fillStyle='#331d2d';c.fillRect(px-10,py-6,22,12)
-   c.fillStyle='#ffce92';c.fillRect(px-8,py-4,18,8)
+  if(anim==='pet'||anim==='churu'){
+   if(anim==='pet'){
+    let px=Math.round(118+Math.sin(elapsed/240)*18),py=Math.round(28+Math.cos(elapsed/240)*3)
+    c.fillStyle='#331d2d';c.fillRect(px-10,py-6,22,12)
+    c.fillStyle='#ffce92';c.fillRect(px-8,py-4,18,8)
+   }else{
+    let tx=Math.round(128+Math.sin(elapsed/110)*6),ty=Math.round(84+Math.cos(elapsed/140)*2)
+    r(tx,ty,22,5,'#fff2cf');r(tx+2,ty+1,18,3,'#ff8fb5');r(tx+20,ty-1,3,7,'#ff6b9d')
+    if(Math.sin(elapsed/150)>0)spark(tx+24,ty+1,'#ffd1e8')
+   }
    for(let h=0;h<3;h++){
     let hy=Math.round(36-((elapsed/28+h*18)%38))
     let hx=Math.round(92+h*26+Math.sin(elapsed/200+h)*6)
@@ -246,16 +253,23 @@ function catPanel(note='',anim='sit'){
    if(!s.poops){catPanel(pick(['냐?','냐옹…!','푸루?']),'sit');return}
    s.poops=0;s.mood=Math.min(100,s.mood+20);mode='clean'
    msg=pick(['냐아아옹~!! ✨','야하~ 냐! ✨','푸루루 냐옹! ✨'])
+  }else if(type==='churu'){
+   if(!takeChuru())return panel('츄르가 없어요','<p>'+s.name+'가 제일 좋아하는 츄르! 탕비실 매점에서 2코인에 살 수 있어요.</p><button class=gold onclick="dlg.close();go(2)">탕비실 매점 가기</button> <button onclick="catPanel()">돌아가기</button>')
+   s.hunger=Math.min(100,s.hunger+45);s.mood=Math.min(100,s.mood+35);mode='churu'
+   msg='우라아아! 츄르 냐아옹!'
   }else{
    s.mood=Math.min(100,s.mood+20);s.pets=(s.pets||0)+1;mode='pet'
    msg=pick(['골골골… 냐아~','냐… 냐아옹…','푸루루… 골골골…'])
   }
-  s.updated=Date.now();catHappyUntil=performance.now()+3500;sfx('prize',.45,1.55);save();hud()
+  s.updated=Date.now();catHappyUntil=performance.now()+3500
+  if(type==='churu')sfx('prize',.6,1.5);else sfx('prize',.45,1.55)
+  save();hud()
   catPanel(msg,mode)
  }
  $('#catFeed').onclick=()=>careCat('feed')
  $('#catWater').onclick=()=>careCat('water')
  $('#catPlay').onclick=()=>careCat('play')
  $('#catPet').onclick=()=>careCat('pet')
+ $('#catChuru').onclick=()=>careCat('churu')
  $('#catClean').onclick=()=>careCat('clean')
 }

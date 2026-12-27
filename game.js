@@ -1,6 +1,7 @@
-const rooms=['교실','교무실','탕비실','화장실','보건실'],sub=['이론','기기','설비'],keys=['theory','machine','installation'],teachers=['피카츄 선생님','라이츄 선생님','꼬부기 선생님'],names=[[],sub.map((s,i)=>teachers[i]),['자판기','커피포트','라면 코너'],['세면대','소변기','화장실 칸']],dlg=$('dialog'),nav=$('nav'),img=i=>'<img alt="" src="'+icon(i)+'">'
+const rooms=['교실','교무실','탕비실','화장실','보건실'],sub=['이론','기기','설비'],keys=['theory','machine','installation'],teachers=['피카츄 선생님','라이츄 선생님','꼬부기 선생님'],names=[[],sub.map((s,i)=>teachers[i]),['자판기','커피포트','라면 코너','매점'],['세면대','소변기','화장실 칸']],dlg=$('dialog'),nav=$('nav'),img=i=>'<img alt="" src="'+icon(i)+'">'
 let S=JSON.parse(localStorage.getItem('volt1')||'null')||{hp:100,xp:0,w:0,l:0,coins:0,b:[],bad:[],buff:0,xpV:2},room=0,spots=[],base,P,T,held={},bank=sample
 if(!S.xpV){S.xp=Math.round((S.xp||0)*3);S.xpV=2;save()}
+if(!S.shop){shopState();save()}else shopState()
 if(location.protocol!='file:')fetch('questions.json?v=2').then(a=>a.json()).then(a=>bank=a).catch(()=>{$('#hintText').textContent='기본 문제로 진행합니다.'})
 function save(){try{localStorage.setItem('volt1',JSON.stringify(S))}catch{$('.muted').textContent='저장 공간을 확인하세요. 기록을 저장할 수 없습니다.'}}
 function today(){let d=new Date();return Math.floor((+d-d.getTimezoneOffset()*60000)/86400000)}
@@ -84,7 +85,7 @@ let n=Math.ceil((S.buff-Date.now())/1000)
 let hint='<b>'+[S.w+'승 '+S.l+'패　·　오답 '+S.bad.length+'개','배지 도전　·　5문제 전부 정답','간식 버프　·　HP +30~50','화장실　·　잠깐 쉬기',clinicStatus()][room]+'</b>　'+(n>0?'EXP ×1.5 '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'')+'<br>'+[visitor>=0?'수업 중　·　'+teachers[visitor]:'쉬는 시간　·　친구에게 말을 걸어 보세요!','선생님을 눌러 과목을 선택해!','10분간 경험치가 1.5배!','볼일을 본 뒤에는 손을 씻자!',clinicHint()][room]
 if(hud.text!==hint){$('#hintText').innerHTML=hint;hud.text=hint}
 if(hud.area===room)return;hud.area=room
-$('#hintLinks').innerHTML=(!room?'<button onclick="start(4)">오답 복습</button>':room===1?'<button onclick="badgePhoto()">배지 캡처하기</button>':'')}
+$('#hintLinks').innerHTML=(!room?'<button onclick="start(4)">오답 복습</button>':room===1?'<button onclick="badgePhoto()">배지 캡처하기</button>':room===2?'<button onclick="openStore()">🏪 매점</button>':'')}
 function arrivalInput(){
  if(route?.inside&&!mealBusy()){
   route=null;P[1]=Math.max(70,P[1]);T=P.slice()
@@ -137,18 +138,19 @@ Array.from(nav.children).forEach((b,j)=>b.classList.toggle('gold',i===j))
 travelUI()
 $('#facilities').hidden=i!==3
 $('#act').disabled=!!care&&!S.hp
-P=i===1?[m,base+43]:[m-25,base];T=P.slice()
-spots=i===4?clinicSpots():i?names[i].map((s,j)=>[Math.round(w*(j+1)/4),base,s,()=>i==1?start(j):i==2?menu(j):activity(3+j)]):seats(w,h,m)
+P=i===1?[m,base+43]:i===2?[m+2,base]:[m-25,base];T=P.slice()
+spots=i===4?clinicSpots():i?names[i].map((s,j)=>[Math.round(w*(j+1)/(names[i].length+1)),base,s,()=>i==1?start(j):i==2?(j<3?menu(j):openStore()):activity(3+j)]):seats(w,h,m)
 if(i===1)P=[m-32,base+42];T=P.slice();if(via){P=[w-27,62];T=[w-27,82]}else if(seated)sit();spots.push([w-27,60,rooms[(i+1)%rooms.length]+' ›',()=>go((i+1)%rooms.length)])
 $('#act').innerHTML=['⚡ 대결하기','배지 도전','음료 고르기','손 씻기','침대에서 쉬기'][i];$('#act').onclick=()=>!arrivalInput()?null:i==1?challenges():spots[0][3]()
 let board=$('#board');board.style.top=13/h*100+'%';board.style.height=35/h*100+'%';board.innerHTML=['전기기능사','교 무 실','충전 타임','화 장 실','보 건 실'][i]+'<b>'+['V = IR　P = VI','QUIZ ★ 5 / 5','EXP × 1.5','손 씻기 30초','HP +2 / 초'][i]+'</b>';board.onclick=i?()=>$("#act").click():notes
 hud();draw(performance.now())}
 nav.onclick=e=>{let now=performance.now();if(now-lastNavTap<450)return;lastNavTap=now;let i=[...nav.children].indexOf(e.target.closest('button'));if(i>=0)go(i)}
 function draw(t){labelFrame++;schoolTick(t);prepareFaculty();
-c=map.getContext('2d');c.resetTransform();roomArt();visits();staffVisits();wardDraw();if(care){patientArt(t);drawGetWell(t)}else if(chair)drawChair();else if(!seated)kid(...P,0,t,P.join()!=T.join())
+c=map.getContext('2d');c.resetTransform();roomArt();if(!room)drawDeskDoll();visits();staffVisits();wardDraw();if(care){patientArt(t);drawGetWell(t)}else if(chair)drawChair();else if(!seated)kid(...P,0,t,P.join()!=T.join())
+if(!care&&!seated)drawCarryDoll(t)
 drawBuddy(t);drawCat(t)
 spots.forEach(([x,y,s],j)=>{
- if(room||j!==0)tag(x,y-(y==60?48:y==50?38:!room?37:room===1?55:room===4?36:46),s,white,j)
+ if(room||j!==0)tag(x,y-(y==60?48:y==50?38:!room?37:room===1?55:room===4?36:room===2&&j===3?52:46),s,white,j)
 })
 if(!care&&!seated&&!chair)tag(P[0],P[1]-30,'미니마니몬',yell)
 for(let [key,node] of labelNodes)if(node.frame!==labelFrame){node.remove();labelNodes.delete(key)}
@@ -164,6 +166,7 @@ if(room===4){let guest=restingAt(x,y);if(guest)return restChat(guest.i,guest.sta
 if(care)return
 let f=walking.findIndex(p=>p&&Math.hypot(x-p[0],y+13-p[1])<15);if(f>=0)return meet(f)
 if(room===3&&y>=base-43&&y<=base+3){let fixture=spots.slice(0,3).find(a=>Math.abs(a[0]-x)<=19);if(fixture)return fixture[3]()}
+if(room===2&&y>=base-52&&y<=base+3&&Math.abs(x-spots[3][0])<=20)return openStore()
 if(room===4&&Math.abs(y-base+13)<18&&Math.abs(x-s[0])<26)return s[3]()
 if(room===1&&y>base-54&&y<base&&Math.abs(x-s[0])<24&&s!==spots.at(-1))return s[3]()
 if(y<64&&x>map.width-51)return spots.at(-1)[3]()
@@ -222,7 +225,7 @@ function answer(a){if(done)return;if(expires&&performance.now()>=expires)a=-1;st
 let ok=a===q.answer;sfx(ok?'right':'wrong');let i=keys.indexOf(q.subject),msg=ok?'정답!':'오답!',xp=ok?10:-15,prev=S.xp
 if(ok){score++;combo++;if(mode==4){S.bad=S.bad.filter(id=>id!=q.id);msg='✦ 상쾌해! 오답 삭제 완료'}}
 else{combo=0;if(!S.bad.includes(q.id))S.bad.push(q.id)}
-if(mode==3){if(ok){enemy-=20;msg=['옴의 법칙 펀치!','변압기 어퍼컷!','접지 스매시!'][i]+' −20'}else{S.hp=Math.max(0,S.hp-match.hit);msg=(a===-1?'시간 초과! ':'')+friends[opponent]+' 반격! −'+match.hit}
+if(mode==3){if(ok){enemy-=20;msg=['옴의 법칙 펀치!','변압기 어퍼컷!','접지 스매시!'][i]+' −20'+weaponTag()}else{S.hp=Math.max(0,S.hp-match.hit);msg=(a===-1?'시간 초과! ':'')+friends[opponent]+' 반격! −'+match.hit}
 ring(ok)
 if(!enemy){admit(opponent);S.w++;S.coins+=match.coins;xp+=match.bonus;msg+='　승리! +'+match.coins+' 코인'}if(!S.hp){S.lastRival=opponent;S.l++;msg+='　패배… 보건실로 이송합니다!'}}
 let end=!list.length||mode==3&&(!enemy||!S.hp)

@@ -3,7 +3,7 @@ function limb(x,y,a,b,size,color){
 for(let f of [ink,color]){
 c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=f;c.lineWidth=size+(f==ink?2:0);c.lineCap='square';c.stroke()
 }}
-function fighter(x,y,side,t,punch,kick,lean,walking){
+function fighter(x,y,side,t,punch,kick,lean,walking,weapon){
 c.save();c.translate(round(x),round(y));c.scale(side,1);c.rotate(lean)
 let orange=side<0,jacket=orange?['#c94048','#209476','#b54d89'][opponent]:'#3863c6',glove=orange?['#ff7c2a',teal,'#fa80be'][opponent]:yell
 let stride=walking?Math.sin(t/40)*5:0
@@ -15,7 +15,9 @@ box(-7,-20,15,12,jacket);r(-1,-19,3,9,glove)
 c.save();c.beginPath();c.rect(-14,-42,28,23);c.clip();if(orange&&opponent)student(opponent,0,-10,false);else kid(0,-10,orange,t);c.restore()
 for(let a of [-1,1]){
 let q=a>0?punch:0,fx=a*6+4+q*14,fy=-20-q*3+Math.sin(t/100)*.8
-limb(a*5,-17,fx,fy,4,jacket);box(round(fx)-3,round(fy)-3,8,7,glove);r(round(fx)-1,round(fy)-2,4,2,white)}
+limb(a*5,-17,fx,fy,4,jacket)
+if(weapon&&a>0)drawWeapon(weapon,round(fx)+2,round(fy)+1,.85,-q*.3)
+box(round(fx)-3,round(fy)-3,8,7,glove);r(round(fx)-1,round(fy)-2,4,2,white)}
 c.restore()}
 function fight(canvas,ok){
 let sounded=0;let stamp=canvas.anim=performance.now(),hits=[480,800,1190],dir=ok?1:-1
@@ -31,6 +33,7 @@ if(ok!==undefined){
   if(n===1)sfx('hit',1,.92)
   if(n===2)sfx('zap')
   if(n===3&&ok&&!enemy)sfx('prize')
+  if(ok&&S.shop?.weapon==='usagi_rod'&&n<3)canvas.animate([{transform:'translate(-4px,3px)'},{transform:'translate(5px,-3px)'},{transform:'none'}],240)
  }
 }
 let ramp=(a,b)=>Math.min(1,Math.max(0,(dt-a)/(b-a))),arc=(a,b)=>Math.sin(Math.PI*ramp(a,b)),pulse=n=>Math.max(0,1-Math.abs(dt-n)/115)
@@ -49,7 +52,7 @@ if(!active){ax+=Math.sin(now/390)*4;bx+=Math.cos(now/330)*4}
 for(let x of [ax,bx])r(round(mirror(x))-13,74,26,3,'#14102e')
 if(active&&dt<450)for(let j=0;j<7;j++)r(round(mirror(ax)-dir*26)-9,44+j*4,18,1,teal)
 if(ko&&ok&&t>=1860)carryFriend(opponent,t-1860);else fighter(mirror(ko?191:bx),ko?69:74-34*fly-5*(jab+kick),-dir,now,pulse(340),0,ko?-1.54:-.33*(jab+kick)-fly*1.3,dt>1550&&!ko)
-fighter(mirror(ax),74-14*jump,dir,now,jab,Math.max(kick,finish),-.19*guard+.16*jab-.29*(kick+finish),active&&(dt<420||dt>1540))
+fighter(mirror(ax),74-14*jump,dir,now,jab,Math.max(kick,finish),-.19*guard+.16*jab-.29*(kick+finish),active&&(dt<420||dt>1540),S.shop?.weapon)
 if(ko){r(72,9,80,18,'#17132b');c.fillStyle=yell;c.font='bold 13px g';c.textAlign='center';c.fillText(ok&&t>=1860?'보건실 이송':'K.O.',112,23)}
 if(guard>.35){spark(mirror(130),53,teal);c.fillStyle=teal;c.font='8px g';c.fillText('가드!',mirror(126),28)}
 for(let n of hits){let d=dt-n;if(d<0||d>200)continue
@@ -59,6 +62,24 @@ for(let j=0;j<20;j++){let a=j*2.4,v=(j%5+2)*(1+d/48);r(x+round(v*Math.cos(a)),y+
 if(d<110){for(let a=0;a<45;a++)r(x+round(Math.sin(a/4)*4),y-30+a,3,1,ok?yell:'#ff6a2a');spark(x,y,white)}
 c.font='bold 9px g';c.fillStyle=white;c.textAlign='center';c.fillText(n==480?'잽!':n==800?'킥!':'공중 킥!',x,y-16)
 if(d<30)canvas.animate([{transform:'translate(-3px,3px)'},{transform:'translate(4px,-2px)'},{transform:'none'}],100)}
+let wpn=ok&&S.shop?.weapon
+if(wpn)for(let n of hits){let d=dt-n;if(d<0||d>330)continue
+let x=round(mirror(n==480?151:n==800?159:169)),y=n==1190?34:54,f=d/330
+if(wpn==='chiikawa_rod'){
+ let rad=8+f*28
+ for(let a=0;a<16;a++)r(x+round(Math.cos(a/16*6.283)*rad),y+round(Math.sin(a/16*6.283)*rad*.65),2,2,a%2?'#ff9ccc':'#ffe0ee')
+ dot(x-5+round(f*10),y-18-round(f*18),'.#.#./#####/#####/.###./..#..',{'#':'#ff7fb5'})
+ spark(x-14+round(f*20),y-4-round(f*10),'#ffd1e8');spark(x+12-round(f*16),y+6-round(f*8),'#ffb6d6')
+}else if(wpn==='hachiware_rod'){
+ let rad=6+f*32
+ for(let a=0;a<16;a++)r(x+round(Math.cos(a/16*6.283)*rad),y+round(Math.sin(a/16*6.283)*rad*.6),2,2,a%2?'#5aa9e8':'#bfe6ff')
+ for(let k=0;k<12;k++)r(x-round((1-f)*46)+k*4,y+round(Math.sin(k*1.6+d*.06)*7),2,3,k%3?'#9fd4ff':'#ffffff')
+}else{
+ let rad=6+f*24
+ for(let j=0;j<14;j++){let a=j/14*6.283;r(x+round(Math.cos(a)*rad),y+round(Math.sin(a)*rad*.7),3,3,j%2?'#ffb13b':'#ffe34c')}
+ if(f<.55)for(let j=0;j<10;j++){let a=j/10*6.283+f;let v=(j%4+2)*(1+f*2);r(x+round(v*Math.cos(a)),y+round(v*Math.sin(a)),2,2,j%2?'#ff7a2a':white)}
+ spark(x,y,white)
+}}
 c=map.getContext('2d');requestAnimationFrame(frame)}
 frame(stamp)}
 function dining(x,y){
