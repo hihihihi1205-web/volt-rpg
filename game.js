@@ -29,19 +29,19 @@ if(!dlg.open||done||!$('#battleTime'))return stopClock()
 let seconds=Math.ceil((expires-performance.now())/1000)
 $('#battleTime').textContent=' · '+Math.max(0,seconds)+'초'
 if(seconds<=0)answer(-1)}
-const medals=['미획득','브론즈','실버','골드'],metal=['#acb0ce','#ffab75','#dae6ff','#ffda42'],prizes=[[0,0],[30,50],[60,100],[100,150]]
+const medals=['미획득','5급','4급','3급','2급','1급'],metal=['#acb0ce','#70e8b8','#7ac8ff','#ffab75','#dae6ff','#ffda42'],prizes=[[0,0],[30,50],[50,80],[70,110],[90,140],[120,180]]
 const collection=()=>Math.min(...S.tiers)
-const honors=['','삼과목 정복자','실버 전기왕','황금 번개왕']
+const honors=['','전기자격 5급 합격자','전기자격 4급 합격자','전기자격 3급 숙련자','전기자격 2급 고수','전기자격 1급 마스터']
 function promote(i,silent=false){
  let old=collection(),n=S.tiers[i]
- if(n===3)return '골드 유지 · 최고 등급'
+ if(n===5)return '1급 유지 · 최고 급수'
  if(!silent)setTimeout(()=>sfx('prize'),200);let [coins,xp]=prizes[++n]
  S.tiers[i]=n;S.coins+=coins;S.xp+=xp
  if(!S.b.includes(i))S.b.push(i)
  S.badgeScores??={};S.badgeScores[i]=5
  let unlock=collection()>old
- if(!silent)celebrate({sfx:'badge',html:'<div class=card><div class=big>🏅 '+medals[n]+' 배지 획득!</div><div>'+img([0,2,4][i])+'전기'+sub[i]+'</div><div><b>+'+coins+' 코인 · +'+xp+' EXP</b></div>'+(unlock?'<div class=big>★ 칭호 해금</div><small>'+honors[collection()]+'</small>':'')+'<small>탭하면 닫혀요</small></div>'})
- return medals[n]+' 배지! +'+coins+' 코인 · +'+xp+' EXP'+(unlock?'　칭호 해금 ★ '+honors[collection()]:'')
+ if(!silent)celebrate({sfx:'badge',html:'<div class=card><div class=big>🏅 '+medals[n]+' 합격!</div><div>'+img([0,2,4][i])+'전기'+sub[i]+'</div><div><b>+'+coins+' 코인 · +'+xp+' EXP</b></div>'+(unlock?'<div class=big>★ 칭호 해금</div><small>'+honors[collection()]+'</small>':'')+'<small>탭하면 닫혀요</small></div>'})
+ return medals[n]+' 합격! +'+coins+' 코인 · +'+xp+' EXP'+(unlock?'　칭호 해금 ★ '+honors[collection()]:'')
 }
 const celebrateQueue=[];let celebrating=false,celebrateTimer=0
 function celebrate(card){celebrateQueue.push(card);if(!celebrating)nextCelebrate()}
@@ -68,10 +68,10 @@ if(!S.tiers){
  save()
 }
 function challenges(){
- panel('배지 도전','<p>5문제 모두 맞힐 때마다 한 단계 승급해요. 세 과목을 모으면 특별 칭호가 열려요.</p><div id=menu>'+sub.map((s,i)=>{
- let n=S.tiers[i],p=prizes[n+1]
- return '<button onclick="start('+i+')">'+teachers[i]+' · 전기'+s+'<br><small style="color:'+metal[n]+'">'+medals[n]+(p?' → '+medals[n+1]+'　+'+p[0]+' 코인 · +'+p[1]+' EXP':' · 최고 등급')+'</small></button>'
- }).join('')+'</div><small>정답마다 2코인 · 승급 보너스는 등급당 한 번</small>')
+ panel('배지 도전','<p>5문제 모두 맞힐 때마다 5급 → 1급으로 한 급수씩 올라가요. 급수별 난이도 문제가 출제됩니다.<br>세 과목을 같은 급수까지 올리면 특별 칭호가 열려요.</p><div id=menu>'+sub.map((s,i)=>{
+ let n=S.tiers[i],t=Math.min(5,n+1),p=prizes[t]
+ return '<button onclick="start('+i+')">'+teachers[i]+' · 전기'+s+'<br><small style="color:'+metal[t]+'">'+(n<5?medals[n]+' → '+medals[t]+' · '+ranks[t-1].name+'　+'+p[0]+' 코인 · +'+p[1]+' EXP':medals[5]+' · '+ranks[4].name+' · 최고 급수')+'</small></button>'
+ }).join('')+'</div><small>정답마다 2코인 · 승급 보너스는 급수당 한 번</small>')
 }
 function title(){return honors[collection()]||(level()>=6?'전기기능사 마스터':level()>=3?'스파크 파이터':'견습 전기기사')}
 function hud(){
@@ -208,13 +208,13 @@ let mode,list,q,enemy,combo,score,num,done
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
 function start(i,foe=0){if(i===3){if(inWard(foe))return patientTalk(foe);opponent=foe}
 if(i==3&&!S.hp)return emergency()
-stopClock();mode=i;match=rank();list=i===4?shuffle(bank.filter(a=>S.bad.includes(a.id))):questionsFor(keys[i],match)
+stopClock();mode=i;match=rank();list=i===4?shuffle(bank.filter(a=>S.bad.includes(a.id))):questionsFor(keys[i],i<3?ranks[Math.min(5,S.tiers[i]+1)-1]:match)
 if(i===4){let missing=S.bad.filter(id=>!bank.some(a=>a.id===id)).length;if(missing)return panel('오답노트','<p>저장된 오답 '+S.bad.length+'개 중 '+missing+'개를 현재 불러올 수 없어요. 기록은 보존됩니다. 최신 문제 파일을 확인해 주세요.</p>'+(list.length?'<p>나머지 '+list.length+'문제는 복습할 수 있어요.</p><button class=gold onclick="reviewAvailable()">불러온 문제 복습하기</button>':''));if(!list.length)return panel('오답노트','<p>깨끗해! 남은 오답이 없어.</p>')}else if(!list.length)return panel('문제 불러오기','<p>현재 풀 수 있는 문제가 없어요. 문제 파일을 확인해 주세요.</p>')
 if(i<3)list=list.slice(0,5)
 enemy=match.hp;combo=score=num=0;ask()}
 function reviewAvailable(){if(mode!==4)return;list=shuffle(bank.filter(a=>S.bad.includes(a.id)));if(!list.length)return start(4);enemy=match.hp;combo=score=num=0;ask()}
 function ask(){stopClock();q=list.pop();num++;done=false
-panel(mode==3?'파이터 배틀　'+S.w+'승 '+S.l+'패':mode==4?'오답 복습 · 남은 문제 '+(list.length+1):teachers[mode]+' · '+medals[Math.min(3,S.tiers[mode]+1)]+' '+num+' / 5　정답 '+score,
+panel(mode==3?'파이터 배틀　'+S.w+'승 '+S.l+'패':mode==4?'오답 복습 · 남은 문제 '+(list.length+1):teachers[mode]+' · '+medals[Math.min(5,S.tiers[mode]+1)]+' '+num+' / 5　정답 '+score,
 (mode==3?'<div id=status></div><canvas id=ring width=224 height=86></canvas>':'')+'<small>전기'+sub[keys.indexOf(q.subject)]+' · '+ranks[(q.difficulty||1)-1].name+' 연습문제<b id=battleTime></b></small><h3>'+q.prompt+'</h3><div class=grid>'+shuffle([0,1,2,3]).map((a,i)=>'<button data-a="'+a+'"><b>'+(i+1)+'</b> '+q.options[a]+'</button>').join('')+'</div><div id=result></div>')
 if(mode==3){ring();if(match.seconds){expires=performance.now()+match.seconds*1000;limitTimer=setInterval(countdown,200);countdown()}}
 dlg.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(+b.dataset.a))}
