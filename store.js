@@ -153,7 +153,7 @@ function buy(id){
  let s=shopState()
  if(id==='churu'){if(!spendCoins(SHOP_ITEMS.churu.price))return;s.churu++;sfx('prize',.55,1.3);save();hud();return openStore('구매 완료! 건냥이 츄르 (보유 '+s.churu+'개)')}
  if(id==='earbuds'){if(s.earbuds)return openBag();if(!spendCoins(SHOP_ITEMS.earbuds.price))return;s.earbuds=true;sfx('prize',.7,1.15);save();hud();return earbudsReveal()}
- if(DOLLS[id]){if(!spendCoins(DOLLS[id].price))return;s.dolls[id]++;sfx('prize',.6,1.45);save();hud();return openStore('구매 완료! '+DOLLS[id].name+' (보유 '+s.dolls[id]+'개)')}
+ if(DOLLS[id]){if(!spendCoins(DOLLS[id].price))return;s.dolls[id]++;sfx('prize',.6,1.45);save();hud();return openBag('구매 완료! '+DOLLS[id].name+' (보유 '+s.dolls[id]+'개) · 아래에서 들고 다니거나 책상 위에 두세요!')}
  if(WEAPONS[id]){if(s.weapons.includes(id))return;if(!spendCoins(WEAPONS[id].price))return;s.weapons.push(id);sfx('prize',.6,1.35);save();hud();return openBag('구매 완료! '+WEAPONS[id].name+' · 아래에서 장착해 보세요!')}
 }
 function earbudsReveal(){
