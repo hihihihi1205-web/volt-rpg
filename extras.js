@@ -73,7 +73,7 @@ async function badgePhoto(){
  label('전기학원   /   전기기능사 필기 연습',480,89,27,teal)
  label('미니마니몬의 배지 기록',480,175,58,yell)
  ctx.drawImage($('#portrait'),252,198,74,74)
- label('Lv.'+(1+Math.floor(S.xp/100))+'   '+title(),544,250,33)
+ label('Lv.'+level()+'   '+title(),544,250,33)
  for(let i=0;i<3;i++){
   let x=200+280*i,earned=S.b.includes(i),score=S.badgeScores?.[i]
   fill(x-124,305,248,260,metal[S.tiers[i]])

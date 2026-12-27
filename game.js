@@ -1,16 +1,19 @@
 const rooms=['교실','교무실','탕비실','화장실','보건실'],sub=['이론','기기','설비'],keys=['theory','machine','installation'],teachers=['피카츄 선생님','라이츄 선생님','꼬부기 선생님'],names=[[],sub.map((s,i)=>teachers[i]),['자판기','커피포트','라면 코너'],['세면대','소변기','화장실 칸']],dlg=$('dialog'),nav=$('nav'),img=i=>'<img alt="" src="'+icon(i)+'">'
-let S=JSON.parse(localStorage.getItem('volt1')||'null')||{hp:100,xp:0,w:0,l:0,coins:0,b:[],bad:[],buff:0},room=0,spots=[],base,P,T,held={},bank=sample
+let S=JSON.parse(localStorage.getItem('volt1')||'null')||{hp:100,xp:0,w:0,l:0,coins:0,b:[],bad:[],buff:0,xpV:2},room=0,spots=[],base,P,T,held={},bank=sample
+if(!S.xpV){S.xp=Math.round((S.xp||0)*3);S.xpV=2;save()}
 if(location.protocol!='file:')fetch('questions.json?v=2').then(a=>a.json()).then(a=>bank=a).catch(()=>{$('#hintText').textContent='기본 문제로 진행합니다.'})
 function save(){try{localStorage.setItem('volt1',JSON.stringify(S))}catch{$('.muted').textContent='저장 공간을 확인하세요. 기록을 저장할 수 없습니다.'}}
 function today(){let d=new Date();return Math.floor((+d-d.getTimezoneOffset()*60000)/86400000)}
-function bar(name,n,color){return '<div class=meter>'+name+'<i><em style="--c:'+color+';width:'+n+'%"></em></i>'+n+' / 100</div>'}
+const XP_PER_LEVEL=300
+function level(xp=S.xp){return 1+Math.floor(xp/XP_PER_LEVEL)}
+function bar(name,n,color,max=100){return '<div class=meter>'+name+'<i><em style="--c:'+color+';width:'+n/max*100+'%"></em></i>'+n+' / '+max+'</div>'}
 const ranks=[
 {level:1,name:'입문',hp:100,hit:20,coins:30,bonus:50},
 {level:4,name:'초급',hp:120,hit:23,coins:45,bonus:70},
 {level:7,name:'중급',hp:140,hit:26,coins:65,bonus:100},
 {level:11,name:'고급',hp:160,hit:30,coins:90,bonus:140},
 {level:16,name:'마스터',hp:180,hit:34,coins:130,bonus:200,seconds:45}]
-function rank(){return ranks.filter(r=>S.xp>=(r.level-1)*100).at(-1)}
+function rank(lv=level()){return ranks.filter(r=>lv>=r.level).at(-1)}
 function questionsFor(subject,level=rank()){
 let tier=ranks.indexOf(level)+1
 let options=bank.filter(a=>!subject||a.subject===subject)
@@ -28,18 +31,39 @@ if(seconds<=0)answer(-1)}
 const medals=['미획득','브론즈','실버','골드'],metal=['#acb0ce','#ffab75','#dae6ff','#ffda42'],prizes=[[0,0],[30,50],[60,100],[100,150]]
 const collection=()=>Math.min(...S.tiers)
 const honors=['','삼과목 정복자','실버 전기왕','황금 번개왕']
-function promote(i){
+function promote(i,silent=false){
  let old=collection(),n=S.tiers[i]
  if(n===3)return '골드 유지 · 최고 등급'
- setTimeout(()=>sfx('prize'),200);let [coins,xp]=prizes[++n]
+ if(!silent)setTimeout(()=>sfx('prize'),200);let [coins,xp]=prizes[++n]
  S.tiers[i]=n;S.coins+=coins;S.xp+=xp
  if(!S.b.includes(i))S.b.push(i)
  S.badgeScores??={};S.badgeScores[i]=5
- return medals[n]+' 배지! +'+coins+' 코인 · +'+xp+' EXP'+(collection()>old?'　칭호 해금 ★ '+honors[collection()]:'')
+ let unlock=collection()>old
+ if(!silent)celebrate({sfx:'badge',html:'<div class=card><div class=big>🏅 '+medals[n]+' 배지 획득!</div><div>'+img([0,2,4][i])+'전기'+sub[i]+'</div><div><b>+'+coins+' 코인 · +'+xp+' EXP</b></div>'+(unlock?'<div class=big>★ 칭호 해금</div><small>'+honors[collection()]+'</small>':'')+'<small>탭하면 닫혀요</small></div>'})
+ return medals[n]+' 배지! +'+coins+' 코인 · +'+xp+' EXP'+(unlock?'　칭호 해금 ★ '+honors[collection()]:'')
+}
+const celebrateQueue=[];let celebrating=false,celebrateTimer=0
+function celebrate(card){celebrateQueue.push(card);if(!celebrating)nextCelebrate()}
+function nextCelebrate(){
+ const el=$('#celebrate');clearTimeout(celebrateTimer)
+ const card=celebrateQueue.shift()
+ if(!card){
+  celebrating=false;el.classList.remove('open');if(el.hidePopover&&el.matches(':popover-open'))el.hidePopover();el.innerHTML='';return
+ }
+ celebrating=true;el.innerHTML=card.html
+ if(el.showPopover){if(!el.matches(':popover-open'))el.showPopover()}else{(dlg.open?dlg:document.body).append(el)}
+ el.classList.add('open');card.sfx&&sfx(card.sfx)
+ celebrateTimer=setTimeout(nextCelebrate,4000)
+ if(window.confetti){let a=document.createElement('canvas');a.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';el.append(a);a.width=el.clientWidth;a.height=el.clientHeight;confetti.create(a).then(f=>a.isConnected&&f({count:55,spread:100,origin:{y:.5},colors:[teal,yell,'#ff7744','#ffdb45']})).then(engine=>setTimeout(()=>{engine?.destroy?.();a.remove()},1800)).catch(()=>{})}
+}
+$('#celebrate').onclick=nextCelebrate
+function levelUp(prev){
+ let from=level(prev),to=level(S.xp)
+ celebrate({sfx:'levelup',html:'<div class=card><div class=big>🎉 LEVEL UP!</div><div class=big>Lv.'+from+' → Lv.'+to+'</div><div>'+title()+' · '+rank(to).name+'</div>'+(rank(from).name!==rank(to).name?'<div class=big>★ 등급 승급!</div>':'')+'<small>탭하면 닫혀요</small></div>'})
 }
 if(!S.tiers){
  S.tiers=[0,0,0]
- for(let i of S.b.slice())if(S.badgeScores?.[i]===5)promote(i)
+ for(let i of S.b.slice())if(S.badgeScores?.[i]===5)promote(i,true)
  save()
 }
 function challenges(){
@@ -48,13 +72,13 @@ function challenges(){
  return '<button onclick="start('+i+')">'+teachers[i]+' · 전기'+s+'<br><small style="color:'+metal[n]+'">'+medals[n]+(p?' → '+medals[n+1]+'　+'+p[0]+' 코인 · +'+p[1]+' EXP':' · 최고 등급')+'</small></button>'
  }).join('')+'</div><small>정답마다 2코인 · 승급 보너스는 등급당 한 번</small>')
 }
-function title(){return honors[collection()]||(S.xp>=500?'전기기능사 마스터':S.xp>=200?'스파크 파이터':'견습 전기기사')}
+function title(){return honors[collection()]||(level()>=6?'전기기능사 마스터':level()>=3?'스파크 파이터':'견습 전기기사')}
 function hud(){
 if(S.day!==today()){S.days=S.day===today()-1?S.days+1:1;S.day=today();S.coins+=10;save();setTimeout(()=>{if(!dlg.open)panel('오늘의 출석 보너스','<article><b>연속 출석 '+S.days+'일</b> 축하해요!<br>자판기 음료수 한 캔 값 <b>+10 코인</b>을 드렸어요.</article><p>현재 보유: <b>'+S.coins+' 코인</b></p><button class=gold onclick="dlg.close()">고마워요!</button>')},450)}
 $('#day').textContent='연속 출석 '+S.days+'일'
 $('#cash').innerHTML=img(5)+S.coins
-$('#who').innerHTML='미니마니몬 <b>Lv.'+(1+Math.floor(S.xp/100))+'</b><br><small>'+title()+' · '+rank().name+'</small>'
-$('#bars').innerHTML=bar('HP',S.hp,'#ff536b')+bar('EXP',S.xp%100,'#46dfce')
+$('#who').innerHTML='미니마니몬 <b>Lv.'+level()+'</b><br><small>'+title()+' · '+rank().name+'</small>'
+$('#bars').innerHTML=bar('HP',S.hp,'#ff536b')+bar('EXP',S.xp%XP_PER_LEVEL,'#46dfce',XP_PER_LEVEL)
 $('#badges').innerHTML=sub.map((s,i)=>'<div><img src="'+icon([0,2,4][i],!S.tiers[i])+'">'+s+'<br><span style="color:'+metal[S.tiers[i]]+'">'+(S.tiers[i]?medals[S.tiers[i]]:'—')+'</span></div>').join('')
 let n=Math.ceil((S.buff-Date.now())/1000)
 let hint='<b>'+[S.w+'승 '+S.l+'패　·　오답 '+S.bad.length+'개','배지 도전　·　5문제 전부 정답','간식 버프　·　HP +30~50','화장실　·　잠깐 쉬기',clinicStatus()][room]+'</b>　'+(n>0?'EXP ×1.5 '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'')+'<br>'+[visitor>=0?'수업 중　·　'+teachers[visitor]:'쉬는 시간　·　친구에게 말을 걸어 보세요!','선생님을 눌러 과목을 선택해!','10분간 경험치가 1.5배!','볼일을 본 뒤에는 손을 씻자!',clinicHint()][room]
@@ -209,8 +233,8 @@ S.xp=Math.max(0,S.xp+xp);save();hud()
 if(!enemy&&mode===3)msg+='　마지막 정답 포함'
 if(xp>0)msg+=(mode<3?'　정답 +':'　+')+xp+' EXP'
 else if(xp<0)msg+='　오답 '+xp+' EXP'
-if(Math.floor(prev/100)<Math.floor(S.xp/100))msg+='　레벨 업! '+title()
-else if(Math.floor(prev/100)>Math.floor(S.xp/100))msg+='　레벨 하락! Lv.'+(1+Math.floor(S.xp/100))
+if(level(prev)<level(S.xp)){msg+='　레벨 업! '+title();levelUp(prev)}
+else if(level(prev)>level(S.xp))msg+='　레벨 하락! Lv.'+level(S.xp)
 dlg.querySelectorAll('[data-a]').forEach(b=>{b.disabled=true;if(+b.dataset.a==q.answer)b.className='right';else if(+b.dataset.a==a)b.className='wrong'})
 $('#result').innerHTML='<p><b>'+msg+'</b></p>'+(!ok?'<article>'+teachers[i]+' · 정답 '+q.options[q.answer]+'<br>'+q.concepts.join('<br>')+'</article>':'')+'<button class=gold>'+(end?'마치기':'다음 문제 ▶')+'</button>'
 if(end&&mode<3&&score===5)$('#result').insertAdjacentHTML('beforeend',' <button onclick="badgePhoto()">배지 캡처하기</button>')
