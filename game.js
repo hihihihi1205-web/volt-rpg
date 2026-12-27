@@ -250,7 +250,8 @@ if(mode===3&&!enemy){
 }
 if(mode===3&&!S.hp){$('#result button').textContent='보건실 이송 중';setTimeout(emergency,2350)}
 if(mode==3){dlg.scrollTop=0;let btn=$('#result button');btn.disabled=true;setTimeout(()=>{if(btn.isConnected){btn.disabled=false;btn.focus({preventScroll:true})}},enemy?2030:3500)}else $('#result button').focus()
-if(ok&&mode!=3&&window.confetti){let a=document.createElement('canvas');a.id='flash';dlg.append(a);a.width=dlg.clientWidth;a.height=dlg.clientHeight;confetti.create(a).then(f=>a.isConnected&&f({count:42,spread:95,origin:{y:.55},colors:[teal,yell,'#ff7744']})).then(engine=>setTimeout(()=>{engine?.destroy?.();a.remove()},1800))}}
+if(ok&&mode!=3&&window.confetti){let a=document.createElement('canvas');a.id='flash';dlg.append(a);a.width=dlg.clientWidth;a.height=dlg.clientHeight;confetti.create(a).then(f=>a.isConnected&&f({count:42,spread:95,origin:{y:.55},colors:[teal,yell,'#ff7744']})).then(engine=>setTimeout(()=>{engine?.destroy?.();a.remove()},1800))}
+if(ok&&mode===3&&S.shop?.weapon&&window.confetti){let wc={chiikawa_rod:['#ff7fb5','#ffd1e8','#ffffff','#ffda42'],hachiware_rod:['#5aa9e8','#bfe6ff','#ffffff','#46dfce'],usagi_rod:['#ffd84a','#ff7a2a','#ffe34c','#e9483f']}[S.shop.weapon];if(wc){let a=document.createElement('canvas');a.id='flash';dlg.append(a);a.width=dlg.clientWidth;a.height=dlg.clientHeight;confetti.create(a).then(f=>a.isConnected&&f({count:60,spread:110,origin:{y:.45},colors:wc})).then(engine=>setTimeout(()=>{engine?.destroy?.();a.remove()},1600)).catch(()=>{})}}}
 $('#bolt').src=icon(0);c=$('#portrait').getContext('2d');kid(11,25,0,0);enter(0);if(!S.hp)emergency();let hpDrainSec=0
 setInterval(()=>{
  hud()
