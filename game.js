@@ -225,7 +225,7 @@ function answer(a){if(done)return;if(expires&&performance.now()>=expires)a=-1;st
 let ok=a===q.answer;sfx(ok?'right':'wrong');let i=keys.indexOf(q.subject),msg=ok?'정답!':'오답!',xp=ok?10:-15,prev=S.xp
 if(ok){score++;combo++;if(mode==4){S.bad=S.bad.filter(id=>id!=q.id);msg='✦ 상쾌해! 오답 삭제 완료'}}
 else{combo=0;if(!S.bad.includes(q.id))S.bad.push(q.id)}
-if(mode==3){if(ok){enemy-=20;msg=['옴의 법칙 펀치!','변압기 어퍼컷!','접지 스매시!'][i]+' −20'+weaponTag()}else{S.hp=Math.max(0,S.hp-match.hit);msg=(a===-1?'시간 초과! ':'')+friends[opponent]+' 반격! −'+match.hit}
+if(mode==3){if(ok){enemy-=20;S.coins+=5;msg=['옴의 법칙 펀치!','변압기 어퍼컷!','접지 스매시!'][i]+' −20'+weaponTag()+' +5 코인'}else{S.hp=Math.max(0,S.hp-match.hit);msg=(a===-1?'시간 초과! ':'')+friends[opponent]+' 반격! −'+match.hit}
 ring(ok)
 if(!enemy){admit(opponent);S.w++;S.coins+=match.coins;xp+=match.bonus;msg+='　승리! +'+match.coins+' 코인'}if(!S.hp){S.lastRival=opponent;S.l++;msg+='　패배… 보건실로 이송합니다!'}}
 let end=!list.length||mode==3&&(!enemy||!S.hp)
