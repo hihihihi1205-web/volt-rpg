@@ -1,4 +1,4 @@
-const rooms=['교실','교무실','탕비실','화장실','보건실'],sub=['이론','기기','설비'],keys=['theory','machine','installation'],teachers=['피카츄 선생님','라이츄 선생님','꼬부기 선생님'],names=[[],sub.map((s,i)=>teachers[i]),['자판기','커피포트','라면 코너','매점'],['세면대','소변기','화장실 칸']],dlg=$('dialog'),nav=$('nav'),img=i=>'<img alt="" src="'+icon(i)+'">'
+const rooms=['교실','교무실','탕비실','화장실','보건실'],sub=['이론','기기','설비'],keys=['theory','machine','installation'],teachers=['피카츄 선생님','라이츄 선생님','꼬부기 선생님'],names=[[],sub.map((s,i)=>teachers[i]),['자판기','커피포트','라면 코너','잡화'],['세면대','소변기','화장실 칸']],dlg=$('dialog'),nav=$('nav'),img=i=>'<img alt="" src="'+icon(i)+'">'
 let S=JSON.parse(localStorage.getItem('volt1')||'null')||{hp:100,xp:0,w:0,l:0,coins:0,b:[],bad:[],buff:0,xpV:2},room=0,spots=[],base,P,T,held={},bank=sample
 if(!S.xpV){S.xp=Math.round((S.xp||0)*3);S.xpV=2;save()}
 if(!S.shop){shopState();save()}else shopState()
@@ -85,7 +85,7 @@ let n=Math.ceil((S.buff-Date.now())/1000)
 let hint='<b>'+[S.w+'승 '+S.l+'패　·　오답 '+S.bad.length+'개','배지 도전　·　5문제 전부 정답','간식 버프　·　HP +30~50','화장실　·　잠깐 쉬기',clinicStatus()][room]+'</b>　'+(n>0?'EXP ×1.5 '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'')+'<br>'+[visitor>=0?'수업 중　·　'+teachers[visitor]:'쉬는 시간　·　친구에게 말을 걸어 보세요!','선생님을 눌러 과목을 선택해!','10분간 경험치가 1.5배!','볼일을 본 뒤에는 손을 씻자!',clinicHint()][room]
 if(hud.text!==hint){$('#hintText').innerHTML=hint;hud.text=hint}
 if(hud.area===room)return;hud.area=room
-$('#hintLinks').innerHTML=(!room?'<button onclick="start(4)">오답 복습</button>':room===1?'<button onclick="badgePhoto()">배지 캡처하기</button>':room===2?'<button onclick="openStore()">🏪 매점</button>':'')}
+$('#hintLinks').innerHTML=(!room?'<button onclick="start(4)">오답 복습</button>':room===1?'<button onclick="badgePhoto()">배지 캡처하기</button>':room===2?'<button onclick="openStore()">🏪 잡화</button>':'')}
 function arrivalInput(){
  if(route?.inside&&!mealBusy()){
   route=null;P[1]=Math.max(70,P[1]);T=P.slice()

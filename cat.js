@@ -254,7 +254,7 @@ function catPanel(note='',anim='sit'){
    s.poops=0;s.mood=Math.min(100,s.mood+20);mode='clean'
    msg=pick(['냐아아옹~!! ✨','야하~ 냐! ✨','푸루루 냐옹! ✨'])
   }else if(type==='churu'){
-   if(!takeChuru())return panel('츄르가 없어요','<p>'+s.name+'가 제일 좋아하는 츄르! 탕비실 매점에서 2코인에 살 수 있어요.</p><button class=gold onclick="dlg.close();go(2)">탕비실 매점 가기</button> <button onclick="catPanel()">돌아가기</button>')
+   if(!takeChuru())return panel('츄르가 없어요','<p>'+s.name+'가 제일 좋아하는 츄르! 탕비실 잡화에서 2코인에 살 수 있어요.</p><button class=gold onclick="dlg.close();go(2)">탕비실 잡화 가기</button> <button onclick="catPanel()">돌아가기</button>')
    s.hunger=Math.min(100,s.hunger+45);s.mood=Math.min(100,s.mood+35);mode='churu'
    msg='우라아아! 츄르 냐아옹!'
   }else{

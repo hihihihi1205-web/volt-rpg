@@ -1,4 +1,4 @@
-// 탕비실 매점 — 츄르·이어폰·먼작귀 인형·전투 무기(외형 전용)
+// 탕비실 잡화 — 츄르·이어폰·먼작귀 인형·전투 무기(외형 전용)
 const DOLLS={
  chiikawa:{name:'치이카와 인형',desc:'작고 하얀 귀염둥이',price:40},
  hachiware:{name:'하치와레 인형',desc:'파란 머리털이 포인트',price:40},
@@ -110,7 +110,7 @@ function shopArt(x,y){
  for(let n=0;n<6;n++)r(x-18+n*6,y-34,6,6,n%2?'#ff7b7b':'#fff2cf')
  r(x-19,y-35,39,2,'#b83a3a');r(x-19,y-29,39,1,'#b83a3a')
  box(x-15,y-48,31,12,'#1f5a52','#241a33')
- c.fillStyle='#ffe34c';c.font='bold 8px g';c.textAlign='center';c.fillText('매점',x,y-39)
+ c.fillStyle='#ffe34c';c.font='bold 8px g';c.textAlign='center';c.fillText('잡화',x,y-39)
  c.textAlign='left'
  r(x+12,y-24,4,4,yell)
 }
@@ -206,7 +206,7 @@ function giveDoll(i,staff,d){
 function giftDoll(i,staff=false){
  let s=shopState(),name=staff?teachers[i]:friends[i]
  let owned=DOLL_IDS.filter(d=>s.dolls[d]>0)
- if(!owned.length)return panel(name+' · 인형 선물','<p>가방에 인형이 없어요. 탕비실 매점에서 40코인에 인형을 살 수 있어요.</p><button class=gold onclick="dlg.close();go(2)">탕비실 매점 가기</button>')
+ if(!owned.length)return panel(name+' · 인형 선물','<p>가방에 인형이 없어요. 탕비실 잡화에서 40코인에 인형을 살 수 있어요.</p><button class=gold onclick="dlg.close();go(2)">탕비실 잡화 가기</button>')
  panel(name+'에게 인형 선물','<p>마음이 담긴 인형을 선물해요. 경험치는 오르지 않아요!</p><div id=menu>'+owned.map(d=>'<button data-doll-give="'+d+'"><canvas class=shopIcon data-doll="'+d+'" width=46 height=46></canvas>'+DOLLS[d].name+'<b style="float:right">'+s.dolls[d]+'개</b></button>').join('')+'</div><button onclick="dlg.close()">다음에</button>')
  drawShopIcons()
  dlg.querySelectorAll('[data-doll-give]').forEach(b=>b.onclick=()=>{
@@ -236,9 +236,9 @@ function openStore(note=''){
   DOLL_IDS.map(id=>'<button data-buy="'+id+'"><canvas class=shopIcon data-doll="'+id+'" width=46 height=46></canvas>'+DOLLS[id].name+price(DOLLS[id].price)+small(DOLLS[id].desc+' · 보유 '+s.dolls[id]+'개')+'</button>').join('')+
   WEAPON_IDS.map(id=>s.weapons.includes(id)?'<button disabled style="opacity:.7">'+WEAPONS[id].emoji+' '+WEAPONS[id].name+' · 보유 중 ✓</button>':'<button data-buy="'+id+'">'+WEAPONS[id].emoji+' '+WEAPONS[id].name+price(WEAPONS[id].price)+small(WEAPONS[id].desc)+'</button>').join('')+
  '</div>'
- panel('🏪 탕비실 매점 · '+S.coins+' 코인',
+ panel('🏪 탕비실 잡화 · '+S.coins+' 코인',
   (note?'<article><b>'+note+'</b></article>':'')+
-  '<p>배지 도전·대결에서 모은 코인으로 사는 작은 상점이에요. <b>경험치는 주지 않아요!</b></p>'+html+
+  '<p>배지 도전·대결에서 모은 코인으로 사는 작은 상점이에요.</p>'+html+
   '<div class=row style="margin-top:8px"><button id=bagBtn style="flex:1">🎒 내 물건 · 인형/이어폰/무기</button><button class=gold onclick="dlg.close()">닫기</button></div>')
  drawShopIcons()
  dlg.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy))
@@ -247,10 +247,10 @@ function openStore(note=''){
 function openBag(note=''){
  let s=shopState()
  let owned=DOLL_IDS.filter(id=>s.dolls[id]>0)
- let ear=s.earbuds?'<div class=row style="flex-wrap:wrap;margin:6px 0"><b>🎧 블루투스 이어폰</b><button id=earToggle class=push>'+(s.earbudsOn?'벗기':'착용하기')+'</button></div><small>착용하면 미니마니몬 귀 옆에 하얀 이어폰이 보여요.</small>':'<p>아직 이어폰이 없어요. 매점에서 100코인에 살 수 있어요.</p>'
- let weapons=s.weapons.length?s.weapons.map(w=>'<div class=row style="flex-wrap:wrap;margin:6px 0"><b>'+WEAPONS[w].emoji+' '+WEAPONS[w].name+'</b><button data-weapon="'+w+'" class="push'+(s.weapon===w?' gold':'')+'">'+(s.weapon===w?'해제하기':'장착하기')+'</button></div>').join('')+'<small>장착하면 전투할 때 손에 들고 화려하게 공격해요. 공격력·경험치는 그대로!</small>':'<p>아직 무기가 없어요. 매점에서 50~120코인에 살 수 있어요.</p>'
- let dolls=owned.length?owned.map(id=>'<article style="margin:8px 0"><canvas class=shopIcon data-doll="'+id+'" width=46 height=46></canvas><b>'+DOLLS[id].name+'</b> ×'+s.dolls[id]+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button data-carry="'+id+'"'+(s.carry===id?' class=gold':'')+'>'+(s.carry===id?'들고 다니기 해제':'들고 다니기')+'</button><button data-desk="'+id+'"'+(s.desk===id?' class=gold':'')+'>'+(s.desk===id?'책상에서 치우기':'책상 위에 두기')+'</button></div></article>').join(''):'<p>아직 인형이 없어요. 매점에서 40코인에 살 수 있어요!</p>'
- panel('🎒 내 물건',(note?'<article><b>'+note+'</b></article>':'')+'<p>🍬 츄르 <b>'+s.churu+'개</b> · 🪙 '+S.coins+' 코인</p><h3>이어폰</h3>'+ear+'<h3>먼작귀 인형</h3>'+dolls+'<h3>전투 무기 (성능 변화 없음)</h3>'+weapons+'<div class=row style="margin-top:8px"><button style="flex:1" onclick="openStore()">🏪 매점 가기</button><button class=gold onclick="dlg.close()">닫기</button></div>')
+ let ear=s.earbuds?'<div class=row style="flex-wrap:wrap;margin:6px 0"><b>🎧 블루투스 이어폰</b><button id=earToggle class=push>'+(s.earbudsOn?'벗기':'착용하기')+'</button></div><small>착용하면 미니마니몬 귀 옆에 하얀 이어폰이 보여요.</small>':'<p>아직 이어폰이 없어요. 잡화에서 100코인에 살 수 있어요.</p>'
+ let weapons=s.weapons.length?s.weapons.map(w=>'<div class=row style="flex-wrap:wrap;margin:6px 0"><b>'+WEAPONS[w].emoji+' '+WEAPONS[w].name+'</b><button data-weapon="'+w+'" class="push'+(s.weapon===w?' gold':'')+'">'+(s.weapon===w?'해제하기':'장착하기')+'</button></div>').join('')+'<small>장착하면 전투할 때 손에 들고 화려하게 공격해요. 공격력·경험치는 그대로!</small>':'<p>아직 무기가 없어요. 잡화에서 50~120코인에 살 수 있어요.</p>'
+ let dolls=owned.length?owned.map(id=>'<article style="margin:8px 0"><canvas class=shopIcon data-doll="'+id+'" width=46 height=46></canvas><b>'+DOLLS[id].name+'</b> ×'+s.dolls[id]+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button data-carry="'+id+'"'+(s.carry===id?' class=gold':'')+'>'+(s.carry===id?'들고 다니기 해제':'들고 다니기')+'</button><button data-desk="'+id+'"'+(s.desk===id?' class=gold':'')+'>'+(s.desk===id?'책상에서 치우기':'책상 위에 두기')+'</button></div></article>').join(''):'<p>아직 인형이 없어요. 잡화에서 40코인에 살 수 있어요!</p>'
+ panel('🎒 내 물건',(note?'<article><b>'+note+'</b></article>':'')+'<p>🍬 츄르 <b>'+s.churu+'개</b> · 🪙 '+S.coins+' 코인</p><h3>이어폰</h3>'+ear+'<h3>먼작귀 인형</h3>'+dolls+'<h3>전투 무기 (성능 변화 없음)</h3>'+weapons+'<div class=row style="margin-top:8px"><button style="flex:1" onclick="openStore()">🏪 잡화 가기</button><button class=gold onclick="dlg.close()">닫기</button></div>')
  drawShopIcons()
  if($('#earToggle'))$('#earToggle').onclick=()=>openBag(toggleEarbuds()?'이어폰을 끼웠어요!':'이어폰을 벗었어요.')
  dlg.querySelectorAll('[data-weapon]').forEach(b=>b.onclick=()=>{let w=b.dataset.weapon;let on=setWeapon(w);openBag(on?'무기 장착 완료! '+WEAPONS[w].name:'무기를 내려놓았어요.')})
